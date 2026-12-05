@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #F7F5F0;
+    color: #263247;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #101827;
+    color: #F4F5F7;
+  }
+}
+
+/* Custom Leaflet Map Styling */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 10;
+  background-color: #dbe4ec;
+}
+
+.karnataka-district-label {
+  background: transparent;
+  border: none;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(23, 36, 58, 0.15), 0 8px 10px -6px rgba(23, 36, 58, 0.1);
+  padding: 4px;
+  border: 1px solid rgba(23, 36, 58, 0.08);
+  background-color: #FFFFFF;
+  color: #263247;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #1E2B40;
+  color: #F4F5F7;
+  border-color: #34445A;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-tip {
+  background-color: #FFFFFF;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #1E2B40;
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  line-height: 1.4;
+}
+
+.custom-leaflet-marker {
+  background: transparent;
+  border: none;
+}
+
+.dark .leaflet-control-zoom a,
+.dark .leaflet-bar a {
+  background-color: #1E2B40;
+  color: #F4F5F7;
+  border-bottom-color: #34445A;
+}
+
+.dark .leaflet-control-zoom a:hover,
+.dark .leaflet-bar a:hover {
+  background-color: #26364D;
+  color: #FF875C;
+}
+
+.dark .leaflet-control-attribution {
+  background-color: rgba(16, 24, 39, 0.8) !important;
+  color: #B7C1D0 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #FF875C !important;
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F5F0;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #101827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #34445A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4B5E78;
+}

@@ -110,30 +110,33 @@ The application is pre-seeded with realistic Karnataka accounts so all 4 roles c
 
 ```
 d:\112\
-├── client/                      # React 18 Frontend
+├── frontend/                    # Standalone React 18 + Vite Frontend
 │   ├── src/
-│   │   ├── components/          # Leaflet map, badges, modals, navbar, footer
-│   │   ├── contexts/            # Global AuthContext & JWT persistence
-│   │   ├── pages/               # Landing, Login, Register, Dashboards, Map
-│   │   ├── services/            # Fetch API client & Socket.IO
+│   │   ├── components/          # Leaflet map, badges, modals, navbar, footer, ThemeToggle
+│   │   ├── contexts/            # Global AuthContext, LanguageContext, ThemeContext
+│   │   ├── i18n/                # Multilingual translations (en, kn, hi)
+│   │   ├── pages/               # Landing, Login, Register, Dashboards, Map, FreshCheck AI
+│   │   ├── services/            # Fetch API client (VITE_API_URL configurable)
 │   │   └── types/               # TypeScript interfaces & enums
+│   ├── .env.example             # Frontend environment template (VITE_API_URL)
 │   ├── index.html
-│   ├── tailwind.config.js       # Editorial palette configuration
+│   ├── package.json
+│   ├── tailwind.config.js       # Editorial + dark mode palette configuration
 │   └── vite.config.ts           # Vite proxy & bundler settings
 │
-├── server/                      # Node.js + Express Backend
-│   ├── src/
-│   │   ├── controllers/         # Auth, Donation, NGO, Volunteer, Map, Admin
-│   │   ├── db/
-│   │   │   ├── database.ts      # Zero-friction relational DB store
-│   │   │   ├── schema.sql       # Full PostgreSQL / PostGIS DDL with spatial indexes
-│   │   │   └── seedData.ts      # Bagalkote & Karnataka pre-seeded data
-│   │   ├── middleware/          # JWT auth & Role-Based Access Control (RBAC)
-│   │   ├── services/            # MatchingEngine & RoutingService (OSRM + fallback)
-│   │   └── index.ts             # Express HTTP & Socket.IO server
-│   └── package.json
-│
-└── package.json                 # Monorepo management scripts
+└── backend/                     # Standalone Node.js + Express Backend API
+    ├── src/
+    │   ├── controllers/         # Auth, Donation, NGO, Volunteer, Map, Admin, FreshCheck
+    │   ├── db/
+    │   │   ├── database.ts      # Embedded JSON DB store (foodrescue_db.json)
+    │   │   ├── schema.sql       # Full PostgreSQL / PostGIS DDL with spatial indexes
+    │   │   └── seedData.ts      # Bagalkote & Karnataka pre-seeded data
+    │   ├── middleware/          # JWT auth & Role-Based Access Control (RBAC)
+    │   ├── services/            # MatchingEngine, RoutingService, FreshCheckVision, AI
+    │   └── index.ts             # Express HTTP & Socket.IO server
+    ├── .env.example             # Backend environment template
+    ├── test_integration.js      # Backend API integration test suite
+    └── package.json
 ```
 
 ---
@@ -144,38 +147,27 @@ d:\112\
 - Node.js (v18+)
 - npm (v9+)
 
-### Installation
-From the root directory (`d:\112`):
+### 1. Backend Setup & Run (`backend/`)
 ```bash
-# 1. Install root, server, and client dependencies
-npm run install:all
-
-# 2. Build the client and server
+cd backend
+npm install
+cp .env.example .env   # Configure PORT, JWT_SECRET, optional GEMINI_API_KEY
 npm run build
+npm run dev            # Development with hot-reload (or `npm start` for production)
 ```
+- Backend API runs on **`http://localhost:5000`**
 
-### Running the Application
-To run the full-stack system:
-
-**Option A (Single Production Server serving both API and Frontend SPA on Port 5000):**
+### 2. Frontend Setup & Run (`frontend/`)
 ```bash
-cd server
-npm start
+cd frontend
+npm install
+cp .env.example .env   # Optional: set VITE_API_URL for separate production hosting
+npm run build
+npm run dev            # Vite dev server on http://localhost:3000
 ```
-Open your browser at: **`http://localhost:5000`**
-
-**Option B (Concurrent Development Mode with Vite HMR):**
-```bash
-# Terminal 1: Backend API
-cd server
-npm run dev
-
-# Terminal 2: Frontend Vite
-cd client
-npm run dev
-```
-- Frontend UI: `http://localhost:3000`
-- Backend API: `http://localhost:5000`
+- Frontend UI runs on **`http://localhost:3000`**
+- In local development (`VITE_API_URL` empty), Vite proxies `/api`, `/uploads`, and `/socket.io` to `VITE_API_PROXY_TARGET` (default `http://localhost:5000`).
+- When deploying frontend and backend separately (e.g., Vercel + Render), set `VITE_API_URL` in `frontend/.env` to your deployed backend URL.
 
 ---
 

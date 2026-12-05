@@ -1,0 +1,1261 @@
+{
+  "users": [
+    {
+      "id": "usr-admin-1",
+      "email": "admin@annasetu.org",
+      "password_hash": "$2a$10$UeWUrk971omuQC4Wiq53Wu14c4dUBd599hqGs.LjhmUTAndXApXiy",
+      "role": "admin",
+      "name": "AnnaSetu Admin Officer",
+      "phone": "+91 8354 220011",
+      "status": "active",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "created_at": "2026-11-23T09:28:42.331Z",
+      "updated_at": "2026-11-23T09:28:42.334Z"
+    },
+    {
+      "id": "usr-admin-2",
+      "email": "admin@foodrescue.in",
+      "password_hash": "$2a$10$UeWUrk971omuQC4Wiq53Wu14c4dUBd599hqGs.LjhmUTAndXApXiy",
+      "role": "admin",
+      "name": "AnnaSetu FoodRescue Admin",
+      "phone": "+91 8354 220011",
+      "status": "active",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "created_at": "2026-11-23T09:28:42.334Z",
+      "updated_at": "2026-11-23T09:28:42.334Z"
+    },
+    {
+      "email": "annapurnasevatrust@gmail.com",
+      "password_hash": "$2a$10$lmhEX9gX7AR.zc.TDU4ozeySqyVmYsNxAJWNwAAUualyzBccFzUrS",
+      "role": "donor",
+      "name": "hotel",
+      "phone": "+918088646929",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=hotel",
+      "id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "created_at": "2026-11-23T17:56:08.584Z",
+      "updated_at": "2026-11-23T17:56:08.584Z"
+    },
+    {
+      "email": "annapurnasevatrust1@gmail.com",
+      "password_hash": "$2a$10$wePBR5hvdFl.ntjyYBVup.sBUVn.XkL0VmQ9xhKKLmVlb1XrsZZDO",
+      "role": "ngo",
+      "name": "Annapoorna Seva Trust",
+      "phone": "99922212312",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=Annapoorna%20Seva%20Trust",
+      "id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "created_at": "2026-11-23T18:01:34.666Z",
+      "updated_at": "2026-11-23T18:01:34.666Z"
+    },
+    {
+      "email": "annapurna.restaurant@gmail.com",
+      "password_hash": "$2a$10$Lx4W6SGXwIGrCq4PIL8nUezdSUiKdX4a78k7X3phuDk1g6oGzumLa",
+      "role": "donor",
+      "name": "\tAnnapurna Family Restaurant",
+      "phone": "\t9876543210",
+      "preferred_language": "en",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=%09Annapurna%20Family%20Restaurant",
+      "id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "created_at": "2026-12-01T18:09:54.968Z",
+      "updated_at": "2026-12-01T18:09:54.968Z"
+    },
+    {
+      "email": "annapoorna.trust@example.com",
+      "password_hash": "$2a$10$hBcNnyiv2tCCcppWGJQhtOqTnrYc5MPPuwIOc1O4a/cTC/raAZuGq",
+      "role": "ngo",
+      "name": "\tAnnapoorna Seva Trust",
+      "phone": "+91 9480100000",
+      "preferred_language": "en",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=%09Annapoorna%20Seva%20Trust",
+      "id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "created_at": "2026-12-01T18:21:21.013Z",
+      "updated_at": "2026-12-01T18:21:21.013Z"
+    },
+    {
+      "email": "rahul.patil@example.com",
+      "password_hash": "$2a$10$Z2GMeKGX7MuXuquMIQQVMOj3ufHMWlZQ1jOdGujyP.70Ia/PGDCZq",
+      "role": "volunteer",
+      "name": "\tRahul Patil",
+      "phone": "+91 9876543210",
+      "preferred_language": "en",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=%09Rahul%20Patil",
+      "id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "created_at": "2026-12-01T18:28:45.781Z",
+      "updated_at": "2026-12-01T18:28:45.781Z"
+    }
+  ],
+  "donor_profiles": [
+    {
+      "user_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "organization_name": "hotel",
+      "donor_type": "restaurant",
+      "address": "Tq/jamkhandi, mallikarjun oni, ward no 1 Bagalkot Karnataka India, 587119",
+      "city": "Bagalkote",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "postal_code": "587102",
+      "latitude": 16.1817,
+      "longitude": 75.6958,
+      "contact_person": "hotel",
+      "contact_phone": "+918088646929",
+      "fssai_license": "",
+      "total_donations": 1,
+      "total_meals_donated": 20,
+      "id": "2f0c170d-4073-4517-97e8-51a4d0867758",
+      "created_at": "2026-11-23T17:56:08.586Z",
+      "updated_at": "2026-11-23T17:58:44.741Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "organization_name": "\tAnnapurna Family Restaurant",
+      "donor_type": "restaurant",
+      "address": "Near KSRTC Bus Stand, Bagalkote",
+      "city": "Bagalkote",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "postal_code": "587102",
+      "latitude": 16.3387,
+      "longitude": 75.2889,
+      "contact_person": "\tAnnapurna Family Restaurant",
+      "contact_phone": "\t9876543210",
+      "fssai_license": "\t11223344556677",
+      "total_donations": 1,
+      "total_meals_donated": 60,
+      "id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "created_at": "2026-12-01T18:09:54.971Z",
+      "updated_at": "2026-12-01T18:57:51.137Z"
+    }
+  ],
+  "ngo_profiles": [
+    {
+      "user_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "ngo_name": "Annapoorna Seva Trust",
+      "registration_number": "KAR-BGK-8493",
+      "contact_person": "Annapoorna Seva Trust",
+      "contact_phone": "99922212312",
+      "email": "annapurnasevatrust1@gmail.com",
+      "address": "jamakhandi",
+      "city": "Jamkhandi",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "postal_code": "587101",
+      "latitude": 16.505,
+      "longitude": 75.297,
+      "service_area": "jamakhandi",
+      "storage_capacity_kg": 150,
+      "available_capacity_kg": 150,
+      "max_meals_capacity": 350,
+      "has_cold_storage": true,
+      "accepted_categories": [
+        "cooked_meals",
+        "bakery",
+        "raw_produce",
+        "packaged_food"
+      ],
+      "verification_status": "verified",
+      "total_food_received_kg": 0,
+      "total_meals_distributed": 0,
+      "id": "3b50b21d-f765-487b-b87c-dbec5f71c4f2",
+      "created_at": "2026-11-23T18:01:34.669Z",
+      "updated_at": "2026-11-23T18:01:34.669Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "registration_number": "\tSAMPLE-BGK-NGO-2026-001",
+      "contact_person": "\tAnnapoorna Seva Trust",
+      "contact_phone": "+91 9480100000",
+      "email": "annapoorna.trust@example.com",
+      "address": "Near Navanagar Sector 25, Bagalkote",
+      "city": "Bagalkote",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "postal_code": "587101",
+      "latitude": 16.3388,
+      "longitude": 75.289,
+      "service_area": "Bagalkote City & Navanagar",
+      "storage_capacity_kg": 150,
+      "available_capacity_kg": 125,
+      "max_meals_capacity": 350,
+      "has_cold_storage": true,
+      "accepted_categories": [
+        "cooked_meals",
+        "bakery",
+        "raw_produce",
+        "packaged_food",
+        "dairy",
+        "beverages"
+      ],
+      "verification_status": "verified",
+      "total_food_received_kg": 50,
+      "total_meals_distributed": 120,
+      "id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "created_at": "2026-12-01T18:21:21.015Z",
+      "updated_at": "2026-12-03T14:27:38.575Z"
+    }
+  ],
+  "volunteer_profiles": [
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "full_name": "\tRahul Patil",
+      "phone": "+91 9876543210",
+      "vehicle_type": "bike",
+      "availability_status": "available",
+      "current_latitude": 16.338831,
+      "current_longitude": 75.286924,
+      "city": "Bagalkote",
+      "district": "Bagalkote",
+      "total_deliveries_completed": 2,
+      "rating": 5,
+      "emergency_contact": "\t+91 9845123456",
+      "id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "created_at": "2026-12-01T18:28:45.785Z",
+      "updated_at": "2026-12-03T18:00:00.618Z"
+    }
+  ],
+  "donations": [
+    {
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "donor_phone": "\t9876543210",
+      "food_name": "asdfg",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-01T13:26:00.000Z",
+      "expiry_time": "2026-12-01T21:26:00.000Z",
+      "pickup_deadline": "2026-12-01T17:26:00.000Z",
+      "pickup_address": "Near KSRTC Bus Stand, Bagalkote",
+      "pickup_latitude": 16.3387,
+      "pickup_longitude": 75.2889,
+      "special_instructions": "qwer",
+      "image_url": "/uploads/food-86ab52bb-3953-48a3-9bae-3788adfb43c9.webp",
+      "status": "completed",
+      "quality_assessment_id": "b80454b1-7556-419c-9ba8-1e314875c410",
+      "id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "created_at": "2026-12-01T18:57:51.130Z",
+      "updated_at": "2026-12-03T14:27:38.569Z",
+      "quality_assessment": {
+        "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+        "donor_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+        "donor_name": "\tAnnapurna Family Restaurant",
+        "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\5c3ae6df-f8a7-4a3c-abd8-046c06f54032.webp",
+        "image_url": "/uploads/food_assessments/5c3ae6df-f8a7-4a3c-abd8-046c06f54032.webp",
+        "detected_food_category": "Cooked meals",
+        "is_food": true,
+        "visual_assessment": "No Obvious Visible Warning Signs",
+        "visible_observations": [
+          "Even coloration consistent with freshly prepared curry and rice items.",
+          "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+          "Proper packaging appearance with clean container edges observed."
+        ],
+        "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+        "confidence_label": "High",
+        "requires_human_inspection": true,
+        "human_inspection_status": "pending",
+        "assessment_timestamp": "2026-12-01T18:57:44.757Z",
+        "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+        "fssai_guidelines": [
+          "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+          "Pack in clean, food-grade stainless steel or insulated containers.",
+          "Do not donate meals with off-odors, sour smell, or bubbling texture."
+        ],
+        "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+        "id": "b80454b1-7556-419c-9ba8-1e314875c410",
+        "created_at": "2026-12-01T18:57:44.758Z",
+        "updated_at": "2026-12-01T18:57:51.133Z"
+      },
+      "accepted_by_ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "accepted_ngo_name": "\tAnnapoorna Seva Trust",
+      "assigned_volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "assigned_volunteer_name": "\tRahul Patil"
+    },
+    {
+      "donor_id": "2f0c170d-4073-4517-97e8-51a4d0867758",
+      "donor_name": "hotel",
+      "donor_phone": "+918088646929",
+      "food_name": "photatochips",
+      "food_category": "cooked_meals",
+      "quantity_kg": 20,
+      "meals_count": 20,
+      "is_vegetarian": true,
+      "preparation_time": "2026-11-23T12:27:00.000Z",
+      "expiry_time": "2026-11-23T20:27:00.000Z",
+      "pickup_deadline": "2026-11-23T16:27:00.000Z",
+      "pickup_address": "Tq/jamkhandi, mallikarjun oni, ward no 1 Bagalkot Karnataka India, 587119",
+      "pickup_latitude": 16.1817,
+      "pickup_longitude": 75.6958,
+      "special_instructions": "",
+      "image_url": "/uploads/food_assessments/6ca47cf5-3b42-4260-8553-7933056f43d2.webp",
+      "status": "expired",
+      "quality_assessment_id": "3a18355f-2b0e-40d7-92a9-1bc39833877c",
+      "id": "2412d8e4-2c73-4bf5-bb3e-0d4a4be8219c",
+      "created_at": "2026-11-23T17:58:44.733Z",
+      "updated_at": "2026-12-05T17:28:55.842Z",
+      "quality_assessment": {
+        "donation_id": "2412d8e4-2c73-4bf5-bb3e-0d4a4be8219c",
+        "donor_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+        "donor_name": "hotel",
+        "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\6ca47cf5-3b42-4260-8553-7933056f43d2.webp",
+        "image_url": "/uploads/food_assessments/6ca47cf5-3b42-4260-8553-7933056f43d2.webp",
+        "detected_food_category": "Cooked meals",
+        "is_food": true,
+        "visual_assessment": "No Obvious Visible Warning Signs",
+        "visible_observations": [
+          "Even coloration consistent with freshly prepared curry and rice items.",
+          "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+          "Proper packaging appearance with clean container edges observed."
+        ],
+        "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+        "confidence_label": "High",
+        "requires_human_inspection": true,
+        "human_inspection_status": "pending",
+        "assessment_timestamp": "2026-11-23T17:56:24.990Z",
+        "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+        "fssai_guidelines": [
+          "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+          "Pack in clean, food-grade stainless steel or insulated containers.",
+          "Do not donate meals with off-odors, sour smell, or bubbling texture."
+        ],
+        "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+        "id": "3a18355f-2b0e-40d7-92a9-1bc39833877c",
+        "created_at": "2026-11-23T17:56:24.991Z",
+        "updated_at": "2026-11-23T17:58:44.736Z"
+      },
+      "urgency_level": "expired",
+      "remaining_minutes": 0
+    }
+  ],
+  "donation_requests": [
+    {
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 88,
+      "match_reasons": [
+        "Hyper-local proximity: Located only 0.02 km away in Bagalkote",
+        "Ample capacity: Has 150 kg available (Donation is 25 kg)",
+        "Active requirement: Actively accepts and serves cooked meals",
+        "Has backup refrigeration facilities",
+        "Tight window: Immediate rapid dispatch needed"
+      ],
+      "status": "accepted",
+      "id": "276a32ad-34e8-4659-ab37-1b8d2dc44bed",
+      "created_at": "2026-12-01T18:57:51.142Z",
+      "responded_at": "2026-12-03T14:24:24.694Z"
+    }
+  ],
+  "volunteer_tasks": [
+    {
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "donor_phone": "\t9876543210",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "ngo_phone": "+91 9480100000",
+      "food_name": "asdfg",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "status": "delivered",
+      "pickup_latitude": 16.3387,
+      "pickup_longitude": 75.2889,
+      "pickup_address": "Near KSRTC Bus Stand, Bagalkote",
+      "delivery_latitude": 16.3388,
+      "delivery_longitude": 75.289,
+      "delivery_address": "Near Navanagar Sector 25, Bagalkote",
+      "route_distance_km": 0,
+      "estimated_duration_mins": 1,
+      "verification_code": "FR-8767",
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "id": "124f8400-491a-456f-840b-19df14576f20",
+      "created_at": "2026-12-03T14:24:26.296Z",
+      "updated_at": "2026-12-03T14:27:38.564Z",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "volunteer_name": "\tRahul Patil"
+    }
+  ],
+  "pickup_records": [
+    {
+      "task_id": "124f8400-491a-456f-840b-19df14576f20",
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "pickup_time": "2026-12-03T14:25:53.911Z",
+      "food_condition_verified": true,
+      "quantity_collected_kg": 25,
+      "donor_signature_or_code": "FR-8767",
+      "notes": "Food inspected & picked up from donor",
+      "id": "b52c530b-3c49-483e-b3d0-169244a2ee8b",
+      "created_at": "2026-12-03T14:25:53.911Z"
+    }
+  ],
+  "delivery_records": [
+    {
+      "task_id": "124f8400-491a-456f-840b-19df14576f20",
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "delivery_time": "2026-12-03T14:27:32.428Z",
+      "recipient_signature_or_code": "FR-8767",
+      "meals_distributed_count": 60,
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "rating": 5,
+      "id": "4bc296a5-6a55-4d45-b878-c9bc30d644fd",
+      "created_at": "2026-12-03T14:27:32.428Z"
+    },
+    {
+      "task_id": "124f8400-491a-456f-840b-19df14576f20",
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "delivery_time": "2026-12-03T14:27:38.579Z",
+      "recipient_signature_or_code": "FR-8767",
+      "meals_distributed_count": 60,
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "rating": 5,
+      "id": "645a6f53-6771-43e0-bd3c-8ad1ea6f1e24",
+      "created_at": "2026-12-03T14:27:38.579Z"
+    }
+  ],
+  "notifications": [
+    {
+      "user_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "title": "Donation Deadline Expired",
+      "message": "Your unclaimed surplus listing \"photatochips\" (20 kg) passed its safety deadline and was closed to prevent unsafe distribution.",
+      "type": "donation_expired",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "expired:2412d8e4-2c73-4bf5-bb3e-0d4a4be8219c",
+      "id": "fa9980f5-1832-49b2-bc35-da97d4f43f02",
+      "is_read": false,
+      "created_at": "2026-12-05T17:28:55.844Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "Delivery Confirmed! Excellent Work!",
+      "message": "NGO confirmed delivery of asdfg. 60 meals delivered!",
+      "type": "status_update",
+      "link_url": "/volunteer/dashboard",
+      "id": "9a54be70-f0e8-4f03-8a27-bd87979d8e60",
+      "is_read": true,
+      "created_at": "2026-12-03T14:27:38.585Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Congratulations! Your FoodRescue Digital Impact Certificate is ready.",
+      "message": "Certificate FR-KA-2026-000001 has been issued for your donation of asdfg (25 kg).",
+      "type": "status_update",
+      "link_url": "/donor/dashboard?tab=certificates",
+      "id": "ccafcee7-eeb8-434d-8ba9-8742e3c7d2b9",
+      "is_read": true,
+      "created_at": "2026-12-03T14:27:32.446Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "Delivery Confirmed! Excellent Work!",
+      "message": "NGO confirmed delivery of asdfg. 60 meals delivered!",
+      "type": "status_update",
+      "link_url": "/volunteer/dashboard",
+      "id": "fa0ebab3-36dd-42a2-a062-3df01b32e501",
+      "is_read": true,
+      "created_at": "2026-12-03T14:27:32.437Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Volunteer Assigned to Pickup!",
+      "message": "\tRahul Patil (bike) has accepted your food donation and is heading over.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "cd54ecd8-bb5d-4529-b540-1915a9a49000",
+      "is_read": true,
+      "created_at": "2026-12-03T14:24:55.660Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Donation Accepted by NGO!",
+      "message": "\tAnnapoorna Seva Trust has accepted your donation of asdfg. A volunteer is being dispatched.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "e45a7d46-ea6d-4ef9-92a4-3bae5743e20e",
+      "is_read": true,
+      "created_at": "2026-12-03T14:24:26.301Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "New Food Pickup Opportunity!",
+      "message": "25 kg of asdfg ready for pickup in Near KSRTC Bus Stand, Bagalkote. Distance: 0 km.",
+      "type": "task_assigned",
+      "link_url": "/volunteer/dashboard",
+      "id": "2196dee3-2715-4111-80f9-ff51f5b06322",
+      "is_read": true,
+      "created_at": "2026-12-03T14:24:26.299Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (88%)!",
+      "message": "\tAnnapurna Family Restaurant posted 25 kg of asdfg near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "d2dd7802-32d4-409e-9318-6efb38e1c39d",
+      "is_read": true,
+      "created_at": "2026-12-01T18:57:51.145Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "bgk-city",
+      "name": "Bagalkote (City & Navanagar)",
+      "type": "district",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.1817,
+      "longitude": 75.6958,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-jamkhandi",
+      "name": "Jamkhandi",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.505,
+      "longitude": 75.297,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-mudhol",
+      "name": "Mudhol",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.3389,
+      "longitude": 75.2831,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-badami",
+      "name": "Badami",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 15.9189,
+      "longitude": 75.6792,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-guledagudda",
+      "name": "Guledagudda",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.05,
+      "longitude": 75.7667,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-ilkal",
+      "name": "Ilkal",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 15.961,
+      "longitude": 76.1284,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-hungund",
+      "name": "Hungund",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.061,
+      "longitude": 76.056,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-bilagi",
+      "name": "Bilagi",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.347,
+      "longitude": 75.62,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-rabkavi",
+      "name": "Rabkavi-Banhatti",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.48,
+      "longitude": 75.12,
+      "is_focus_area": true
+    },
+    {
+      "id": "bgk-mahalingpur",
+      "name": "Mahalingpur",
+      "type": "town",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "latitude": 16.388,
+      "longitude": 75.118,
+      "is_focus_area": true
+    },
+    {
+      "id": "kar-hubballi",
+      "name": "Hubballi-Dharwad",
+      "type": "hub",
+      "district": "Dharwad",
+      "state": "Karnataka",
+      "latitude": 15.3647,
+      "longitude": 75.124,
+      "is_focus_area": false
+    },
+    {
+      "id": "kar-belagavi",
+      "name": "Belagavi",
+      "type": "hub",
+      "district": "Belagavi",
+      "state": "Karnataka",
+      "latitude": 15.8497,
+      "longitude": 74.4977,
+      "is_focus_area": false
+    },
+    {
+      "id": "kar-bengaluru",
+      "name": "Bengaluru Capital",
+      "type": "hub",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "is_focus_area": false
+    }
+  ],
+  "food_categories": [
+    {
+      "id": "cooked_meals",
+      "name": "Cooked Meals",
+      "description": "Freshly prepared rice, curries, roti, biryani, sambar",
+      "shelf_life_hours": 6,
+      "requires_refrigeration": false
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery & Bread",
+      "description": "Breads, buns, patties, baked snacks, cakes",
+      "shelf_life_hours": 24,
+      "requires_refrigeration": false
+    },
+    {
+      "id": "raw_produce",
+      "name": "Fresh Fruits & Vegetables",
+      "description": "Surplus farm vegetables, fresh fruits, greens",
+      "shelf_life_hours": 48,
+      "requires_refrigeration": false
+    },
+    {
+      "id": "dairy",
+      "name": "Dairy Products",
+      "description": "Milk, curd, paneer, butter, cheese",
+      "shelf_life_hours": 12,
+      "requires_refrigeration": true
+    },
+    {
+      "id": "packaged_food",
+      "name": "Packaged & Dry Food",
+      "description": "Unopened sealed groceries, biscuits, grains, snacks",
+      "shelf_life_hours": 720,
+      "requires_refrigeration": false
+    },
+    {
+      "id": "beverages",
+      "name": "Packaged Beverages",
+      "description": "Sealed juices, buttermilk, nutritional drinks",
+      "shelf_life_hours": 48,
+      "requires_refrigeration": true
+    }
+  ],
+  "reviews": [],
+  "admin_logs": [
+    {
+      "admin_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "admin_name": "\tRahul Patil",
+      "action": "USER_REGISTERED",
+      "entity_type": "VOLUNTEER",
+      "entity_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "details": "New volunteer account created for \tRahul Patil in Bagalkote, Bagalkote.",
+      "ip_address": "::1",
+      "id": "8e2fc16b-a6fe-415e-b651-013cee7479f8",
+      "created_at": "2026-12-01T18:28:45.789Z"
+    },
+    {
+      "admin_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "admin_name": "\tAnnapoorna Seva Trust",
+      "action": "USER_REGISTERED",
+      "entity_type": "NGO",
+      "entity_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "details": "New ngo account created for \tAnnapoorna Seva Trust in Bagalkote, Bagalkote.",
+      "ip_address": "::1",
+      "id": "6c677865-e184-4b61-8110-db7e4304eaf4",
+      "created_at": "2026-12-01T18:21:21.016Z"
+    },
+    {
+      "admin_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "admin_name": "\tAnnapurna Family Restaurant",
+      "action": "USER_REGISTERED",
+      "entity_type": "DONOR",
+      "entity_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "details": "New donor account created for \tAnnapurna Family Restaurant in Bagalkote, Bagalkote.",
+      "ip_address": "::1",
+      "id": "c008355a-3f46-4ecb-bfd7-f1a69bee9a69",
+      "created_at": "2026-12-01T18:09:54.974Z"
+    },
+    {
+      "admin_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "admin_name": "Annapoorna Seva Trust",
+      "action": "USER_REGISTERED",
+      "entity_type": "NGO",
+      "entity_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "details": "New ngo account created for Annapoorna Seva Trust in Jamkhandi, Bagalkote.",
+      "ip_address": "::1",
+      "id": "28a22168-0af0-4b1a-9dd3-61634d17eb41",
+      "created_at": "2026-11-23T18:01:34.671Z"
+    },
+    {
+      "admin_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "admin_name": "hotel",
+      "action": "USER_REGISTERED",
+      "entity_type": "DONOR",
+      "entity_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "details": "New donor account created for hotel in Bagalkote, Bagalkote.",
+      "ip_address": "::1",
+      "id": "f4ab34a2-9253-408d-b412-ed7d03097f69",
+      "created_at": "2026-11-23T17:56:08.587Z"
+    }
+  ],
+  "chatbot_logs": [
+    {
+      "session_id": "session_1795543129532_3qa66c",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "Find nearby NGOs.",
+      "bot_response": "Here are verified NGOs registered near **Bagalkote District** retrieved directly from the database:\n\n• **Annapoorna Seva Trust**\n  - Address: jamakhandi\n  - Available Capacity: 150 kg\n  - Cold Storage: Equipped (Refrigerated)\n  - Contact: 99922212312\n\nYou can click below to explore all organizations, check live capacities, and calculate delivery routes.",
+      "intent": "find_ngo",
+      "action_buttons": [
+        {
+          "label": "Explore NGOs on Map",
+          "path": "/map"
+        },
+        {
+          "label": "Donate Food Now",
+          "path": "/donor"
+        }
+      ],
+      "matched_ngos": [
+        {
+          "user_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+          "ngo_name": "Annapoorna Seva Trust",
+          "registration_number": "KAR-BGK-8493",
+          "contact_person": "Annapoorna Seva Trust",
+          "contact_phone": "99922212312",
+          "email": "annapurnasevatrust1@gmail.com",
+          "address": "jamakhandi",
+          "city": "Jamkhandi",
+          "district": "Bagalkote",
+          "state": "Karnataka",
+          "postal_code": "587101",
+          "latitude": 16.505,
+          "longitude": 75.297,
+          "service_area": "jamakhandi",
+          "storage_capacity_kg": 150,
+          "available_capacity_kg": 150,
+          "max_meals_capacity": 350,
+          "has_cold_storage": true,
+          "accepted_categories": [
+            "cooked_meals",
+            "bakery",
+            "raw_produce",
+            "packaged_food"
+          ],
+          "verification_status": "verified",
+          "total_food_received_kg": 0,
+          "total_meals_distributed": 0,
+          "id": "3b50b21d-f765-487b-b87c-dbec5f71c4f2",
+          "created_at": "2026-11-23T18:01:34.669Z",
+          "updated_at": "2026-11-23T18:01:34.669Z"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "48f32742-91ef-4fb9-b8f8-72d0bb7b5f27",
+      "created_at": "2026-11-24T17:59:00.399Z"
+    },
+    {
+      "session_id": "session_1795543129532_3qa66c",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "Check food freshness (FreshCheck AI)",
+      "bot_response": "🔍 **FreshCheck AI – Smart Food Quality Assistant:**\n\n• **How it works:** Upload a food photograph before donating. FreshCheck AI scans surface color, texture consistency, visible mold-like growth, packaging integrity, and discoloration to generate a preliminary visual assessment.\n• **The 3 Official Visual Assessment Labels:**\n  1. **No Obvious Visible Warning Signs** – Looks visually normal, but requires checking preparation time, storage temperature, and human inspection.\n  2. **Possible Visible Spoilage Signs** – Visible signs of deterioration detected. Must NOT be distributed.\n  3. **Uncertain – Manual Inspection Required** – Lighting or image clarity is insufficient.\n\n⚠️ **Mandatory Food Safety Rule:**\nAI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and sensory checks.\n\nClick below to try FreshCheck AI right now!",
+      "intent": "freshcheck_ai",
+      "action_buttons": [
+        {
+          "label": "Launch FreshCheck AI",
+          "path": "/freshcheck"
+        },
+        {
+          "label": "Check in Donation Form",
+          "path": "/donor"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "b0a18ef3-50e0-49b8-bb99-2994fa915e4f",
+      "created_at": "2026-11-24T17:58:55.865Z"
+    },
+    {
+      "session_id": "session_1795456129215_k0gnpv",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "Find nearby NGOs.",
+      "bot_response": "Here are verified NGOs registered near **Bagalkote District** retrieved directly from the database:\n\n\n\nYou can click below to explore all organizations, check live capacities, and calculate delivery routes.",
+      "intent": "find_ngo",
+      "action_buttons": [
+        {
+          "label": "Explore NGOs on Map",
+          "path": "/map"
+        },
+        {
+          "label": "Donate Food Now",
+          "path": "/donor"
+        }
+      ],
+      "matched_ngos": [],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "ed4fc59f-6492-4039-967b-8fd3fa189977",
+      "created_at": "2026-11-23T17:49:14.984Z"
+    },
+    {
+      "session_id": "test-session-freshcheck-1",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "How does food freshness detection work with FreshCheck AI?",
+      "bot_response": "🔍 **FreshCheck AI – Smart Food Quality Assistant:**\n\n• **How it works:** Upload a food photograph before donating. FreshCheck AI scans surface color, texture consistency, visible mold-like growth, packaging integrity, and discoloration to generate a preliminary visual assessment.\n• **The 3 Official Visual Assessment Labels:**\n  1. **No Obvious Visible Warning Signs** – Looks visually normal, but requires checking preparation time, storage temperature, and human inspection.\n  2. **Possible Visible Spoilage Signs** – Visible signs of deterioration detected. Must NOT be distributed.\n  3. **Uncertain – Manual Inspection Required** – Lighting or image clarity is insufficient.\n\n⚠️ **Mandatory Food Safety Rule:**\nAI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and sensory checks.\n\nClick below to try FreshCheck AI right now!",
+      "intent": "freshcheck_ai",
+      "action_buttons": [
+        {
+          "label": "Launch FreshCheck AI",
+          "path": "/freshcheck"
+        },
+        {
+          "label": "Check in Donation Form",
+          "path": "/donor"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "bad940e2-d89c-4f9b-8460-407f59d66a51",
+      "created_at": "2026-11-23T10:07:54.365Z"
+    },
+    {
+      "session_id": "session_1795426526072_ee0cfp",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "How does FoodRescue work?",
+      "bot_response": "Here is how food donation works on FoodRescue in 3 simple steps:\n\n1. **Post Donation Details:** Enter the food name, quantity in kg, meal count, preparation time, and pickup deadline.\n2. **Smart NGO Matching:** Nearby verified NGOs in Bagalkote/Karnataka receive instant alerts and accept matching donations.\n3. **Volunteer Collection & Delivery:** Dedicated volunteers receive pickup directions, collect the packed food, and safely deliver it.\n\nSign in as a Food Donor or register your restaurant/hotel to get started.",
+      "intent": "donate_guidance",
+      "action_buttons": [
+        {
+          "label": "Join as Donor",
+          "path": "/register?role=donor"
+        },
+        {
+          "label": "Log In",
+          "path": "/login"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "5372f509-9a10-49b8-9cad-e9e024fc2239",
+      "created_at": "2026-11-23T09:37:11.109Z"
+    },
+    {
+      "session_id": "session_1795426526072_ee0cfp",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "How can I register as an NGO?",
+      "bot_response": "Here are verified NGOs registered near **Bagalkote District** retrieved directly from the database:\n\n\n\nYou can click below to explore all organizations, check live capacities, and calculate delivery routes.",
+      "intent": "find_ngo",
+      "action_buttons": [
+        {
+          "label": "Explore NGOs on Map",
+          "path": "/map"
+        },
+        {
+          "label": "Donate Food Now",
+          "path": "/donor"
+        }
+      ],
+      "matched_ngos": [],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "5566c358-13dd-4bf9-aa8d-3ab58595ebf1",
+      "created_at": "2026-11-23T09:36:40.900Z"
+    }
+  ],
+  "certificates": [
+    {
+      "certificate_number": "FR-KA-2026-000001",
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "donor_user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_display_name": "\tAnnapurna Family Restaurant",
+      "donor_organization_name": "\tAnnapurna Family Restaurant",
+      "food_items": "asdfg",
+      "food_quantity_kg": 25,
+      "estimated_meals": 60,
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "district": "Bagalkote",
+      "state": "Karnataka, India",
+      "completion_date": "2026-12-03T14:27:32.441Z",
+      "issue_date": "2026-12-03T14:27:32.441Z",
+      "verification_token": "b97c5114-1561-4cfc-92e0-5813d03bee85",
+      "status": "valid",
+      "id": "9ed240be-7b96-4c6b-bad9-18c44f8e98b0",
+      "created_at": "2026-12-03T14:27:32.442Z",
+      "updated_at": "2026-12-03T14:27:32.442Z"
+    }
+  ],
+  "food_quality_assessments": [
+    {
+      "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
+      "donor_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\5c3ae6df-f8a7-4a3c-abd8-046c06f54032.webp",
+      "image_url": "/uploads/food_assessments/5c3ae6df-f8a7-4a3c-abd8-046c06f54032.webp",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-12-01T18:57:44.757Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "b80454b1-7556-419c-9ba8-1e314875c410",
+      "created_at": "2026-12-01T18:57:44.758Z",
+      "updated_at": "2026-12-01T18:57:51.133Z"
+    },
+    {
+      "donation_id": "2412d8e4-2c73-4bf5-bb3e-0d4a4be8219c",
+      "donor_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
+      "donor_name": "hotel",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\6ca47cf5-3b42-4260-8553-7933056f43d2.webp",
+      "image_url": "/uploads/food_assessments/6ca47cf5-3b42-4260-8553-7933056f43d2.webp",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T17:56:24.990Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "3a18355f-2b0e-40d7-92a9-1bc39833877c",
+      "created_at": "2026-11-23T17:56:24.991Z",
+      "updated_at": "2026-11-23T17:58:44.736Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\476c3660-2e3c-4fcb-9834-1cec2f1e2602.jpg",
+      "image_url": "/uploads/food_assessments/476c3660-2e3c-4fcb-9834-1cec2f1e2602.jpg",
+      "detected_food_category": "Food category could not be confidently identified.",
+      "is_food": false,
+      "visual_assessment": "Uncertain – Manual Inspection Required",
+      "visible_observations": [
+        "No recognizable edible food structures identified in the uploaded image.",
+        "The photograph appears to feature non-food objects or background scenery.",
+        "Visual analysis could not establish valid nutritional or food-grade criteria."
+      ],
+      "ai_recommendation": "Non-food or ambiguous image detected. Please upload a clear, focused photograph of the surplus food intended for donation.",
+      "confidence_label": "Low",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:09:33.942Z",
+      "storage_guidance": "Applicable only to verified food donations.",
+      "fssai_guidelines": [
+        "Only genuine edible surplus food items are eligible for redistribution.",
+        "Photographs should clearly depict the food in clean packaging."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "2c49adf1-2d2d-4638-a8d1-1dee23f90b21",
+      "created_at": "2026-11-23T10:09:33.942Z",
+      "updated_at": "2026-11-23T10:09:33.942Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\2972df42-8eb2-4002-9dcb-2871d6c2fc3b.jpg",
+      "image_url": "/uploads/food_assessments/2972df42-8eb2-4002-9dcb-2871d6c2fc3b.jpg",
+      "detected_food_category": "Bakery products",
+      "is_food": true,
+      "visual_assessment": "Possible Visible Spoilage Signs",
+      "visible_observations": [
+        "Possible localized discoloration or atypical surface shading observed.",
+        "Surface texture shows irregularity that may indicate loss of moisture or early decay.",
+        "Visual condition does not meet standard redistribution appearance criteria."
+      ],
+      "ai_recommendation": "Possible visible spoilage signs detected. Do not distribute or donate this food until it has been thoroughly assessed by a responsible food safety professional. If spoilage is confirmed, safely discard it.",
+      "confidence_label": "Moderate",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:09:33.936Z",
+      "storage_guidance": "Immediately quarantine affected food away from other donations to prevent cross-contamination.",
+      "fssai_guidelines": [
+        "Food displaying visible spoilage, uncharacteristic odor, or slimy texture must never be distributed.",
+        "Separate immediately and document disposal per food safety protocol."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "c8170b59-0879-43c5-a0b1-794a30ba86c8",
+      "created_at": "2026-11-23T10:09:33.936Z",
+      "updated_at": "2026-11-23T10:09:33.936Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\65fc4486-21a3-4077-83de-670306115f51.jpg",
+      "image_url": "/uploads/food_assessments/65fc4486-21a3-4077-83de-670306115f51.jpg",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:09:33.929Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "383d7147-816d-485e-9347-a3414d5ffabb",
+      "created_at": "2026-11-23T10:09:33.930Z",
+      "updated_at": "2026-11-23T10:09:33.930Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\c103f71e-dda3-4f94-afb1-2acfeba0bff9.jpg",
+      "image_url": "/uploads/food_assessments/c103f71e-dda3-4f94-afb1-2acfeba0bff9.jpg",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:08:19.635Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "a58ea237-6a54-4aeb-bc9a-f92396fb1086",
+      "created_at": "2026-11-23T10:08:19.636Z",
+      "updated_at": "2026-11-23T10:08:19.636Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\3e3b4dc9-587e-4839-9013-d6ce0d435793.jpg",
+      "image_url": "/uploads/food_assessments/3e3b4dc9-587e-4839-9013-d6ce0d435793.jpg",
+      "detected_food_category": "Bakery products",
+      "is_food": true,
+      "visual_assessment": "Possible Visible Spoilage Signs",
+      "visible_observations": [
+        "Possible localized discoloration or atypical surface shading observed.",
+        "Surface texture shows irregularity that may indicate loss of moisture or early decay.",
+        "Visual condition does not meet standard redistribution appearance criteria."
+      ],
+      "ai_recommendation": "Possible visible spoilage signs detected. Do not distribute or donate this food until it has been thoroughly assessed by a responsible food safety professional. If spoilage is confirmed, safely discard it.",
+      "confidence_label": "Moderate",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:08:19.628Z",
+      "storage_guidance": "Immediately quarantine affected food away from other donations to prevent cross-contamination.",
+      "fssai_guidelines": [
+        "Food displaying visible spoilage, uncharacteristic odor, or slimy texture must never be distributed.",
+        "Separate immediately and document disposal per food safety protocol."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "864aa060-26b8-4045-b912-a2f04c0138fd",
+      "created_at": "2026-11-23T10:08:19.628Z",
+      "updated_at": "2026-11-23T10:08:19.628Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\49de4250-2179-426d-9a2e-e0c9b0007637.jpg",
+      "image_url": "/uploads/food_assessments/49de4250-2179-426d-9a2e-e0c9b0007637.jpg",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:08:19.618Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "b5dbd17d-89fc-4551-bfd9-6b44fc5047a2",
+      "created_at": "2026-11-23T10:08:19.618Z",
+      "updated_at": "2026-11-23T10:08:19.618Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\57b920ef-21e3-400e-b59f-4cf97be4ca3c.jpg",
+      "image_url": "/uploads/food_assessments/57b920ef-21e3-400e-b59f-4cf97be4ca3c.jpg",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "Uncertain – Manual Inspection Required",
+      "visible_observations": [
+        "Image file size or resolution is low; fine surface texture and color saturation could not be fully resolved.",
+        "Lighting conditions or focus appear insufficient to rule out microscopic or localized surface changes.",
+        "Preliminary silhouette matches cooked meals."
+      ],
+      "ai_recommendation": "Unable to make a reliable visual assessment due to low image clarity. Please upload a higher-resolution photograph or arrange thorough manual inspection.",
+      "confidence_label": "Low",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:07:54.348Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "e1e6a41b-7db5-4868-9582-574b1839d2eb",
+      "created_at": "2026-11-23T10:07:54.348Z",
+      "updated_at": "2026-11-23T10:07:54.348Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\4d7c064c-4ab4-4644-9816-ec19ace9e88a.jpg",
+      "image_url": "/uploads/food_assessments/4d7c064c-4ab4-4644-9816-ec19ace9e88a.jpg",
+      "detected_food_category": "Bakery products",
+      "is_food": true,
+      "visual_assessment": "Uncertain – Manual Inspection Required",
+      "visible_observations": [
+        "Image file size or resolution is low; fine surface texture and color saturation could not be fully resolved.",
+        "Lighting conditions or focus appear insufficient to rule out microscopic or localized surface changes.",
+        "Preliminary silhouette matches bakery products."
+      ],
+      "ai_recommendation": "Unable to make a reliable visual assessment due to low image clarity. Please upload a higher-resolution photograph or arrange thorough manual inspection.",
+      "confidence_label": "Low",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-11-23T10:07:54.341Z",
+      "storage_guidance": "Store in dry, airtight packaging away from humidity and heat.",
+      "fssai_guidelines": [
+        "Check breads and rolls carefully for white/greenish surface mold.",
+        "Cream-filled pastries must be refrigerated below 4°C.",
+        "Verify best-before dates on packaged baked goods."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "b995e310-e567-4028-87e4-2f7aa98a82e3",
+      "created_at": "2026-11-23T10:07:54.341Z",
+      "updated_at": "2026-11-23T10:07:54.341Z"
+    },
+    {
+      "donor_id": "usr-admin-1",
+      "donor_name": "AnnaSetu Admin Officer",
+      "image_storage_path": "D:\\112\\server\\uploads\\food_assessments\\a035c034-b61b-4f01-8d6e-3e285d07d95b.jpg",
+      "image_url": "/uploads/food_assessments/a035c034-b61b-4f01-8d6e-3e285d07d95b.jpg",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "Uncertain – Manual Inspection Required",
+      "visible_observations": [
+        "Image file size or resolution is low; fine surface texture and color saturation could not be fully resolved.",
+        "Lighting conditions or focus appear insufficient to rule out microscopic or localized surface changes.",
+        "Preliminary silhouette matches cooked meals."
+      ],
+      "ai_recommendation": "Unable to make a reliable visual assessment due to low image clarity. Please upload a higher-resolution photograph or arrange thorough manual inspection.",
+      "confidence_label": "Low",
+      "requires_human_inspection": true,
+      "human_inspection_status": "inspected_accepted",
+      "assessment_timestamp": "2026-11-23T10:07:54.332Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "2ea165e2-231e-46c4-805a-e302a78037d7",
+      "created_at": "2026-11-23T10:07:54.332Z",
+      "updated_at": "2026-11-23T10:07:54.353Z",
+      "inspector_id": "usr-admin-1",
+      "inspector_name": "AnnaSetu Admin Officer",
+      "inspection_notes": "Physical aroma and temperature checks verified safe by Officer.",
+      "inspection_timestamp": "2026-11-23T10:07:54.353Z"
+    }
+  ]
+}
