@@ -6,6 +6,8 @@ import { api, getAssetUrl } from '../services/api';
 import { DonationRequest, VolunteerTask, Donation, FoodQualityAssessment } from '../types';
 import { StatusBadge, UrgencyBadge, VegIndicator } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
+import { TrackingModal } from '../components/qr/TrackingModal';
+import { QRScannerModal } from '../components/qr/QRScannerModal';
 import {
   Building2,
   CheckCircle2,
@@ -26,6 +28,7 @@ import {
   HelpCircle,
   FileCheck2,
   ShieldAlert,
+  QrCode,
 } from 'lucide-react';
 
 export const NGODashboard: React.FC = () => {
@@ -43,6 +46,8 @@ export const NGODashboard: React.FC = () => {
   const [selectedTaskToConfirm, setSelectedTaskToConfirm] = useState<VolunteerTask | null>(null);
   const [verificationCode, setVerificationCode] = useState('');
   const [confirmNotes, setConfirmNotes] = useState('');
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [trackingDonationId, setTrackingDonationId] = useState<string | null>(null);
 
   // FreshCheck Inspection Modal State
   const [inspectionModalOpen, setInspectionModalOpen] = useState(false);
@@ -270,6 +275,15 @@ export const NGODashboard: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-3 z-10">
+          <button
+            type="button"
+            onClick={() => setScannerOpen(true)}
+            className="px-5 py-3 rounded-xl bg-secondary hover:bg-secondary-dark text-white font-bold text-sm shadow-soft transition-all flex items-center gap-2"
+          >
+            <QrCode className="w-4 h-4" />
+            <span>{t('qr.scanQrBtn', 'Scan / Track QR')}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => navigate('/map')}
@@ -660,6 +674,16 @@ export const NGODashboard: React.FC = () => {
 
                   <button
                     type="button"
+                    onClick={() => setTrackingDonationId(task.donation_id)}
+                    className="py-2.5 px-3.5 rounded-xl bg-primary dark:bg-secondary text-white text-xs font-bold flex items-center gap-1 transition-colors"
+                    title="View Live QR Timeline"
+                  >
+                    <QrCode className="w-4 h-4" />
+                    <span>QR</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => navigate(`/map?fromLat=${task.pickup_latitude}&fromLon=${task.pickup_longitude}&toLat=${task.delivery_latitude}&toLon=${task.delivery_longitude}`)}
                     className="py-2.5 px-3.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card hover:bg-surface dark:hover:bg-dark-surface text-charcoal dark:text-dark-text text-xs font-semibold flex items-center gap-1 transition-colors"
                   >
@@ -907,6 +931,18 @@ export const NGODashboard: React.FC = () => {
           </div>
         )}
       </Modal>
+
+      <QRScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+        onActionCompleted={fetchDashboard}
+      />
+
+      <TrackingModal
+        isOpen={Boolean(trackingDonationId)}
+        onClose={() => setTrackingDonationId(null)}
+        donationId={trackingDonationId}
+      />
     </div>
   );
 };

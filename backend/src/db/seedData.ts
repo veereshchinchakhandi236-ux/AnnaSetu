@@ -883,6 +883,8 @@ export async function generateSeedData(): Promise<DatabaseState> {
       },
     ],
     food_quality_assessments: [],
+    qr_tracking: [],
+    donation_tracking_events: [],
   };
 }
 

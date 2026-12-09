@@ -6,6 +6,7 @@ import { db } from '../db/database.js';
 import { config } from '../config.js';
 import { AuthenticatedRequest } from '../middleware/auth.js';
 import { freshCheckVisionService } from '../services/freshCheckVisionService.js';
+import { QRTrackingService } from '../services/qrTrackingService.js';
 import { VisualAssessmentLabel } from '../types/index.js';
 
 export const foodQualityController = {
@@ -125,6 +126,25 @@ export const foodQualityController = {
         return;
       }
 
+      if (updated.donation_id) {
+        try {
+          QRTrackingService.recordLifecycleEvent({
+            donationId: updated.donation_id,
+            eventType: 'FOOD_INSPECTION_COMPLETED',
+            trackingStatus: 'inspected',
+            responsibleUserId: req.user.id,
+            responsibleUserName: inspectorName,
+            responsibleRole: req.user.role,
+            inspectionReferenceId: updated.id,
+            notes: `${status === 'inspected_accepted' ? 'Passed Human Inspection' : 'Rejected on Human Inspection'}: ${updated.inspection_notes}`,
+            notifyTitle: 'Food Safety Inspection Completed',
+            notifyMessage: `${inspectorName} recorded manual inspection as ${status === 'inspected_accepted' ? 'Accepted' : 'Rejected'}.`,
+          });
+        } catch {
+          // Non-blocking
+        }
+      }
+
       res.json({
         message: `Food inspection outcome recorded as ${status === 'inspected_accepted' ? 'Accepted' : 'Rejected'}.`,
         assessment: updated,
@@ -160,6 +180,24 @@ export const foodQualityController = {
       if (!linked) {
         res.status(404).json({ error: 'Assessment not found.' });
         return;
+      }
+
+      try {
+        QRTrackingService.ensureQRForDonation(donation_id);
+        if (assessment.human_inspection_status !== 'pending') {
+          QRTrackingService.recordLifecycleEvent({
+            donationId: donation_id,
+            eventType: 'FOOD_INSPECTION_COMPLETED',
+            trackingStatus: 'inspected',
+            responsibleUserId: assessment.inspector_id || req.user?.id || 'inspector',
+            responsibleUserName: assessment.inspector_name || 'Authorized Inspector',
+            responsibleRole: 'ngo',
+            inspectionReferenceId: assessment.id,
+            notes: assessment.inspection_notes || 'Linked completed food safety inspection.',
+          });
+        }
+      } catch {
+        // Non-blocking
       }
 
       res.json({ message: 'Assessment linked to donation successfully.' });

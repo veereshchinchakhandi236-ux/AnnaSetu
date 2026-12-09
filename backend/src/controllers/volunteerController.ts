@@ -3,6 +3,7 @@ import { db } from '../db/database.js';
 import { AuthenticatedRequest } from '../middleware/auth.js';
 import { RoutingService } from '../services/routingService.js';
 import { ExpiryService } from '../services/expiryService.js';
+import { QRTrackingService } from '../services/qrTrackingService.js';
 
 const VEHICLE_CAPACITY_KG: Record<string, number> = {
   walking: 8,
@@ -223,6 +224,20 @@ export const volunteerController = {
         assigned_volunteer_name: req.volunteerProfile.full_name,
       });
 
+      try {
+        QRTrackingService.recordLifecycleEvent({
+          donationId: task.donation_id,
+          eventType: 'VOLUNTEER_ASSIGNED',
+          trackingStatus: 'accepted',
+          responsibleUserId: req.user!.id,
+          responsibleUserName: req.volunteerProfile.full_name,
+          responsibleRole: 'volunteer',
+          notes: `Volunteer ${req.volunteerProfile.full_name} (${req.volunteerProfile.vehicle_type}) assigned to pickup task`,
+        });
+      } catch {
+        // Non-blocking
+      }
+
       // Notify Donor & NGO
       const donation = db.getDonationById(task.donation_id);
       if (donation) {
@@ -321,6 +336,21 @@ export const volunteerController = {
           status: 'in_transit',
         });
 
+        try {
+          QRTrackingService.recordLifecycleEvent({
+            donationId: task.donation_id,
+            eventType: 'FOOD_PICKED_UP',
+            trackingStatus: 'in_transit',
+            responsibleUserId: req.user!.id,
+            responsibleUserName: req.volunteerProfile.full_name,
+            responsibleRole: 'volunteer',
+            locationLabel: task.pickup_address,
+            notes: notes || 'Food collected in fresh condition from donor.',
+          });
+        } catch {
+          // Non-blocking
+        }
+
         if (donorProf?.user_id) {
           db.createNotification({
             user_id: donorProf.user_id,
@@ -374,6 +404,21 @@ export const volunteerController = {
         db.updateDonation(task.donation_id, {
           status: 'delivered',
         });
+
+        try {
+          QRTrackingService.recordLifecycleEvent({
+            donationId: task.donation_id,
+            eventType: 'FOOD_DELIVERED',
+            trackingStatus: 'delivered',
+            responsibleUserId: req.user!.id,
+            responsibleUserName: req.volunteerProfile.full_name,
+            responsibleRole: 'volunteer',
+            locationLabel: task.delivery_address,
+            notes: notes || 'Delivered to NGO center. Ready for human inspection.',
+          });
+        } catch {
+          // Non-blocking
+        }
 
         // Set volunteer back to available & increment delivery count only once
         db.updateVolunteerProfile(req.volunteerProfile.id, {

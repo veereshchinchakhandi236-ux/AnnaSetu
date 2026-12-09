@@ -336,4 +336,48 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ donation_id: donationId }),
     }),
+
+  // QR-Based Food Donation Tracking & Traceability
+  generateDonationQR: (donationId: string) =>
+    request<any>(`/qr/generate/${encodeURIComponent(donationId)}`, {
+      method: 'POST',
+    }),
+
+  getDonationQR: (donationId: string) =>
+    request<any>(`/qr/${encodeURIComponent(donationId)}`),
+
+  trackDonationQR: (donationId: string) =>
+    request<any>(`/qr/track/${encodeURIComponent(donationId)}`),
+
+  getDonationQRHistory: (donationId: string) =>
+    request<any>(`/qr/history/${encodeURIComponent(donationId)}`),
+
+  scanQR: (data: {
+    qr_input: string;
+    action?: 'view' | 'pickup' | 'deliver' | 'receive';
+    notes?: string;
+  }) =>
+    request<any>('/qr/scan', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  getAdminQROverview: (params?: {
+    search?: string;
+    status?: string;
+    district?: string;
+    startDate?: string;
+    endDate?: string;
+    delayed_only?: boolean;
+  }) => {
+    const clean: Record<string, string> = {};
+    if (params?.search) clean.search = params.search;
+    if (params?.status && params.status !== 'all') clean.status = params.status;
+    if (params?.district && params.district !== 'all') clean.district = params.district;
+    if (params?.startDate) clean.startDate = params.startDate;
+    if (params?.endDate) clean.endDate = params.endDate;
+    if (params?.delayed_only) clean.delayed_only = 'true';
+    const q = Object.keys(clean).length ? `?${new URLSearchParams(clean).toString()}` : '';
+    return request<any>(`/qr/admin/overview${q}`);
+  },
 };

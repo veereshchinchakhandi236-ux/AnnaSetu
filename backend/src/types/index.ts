@@ -392,3 +392,61 @@ export interface FoodQualityAnalytics {
   active_vision_engine: string;
 }
 
+// ============================================================================
+// QR-BASED FOOD DONATION TRACKING & TRACEABILITY TYPES
+// ============================================================================
+
+export type QRTrackingStatus =
+  | 'generated'
+  | 'matched'
+  | 'accepted'
+  | 'in_transit'
+  | 'inspected'
+  | 'delivered'
+  | 'received'
+  | 'expired'
+  | 'cancelled';
+
+export type TrackingEventType =
+  | 'DONATION_CREATED'
+  | 'QR_CODE_GENERATED'
+  | 'NGO_MATCHED'
+  | 'NGO_ACCEPTED'
+  | 'VOLUNTEER_ASSIGNED'
+  | 'FOOD_PICKED_UP'
+  | 'FOOD_INSPECTION_COMPLETED'
+  | 'FOOD_DELIVERED'
+  | 'NGO_RECEIVED_FOOD';
+
+export interface QRTrackingRecord {
+  id: string;
+  qr_code_id: string; // e.g. ASQR-KA-2026-XXXXXX
+  donation_id: string;
+  qr_payload: string;
+  tracking_status: QRTrackingStatus;
+  scan_count: number;
+  last_scanned_at?: string;
+  last_scanned_by_user_id?: string;
+  last_scanned_by_role?: UserRole;
+  generated_by_user_id: string;
+  quality_assessment_id?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DonationTrackingEvent {
+  id: string;
+  donation_id: string;
+  qr_code_id?: string;
+  event_type: TrackingEventType;
+  event_label: string;
+  tracking_status: QRTrackingStatus;
+  timestamp: string;
+  responsible_user_id: string;
+  responsible_user_name: string;
+  responsible_role: UserRole | 'system';
+  inspection_reference_id?: string;
+  notes?: string;
+  location_label?: string;
+}
+

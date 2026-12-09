@@ -4,10 +4,19 @@ import { api, API_ORIGIN } from '../services/api';
 import { useAuth } from './AuthContext';
 import { NotificationItem } from '../types';
 
+export interface QRTrackingRealtimeEvent {
+  donation_id: string;
+  qr_code_id: string;
+  tracking_status: string;
+  event?: any;
+  received_at: number;
+}
+
 interface NotificationContextType {
   notifications: NotificationItem[];
   unreadCount: number;
   connected: boolean;
+  lastTrackingUpdate: QRTrackingRealtimeEvent | null;
   refreshNotifications: () => Promise<void>;
   markAsRead: (id: string) => Promise<void>;
   markAllAsRead: () => Promise<void>;
@@ -19,6 +28,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const { user, token } = useAuth();
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [connected, setConnected] = useState(false);
+  const [lastTrackingUpdate, setLastTrackingUpdate] = useState<QRTrackingRealtimeEvent | null>(null);
 
   const refreshNotifications = useCallback(async () => {
     if (!user || !token) {
@@ -69,6 +79,14 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       });
     });
 
+    socket.on('qr:tracking_updated', (payload: any) => {
+      if (!payload?.donation_id) return;
+      setLastTrackingUpdate({
+        ...payload,
+        received_at: Date.now(),
+      });
+    });
+
     return () => {
       socket.disconnect();
       setConnected(false);
@@ -101,6 +119,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         notifications,
         unreadCount,
         connected,
+        lastTrackingUpdate,
         refreshNotifications,
         markAsRead,
         markAllAsRead,

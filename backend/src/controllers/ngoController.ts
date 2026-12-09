@@ -4,6 +4,7 @@ import { db } from '../db/database.js';
 import { AuthenticatedRequest } from '../middleware/auth.js';
 import { RoutingService } from '../services/routingService.js';
 import { ExpiryService } from '../services/expiryService.js';
+import { QRTrackingService } from '../services/qrTrackingService.js';
 
 export const ngoController = {
   // NGO Dashboard Overview
@@ -207,6 +208,21 @@ export const ngoController = {
         accepted_ngo_name: req.ngoProfile.ngo_name,
       });
 
+      try {
+        QRTrackingService.recordLifecycleEvent({
+          donationId: donation!.id,
+          eventType: 'NGO_ACCEPTED',
+          trackingStatus: 'accepted',
+          responsibleUserId: req.user!.id,
+          responsibleUserName: req.ngoProfile.ngo_name,
+          responsibleRole: 'ngo',
+          locationLabel: req.ngoProfile.address,
+          notes: `${req.ngoProfile.ngo_name} accepted donation`,
+        });
+      } catch {
+        // Non-blocking
+      }
+
       // Deduct available storage capacity from NGO
       const newCapacity = Math.max(0, req.ngoProfile.available_capacity_kg - donation!.quantity_kg);
       db.updateNGOProfile(req.ngoProfile.id, {
@@ -392,6 +408,21 @@ export const ngoController = {
       db.updateDonation(donation.id, {
         status: 'completed',
       });
+
+      try {
+        QRTrackingService.recordLifecycleEvent({
+          donationId: donation.id,
+          eventType: 'NGO_RECEIVED_FOOD',
+          trackingStatus: 'received',
+          responsibleUserId: req.user!.id,
+          responsibleUserName: req.ngoProfile.ngo_name,
+          responsibleRole: 'ngo',
+          locationLabel: req.ngoProfile.address,
+          notes: notes || 'NGO confirmed food receipt and readiness for redistribution.',
+        });
+      } catch {
+        // Non-blocking
+      }
 
       // Update NGO stats
       const receivedKg = donation.quantity_kg;

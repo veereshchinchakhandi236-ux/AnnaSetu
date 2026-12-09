@@ -268,3 +268,147 @@ export interface FoodQualityAnalytics {
   recent_assessments?: FoodQualityAssessment[];
 }
 
+// ============================================================================
+// QR-BASED FOOD DONATION TRACKING & TRACEABILITY TYPES
+// ============================================================================
+
+export type QRTrackingStatus =
+  | 'generated'
+  | 'matched'
+  | 'accepted'
+  | 'in_transit'
+  | 'inspected'
+  | 'delivered'
+  | 'received'
+  | 'expired'
+  | 'cancelled';
+
+export type TrackingEventType =
+  | 'DONATION_CREATED'
+  | 'QR_CODE_GENERATED'
+  | 'NGO_MATCHED'
+  | 'NGO_ACCEPTED'
+  | 'VOLUNTEER_ASSIGNED'
+  | 'FOOD_PICKED_UP'
+  | 'FOOD_INSPECTION_COMPLETED'
+  | 'FOOD_DELIVERED'
+  | 'NGO_RECEIVED_FOOD';
+
+export interface QRTrackingRecord {
+  id: string;
+  qr_code_id: string;
+  donation_id: string;
+  qr_payload: string;
+  tracking_status: QRTrackingStatus;
+  scan_count: number;
+  last_scanned_at?: string;
+  last_scanned_by_user_id?: string;
+  last_scanned_by_role?: UserRole;
+  generated_by_user_id: string;
+  quality_assessment_id?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DonationTrackingEvent {
+  id: string;
+  donation_id: string;
+  qr_code_id?: string;
+  event_type: TrackingEventType;
+  event_label: string;
+  tracking_status: QRTrackingStatus;
+  timestamp: string;
+  responsible_user_id: string;
+  responsible_user_name: string;
+  responsible_role: UserRole | 'system';
+  inspection_reference_id?: string;
+  notes?: string;
+  location_label?: string;
+}
+
+export interface QRTrackingBundle {
+  qr_tracking: QRTrackingRecord;
+  qr_image_data_url?: string;
+  qr_svg?: string;
+  donation: {
+    id: string;
+    food_name: string;
+    food_category: string;
+    quantity_kg: number;
+    meals_count: number;
+    is_vegetarian: boolean;
+    status: DonationStatus;
+    urgency_level?: UrgencyLevel;
+    remaining_minutes?: number;
+    expiry_time: string;
+    pickup_deadline: string;
+    pickup_address: string;
+    district: string;
+    donor_organization: string;
+    ngo_organization: string | null;
+    volunteer_name: string | null;
+    task_id: string | null;
+    task_status: string | null;
+    created_at: string;
+    updated_at: string;
+  };
+  inspection: {
+    assessment_id: string | null;
+    detected_food_category: string | null;
+    visual_assessment: VisualAssessmentLabel | null;
+    ai_recommendation: string | null;
+    confidence_label: ConfidenceLabel | null;
+    assessment_timestamp: string | null;
+    requires_human_inspection: boolean;
+    human_inspection_status: HumanInspectionStatus;
+    inspector_name: string | null;
+    inspection_notes: string | null;
+    inspection_timestamp: string | null;
+    disclaimer: string;
+    approved_for_distribution: boolean;
+  };
+  events: DonationTrackingEvent[];
+  message?: string;
+  already_existed?: boolean;
+}
+
+export interface AdminQRRecordSummary {
+  donation_id: string;
+  qr_code_id: string | null;
+  qr_generated: boolean;
+  food_name: string;
+  food_category: string;
+  quantity_kg: number;
+  meals_count: number;
+  donation_status: DonationStatus;
+  tracking_status: QRTrackingStatus;
+  urgency_level: UrgencyLevel;
+  remaining_minutes: number;
+  donor_organization: string;
+  ngo_organization: string | null;
+  volunteer_name: string | null;
+  district: string;
+  pickup_address: string;
+  human_inspection_status: HumanInspectionStatus;
+  visual_assessment: VisualAssessmentLabel | null;
+  scan_count: number;
+  last_scanned_at: string | null;
+  events_count: number;
+  is_delayed: boolean;
+  delay_reason: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AdminQROverviewResponse {
+  stats: {
+    total_qr_codes: number;
+    total_donations: number;
+    active_tracking_records: number;
+    completed_deliveries: number;
+    pending_inspections: number;
+    delayed_tracking_count: number;
+  };
+  records: AdminQRRecordSummary[];
+}
+

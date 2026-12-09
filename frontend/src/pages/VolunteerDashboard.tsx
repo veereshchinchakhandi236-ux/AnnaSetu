@@ -7,6 +7,8 @@ import { VolunteerTask } from '../types';
 import { StatusBadge, UrgencyBadge } from '../components/common/Badge';
 import { KarnatakaMap } from '../components/map/KarnatakaMap';
 import { Modal } from '../components/common/Modal';
+import { TrackingModal } from '../components/qr/TrackingModal';
+import { QRScannerModal } from '../components/qr/QRScannerModal';
 import {
   Truck,
   MapPin,
@@ -23,6 +25,7 @@ import {
   AlertCircle,
   Building2,
   Utensils,
+  QrCode,
 } from 'lucide-react';
 
 export const VolunteerDashboard: React.FC = () => {
@@ -42,6 +45,9 @@ export const VolunteerDashboard: React.FC = () => {
   // Delivery Proof Modal
   const [proofModalOpen, setProofModalOpen] = useState(false);
   const [proofNotes, setProofNotes] = useState('Delivered directly to NGO distribution team.');
+  const [scannerOpen, setScannerOpen] = useState(false);
+  const [scannerInitialId, setScannerInitialId] = useState<string | undefined>(undefined);
+  const [trackingDonationId, setTrackingDonationId] = useState<string | null>(null);
 
   const fetchDashboard = async () => {
     try {
@@ -224,8 +230,20 @@ export const VolunteerDashboard: React.FC = () => {
           </p>
         </div>
 
-        {/* Controls: Availability & GPS Sync */}
+        {/* Controls: QR Scan, Availability & GPS Sync */}
         <div className="flex flex-wrap items-center gap-3 z-10">
+          <button
+            type="button"
+            onClick={() => {
+              setScannerInitialId(undefined);
+              setScannerOpen(true);
+            }}
+            className="px-4 py-2.5 rounded-xl bg-secondary hover:bg-secondary-dark text-white text-xs font-bold transition-all flex items-center gap-2 shadow-soft"
+          >
+            <QrCode className="w-4 h-4" />
+            <span>{t('qr.scanQrBtn', 'Scan QR Code')}</span>
+          </button>
+
           <button
             type="button"
             onClick={handleToggleAvailability}
@@ -441,6 +459,26 @@ export const VolunteerDashboard: React.FC = () => {
                   <span>Arrived at NGO & Submit Delivery Handover</span>
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setScannerInitialId(activeTask.donation_id);
+                  setScannerOpen(true);
+                }}
+                className="py-3 px-4 rounded-xl bg-primary/10 dark:bg-white/10 text-primary dark:text-dark-text font-bold text-xs flex items-center gap-1.5 hover:bg-primary/15"
+              >
+                <QrCode className="w-4 h-4 text-secondary" />
+                <span>{t('qr.scanTaskQrBtn', 'Scan / Verify Task QR')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTrackingDonationId(activeTask.donation_id)}
+                className="py-3 px-4 rounded-xl border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text font-bold text-xs hover:bg-surface dark:hover:bg-dark-surface"
+              >
+                {t('qr.viewTimelineBtn', 'Tracking Timeline')}
+              </button>
             </div>
           </div>
         </div>
@@ -677,6 +715,19 @@ export const VolunteerDashboard: React.FC = () => {
           </div>
         </form>
       </Modal>
+
+      <QRScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+        initialDonationId={scannerInitialId}
+        onActionCompleted={fetchDashboard}
+      />
+
+      <TrackingModal
+        isOpen={Boolean(trackingDonationId)}
+        onClose={() => setTrackingDonationId(null)}
+        donationId={trackingDonationId}
+      />
     </div>
   );
 };

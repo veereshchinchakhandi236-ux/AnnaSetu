@@ -123,11 +123,11 @@
       "contact_person": "\tAnnapurna Family Restaurant",
       "contact_phone": "\t9876543210",
       "fssai_license": "\t11223344556677",
-      "total_donations": 1,
-      "total_meals_donated": 60,
+      "total_donations": 2,
+      "total_meals_donated": 160,
       "id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
       "created_at": "2026-12-01T18:09:54.971Z",
-      "updated_at": "2026-12-01T18:57:51.137Z"
+      "updated_at": "2026-12-08T18:43:26.411Z"
     }
   ],
   "ngo_profiles": [
@@ -179,7 +179,7 @@
       "longitude": 75.289,
       "service_area": "Bagalkote City & Navanagar",
       "storage_capacity_kg": 150,
-      "available_capacity_kg": 125,
+      "available_capacity_kg": 100,
       "max_meals_capacity": 350,
       "has_cold_storage": true,
       "accepted_categories": [
@@ -191,11 +191,11 @@
         "beverages"
       ],
       "verification_status": "verified",
-      "total_food_received_kg": 50,
-      "total_meals_distributed": 120,
+      "total_food_received_kg": 75,
+      "total_meals_distributed": 220,
       "id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
       "created_at": "2026-12-01T18:21:21.015Z",
-      "updated_at": "2026-12-03T14:27:38.575Z"
+      "updated_at": "2026-12-08T18:54:12.131Z"
     }
   ],
   "volunteer_profiles": [
@@ -209,15 +209,40 @@
       "current_longitude": 75.286924,
       "city": "Bagalkote",
       "district": "Bagalkote",
-      "total_deliveries_completed": 2,
+      "total_deliveries_completed": 3,
       "rating": 5,
       "emergency_contact": "\t+91 9845123456",
       "id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
       "created_at": "2026-12-01T18:28:45.785Z",
-      "updated_at": "2026-12-03T18:00:00.618Z"
+      "updated_at": "2026-12-08T18:54:12.138Z"
     }
   ],
   "donations": [
+    {
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "donor_phone": "\t9876543210",
+      "food_name": "Freshly Prepared Vegetable Rice with Sambar",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 100,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-08T12:50:00.000Z",
+      "expiry_time": "2026-12-11T06:30:00.000Z",
+      "pickup_deadline": "2026-12-09T06:30:00.000Z",
+      "pickup_address": "Green Fresh Vegetable Store, Jamkhandi, Bagalkote",
+      "pickup_latitude": 16.3387,
+      "pickup_longitude": 75.2889,
+      "special_instructions": "\tStore in ventilated crates. Separate damaged vegetables from fresh produce.",
+      "status": "completed",
+      "id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "created_at": "2026-12-08T18:43:26.396Z",
+      "updated_at": "2026-12-08T18:54:12.115Z",
+      "accepted_by_ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "accepted_ngo_name": "\tAnnapoorna Seva Trust",
+      "assigned_volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "assigned_volunteer_name": "\tRahul Patil"
+    },
     {
       "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
       "donor_name": "\tAnnapurna Family Restaurant",
@@ -333,6 +358,24 @@
   ],
   "donation_requests": [
     {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 96,
+      "match_reasons": [
+        "Hyper-local proximity: 0.02 km away in Bagalkote",
+        "Ample storage capacity: 125 kg free (Batch is 25 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Safe window: ~11.8 hrs before deadline"
+      ],
+      "status": "accepted",
+      "id": "888e7b7a-2ee4-45be-a876-58fd5941b4fa",
+      "created_at": "2026-12-08T18:43:26.426Z",
+      "responded_at": "2026-12-08T18:47:35.668Z"
+    },
+    {
       "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
       "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
       "ngo_name": "\tAnnapoorna Seva Trust",
@@ -352,6 +395,33 @@
     }
   ],
   "volunteer_tasks": [
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "donor_phone": "\t9876543210",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "ngo_phone": "+91 9480100000",
+      "food_name": "Freshly Prepared Vegetable Rice with Sambar",
+      "quantity_kg": 25,
+      "meals_count": 100,
+      "status": "delivered",
+      "pickup_latitude": 16.3387,
+      "pickup_longitude": 75.2889,
+      "pickup_address": "Green Fresh Vegetable Store, Jamkhandi, Bagalkote",
+      "delivery_latitude": 16.3388,
+      "delivery_longitude": 75.289,
+      "delivery_address": "Near Navanagar Sector 25, Bagalkote",
+      "route_distance_km": 0,
+      "estimated_duration_mins": 1,
+      "verification_code": "FR-4847",
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "id": "fe0d7852-fc85-496b-830c-604499a7e103",
+      "created_at": "2026-12-08T18:47:37.317Z",
+      "updated_at": "2026-12-08T18:54:12.107Z",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "volunteer_name": "\tRahul Patil"
+    },
     {
       "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
       "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
@@ -393,6 +463,19 @@
       "notes": "Food inspected & picked up from donor",
       "id": "b52c530b-3c49-483e-b3d0-169244a2ee8b",
       "created_at": "2026-12-03T14:25:53.911Z"
+    },
+    {
+      "task_id": "fe0d7852-fc85-496b-830c-604499a7e103",
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "pickup_time": "2026-12-08T18:51:03.549Z",
+      "food_condition_verified": true,
+      "quantity_collected_kg": 25,
+      "donor_signature_or_code": "FR-4847",
+      "notes": "Food inspected & picked up from donor",
+      "id": "77afc252-552a-4494-a68a-d1fee0c198eb",
+      "created_at": "2026-12-08T18:51:03.549Z"
     }
   ],
   "delivery_records": [
@@ -421,9 +504,128 @@
       "rating": 5,
       "id": "645a6f53-6771-43e0-bd3c-8ad1ea6f1e24",
       "created_at": "2026-12-03T14:27:38.579Z"
+    },
+    {
+      "task_id": "fe0d7852-fc85-496b-830c-604499a7e103",
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "delivery_time": "2026-12-08T18:54:12.135Z",
+      "recipient_signature_or_code": "FR-4847",
+      "meals_distributed_count": 100,
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "rating": 5,
+      "id": "c8663c8f-98f5-4e6e-a85f-a9e7bfafcec5",
+      "created_at": "2026-12-08T18:54:12.135Z"
     }
   ],
   "notifications": [
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Congratulations! Your AnnaSetu Digital Impact Certificate is ready.",
+      "message": "Certificate FR-KA-2026-000002 has been issued for your donation of Freshly Prepared Vegetable Rice with Sambar (25 kg).",
+      "type": "certificate_generated",
+      "link_url": "/donor/dashboard?tab=certificates",
+      "dedupe_key": "cert:5e3e995f-94c5-45a1-8a1f-f3800e58b710",
+      "id": "506c1345-6b32-4d92-8b73-4dc49800f672",
+      "is_read": true,
+      "created_at": "2026-12-08T18:54:12.152Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "Delivery Confirmed! Excellent Work!",
+      "message": "NGO confirmed delivery of Freshly Prepared Vegetable Rice with Sambar. 100 meals delivered!",
+      "type": "status_update",
+      "link_url": "/volunteer/dashboard",
+      "dedupe_key": "ngo-confirmed-vol:fe0d7852-fc85-496b-830c-604499a7e103",
+      "id": "e2020a64-795a-42f8-92bf-085c6ddbdd7f",
+      "is_read": true,
+      "created_at": "2026-12-08T18:54:12.142Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Delivery In Progress to Your NGO",
+      "message": "\tRahul Patil is heading to your NGO center with 25 kg of \"Freshly Prepared Vegetable Rice with Sambar\".",
+      "type": "status_update",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "delivery-started:fe0d7852-fc85-496b-830c-604499a7e103",
+      "id": "77b7d81b-df47-4b41-a34a-1d561b95ce91",
+      "is_read": true,
+      "created_at": "2026-12-08T18:51:04.979Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Food Picked Up from Donor",
+      "message": "\tRahul Patil picked up 25 kg of \"Freshly Prepared Vegetable Rice with Sambar\".",
+      "type": "status_update",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "picked-up-ngo:fe0d7852-fc85-496b-830c-604499a7e103",
+      "id": "138976e6-7aae-4b25-a4ce-ccef3ce6038b",
+      "is_read": true,
+      "created_at": "2026-12-08T18:51:03.583Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Food Picked Up by Volunteer",
+      "message": "\tRahul Patil collected \"Freshly Prepared Vegetable Rice with Sambar\" and verified condition.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "picked-up-donor:fe0d7852-fc85-496b-830c-604499a7e103",
+      "id": "74f95678-6a35-459e-8a88-c9685171207a",
+      "is_read": true,
+      "created_at": "2026-12-08T18:51:03.580Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Volunteer Started Pickup Navigation",
+      "message": "\tRahul Patil is on the way to collect \"Freshly Prepared Vegetable Rice with Sambar\".",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "pickup-started:fe0d7852-fc85-496b-830c-604499a7e103",
+      "id": "d4c3f138-8793-49a1-b82f-b6d5f49c160d",
+      "is_read": true,
+      "created_at": "2026-12-08T18:51:01.591Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Volunteer Assigned to Pickup!",
+      "message": "\tRahul Patil (bike) has accepted your food donation and is heading over.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "900d9857-9d2d-4ca7-ab91-92282cc5a3bc",
+      "is_read": true,
+      "created_at": "2026-12-08T18:50:56.600Z"
+    },
+    {
+      "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "title": "Donation Accepted by NGO!",
+      "message": "\tAnnapoorna Seva Trust has accepted your donation of Freshly Prepared Vegetable Rice with Sambar. A volunteer is being dispatched.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "91746855-5bac-4a53-aa80-ca0bb5c6396e",
+      "is_read": true,
+      "created_at": "2026-12-08T18:47:37.336Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "New Food Pickup Opportunity!",
+      "message": "25 kg of Freshly Prepared Vegetable Rice with Sambar ready for pickup in Green Fresh Vegetable Store, Jamkhandi, Bagalkote. Distance: 0.21 km.",
+      "type": "task_assigned",
+      "link_url": "/volunteer/dashboard",
+      "id": "a5ce6c73-83b8-4a33-9234-1083215f93a0",
+      "is_read": true,
+      "created_at": "2026-12-08T18:47:37.326Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (96%)!",
+      "message": "\tAnnapurna Family Restaurant posted 25 kg of Freshly Prepared Vegetable Rice with Sambar near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "b3449715-5423-49b7-92e3-5d750426143c",
+      "is_read": true,
+      "created_at": "2026-12-08T18:43:26.433Z"
+    },
     {
       "user_id": "cde14962-173c-405d-871f-7aa3f5bc00a1",
       "title": "Donation Deadline Expired",
@@ -912,6 +1114,28 @@
   ],
   "certificates": [
     {
+      "certificate_number": "FR-KA-2026-000002",
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
+      "donor_user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_display_name": "\tAnnapurna Family Restaurant",
+      "donor_organization_name": "\tAnnapurna Family Restaurant",
+      "food_items": "Freshly Prepared Vegetable Rice with Sambar",
+      "food_quantity_kg": 25,
+      "estimated_meals": 100,
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "district": "Bagalkote",
+      "state": "Karnataka, India",
+      "completion_date": "2026-12-08T18:54:12.149Z",
+      "issue_date": "2026-12-08T18:54:12.149Z",
+      "verification_token": "ee110be8-896b-471d-a660-aaad3a4042ef",
+      "status": "valid",
+      "id": "5e3e995f-94c5-45a1-8a1f-f3800e58b710",
+      "created_at": "2026-12-08T18:54:12.149Z",
+      "updated_at": "2026-12-08T18:54:12.149Z"
+    },
+    {
       "certificate_number": "FR-KA-2026-000001",
       "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
       "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
@@ -935,6 +1159,35 @@
     }
   ],
   "food_quality_assessments": [
+    {
+      "donor_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "donor_name": "\tAnnapoorna Seva Trust",
+      "image_storage_path": "D:\\112\\backend\\uploads\\food_assessments\\f1bb66a3-558f-49fa-84b3-c3e561256186.webp",
+      "image_url": "/uploads/food_assessments/f1bb66a3-558f-49fa-84b3-c3e561256186.webp",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-12-07T07:12:55.688Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "6df1d466-0fb7-4b10-b39a-72dfa1528178",
+      "created_at": "2026-12-07T07:12:55.689Z",
+      "updated_at": "2026-12-07T07:12:55.689Z"
+    },
     {
       "donation_id": "f5258f38-4e61-4afb-b486-0e84b857f5c0",
       "donor_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
@@ -1256,6 +1509,113 @@
       "inspector_name": "AnnaSetu Admin Officer",
       "inspection_notes": "Physical aroma and temperature checks verified safe by Officer.",
       "inspection_timestamp": "2026-11-23T10:07:54.353Z"
+    }
+  ],
+  "qr_tracking": [
+    {
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-E7BC57\",\"donation_id\":\"786f70b0-c6e6-4dff-b893-27714f6c6c5f\",\"sig\":\"68d1571c5c38edf7\"}",
+      "tracking_status": "received",
+      "scan_count": 0,
+      "generated_by_user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "id": "3a1cb80c-bf31-4df9-add9-e2d22b9d1efc",
+      "created_at": "2026-12-08T18:43:26.458Z",
+      "updated_at": "2026-12-08T18:54:12.124Z"
+    }
+  ],
+  "donation_tracking_events": [
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-08T18:43:26.396Z",
+      "responsible_user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "responsible_user_name": "\tAnnapurna Family Restaurant",
+      "responsible_role": "donor",
+      "location_label": "Green Fresh Vegetable Store, Jamkhandi, Bagalkote",
+      "notes": "Freshly Prepared Vegetable Rice with Sambar (25 kg, 100 meals)",
+      "id": "d5891fb2-da43-4e94-afb4-299c93359cbb"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-08T18:43:26.458Z",
+      "responsible_user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "responsible_user_name": "\tAnnapurna Family Restaurant",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-E7BC57",
+      "id": "fed907d0-5619-4213-b941-180cbc7bfd95"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-08T18:43:26.426Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (96% match)",
+      "id": "761ce6c7-4f79-4455-b348-e1516ccf1983"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "NGO_ACCEPTED",
+      "event_label": "NGO Accepted",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-08T18:47:35.668Z",
+      "responsible_user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "ngo",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "id": "cfe44057-1725-488f-87d4-9c0161373770"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "VOLUNTEER_ASSIGNED",
+      "event_label": "Volunteer Assigned",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-08T18:50:56.550Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "id": "afa5fa9b-5434-404e-a3dc-88699a4cf0e4"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "FOOD_PICKED_UP",
+      "event_label": "Food Picked Up",
+      "tracking_status": "in_transit",
+      "timestamp": "2026-12-08T18:51:03.549Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "location_label": "Green Fresh Vegetable Store, Jamkhandi, Bagalkote",
+      "notes": "Food inspected & picked up from donor",
+      "id": "30621f44-28bf-4473-8a26-92f2f92a7a38"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "NGO_RECEIVED_FOOD",
+      "event_label": "NGO Received Food",
+      "tracking_status": "received",
+      "timestamp": "2026-12-08T18:54:12.115Z",
+      "responsible_user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "ngo",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "id": "2e5c6d88-4879-4e0e-a744-9a4fa3ea5e09"
     }
   ]
 }

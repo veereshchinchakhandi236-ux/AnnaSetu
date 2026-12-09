@@ -6,6 +6,7 @@ import { api, getApiUrl, getAssetUrl } from '../services/api';
 import { Donation, NGOProfile, MatchScoreResult, FoodQualityAssessment } from '../types';
 import { StatusBadge, UrgencyBadge, VegIndicator } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
+import { TrackingModal } from '../components/qr/TrackingModal';
 import { CertificateModal, CertificateData } from '../components/certificate/CertificateModal';
 import {
   Utensils,
@@ -37,6 +38,7 @@ import {
   UploadCloud,
   Camera,
   FileCheck2,
+  QrCode,
 } from 'lucide-react';
 
 export const DonorDashboard: React.FC = () => {
@@ -56,6 +58,7 @@ export const DonorDashboard: React.FC = () => {
   const [certificateStats, setCertificateStats] = useState<any>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateData | null>(null);
   const [copiedCertId, setCopiedCertId] = useState<string | null>(null);
+  const [trackingDonationId, setTrackingDonationId] = useState<string | null>(null);
 
   // New Donation Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -219,7 +222,8 @@ export const DonorDashboard: React.FC = () => {
       }
 
       const res = await api.createDonation(formData);
-      setPostSuccess('Surplus food posted! Our smart engine has notified matching nearby NGOs.');
+      const qrNote = res.qr_tracking?.qr_code_id ? ` Unique QR ID: ${res.qr_tracking.qr_code_id}.` : '';
+      setPostSuccess(`Surplus food posted! Our smart engine has notified matching nearby NGOs.${qrNote}`);
       setIsModalOpen(false);
 
       // Reset form
@@ -789,6 +793,16 @@ export const DonorDashboard: React.FC = () => {
 
                   <button
                     type="button"
+                    onClick={() => setTrackingDonationId(donation.id)}
+                    className="py-2 px-3 rounded-xl bg-secondary hover:bg-secondary-dark text-white text-xs font-bold transition-colors flex items-center gap-1"
+                    title="View QR Code & Timeline"
+                  >
+                    <QrCode className="w-3.5 h-3.5" />
+                    <span>QR</span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => navigate(`/map?lat=${donation.pickup_latitude}&lon=${donation.pickup_longitude}`)}
                     className="py-2 px-3 rounded-xl bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text hover:bg-surface dark:hover:bg-dark-elevated text-xs font-semibold transition-colors"
                     title="View on Map"
@@ -839,13 +853,23 @@ export const DonorDashboard: React.FC = () => {
                       {new Date(donation.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3">
-                      <button
-                        type="button"
-                        onClick={() => handleViewMatches(donation)}
-                        className="text-secondary font-bold hover:underline"
-                      >
-                        Details
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => handleViewMatches(donation)}
+                          className="text-secondary font-bold hover:underline"
+                        >
+                          Details
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTrackingDonationId(donation.id)}
+                          className="text-primary dark:text-accent font-bold hover:underline inline-flex items-center gap-1"
+                        >
+                          <QrCode className="w-3 h-3" />
+                          <span>QR</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -1401,6 +1425,12 @@ export const DonorDashboard: React.FC = () => {
           </div>
         )}
       </Modal>
+
+      <TrackingModal
+        isOpen={Boolean(trackingDonationId)}
+        onClose={() => setTrackingDonationId(null)}
+        donationId={trackingDonationId}
+      />
     </div>
   );
 };

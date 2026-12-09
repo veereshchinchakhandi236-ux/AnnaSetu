@@ -21,6 +21,8 @@ import {
   Certificate,
   FoodQualityAssessment,
   FoodQualityAnalytics,
+  QRTrackingRecord,
+  DonationTrackingEvent,
 } from '../types/index.js';
 
 export interface DatabaseState {
@@ -41,6 +43,8 @@ export interface DatabaseState {
   chatbot_logs: ChatbotLog[];
   certificates: Certificate[];
   food_quality_assessments: FoodQualityAssessment[];
+  qr_tracking: QRTrackingRecord[];
+  donation_tracking_events: DonationTrackingEvent[];
 }
 
 export class Database {
@@ -69,6 +73,12 @@ export class Database {
         }
         if (!Array.isArray(parsed.food_quality_assessments)) {
           parsed.food_quality_assessments = [];
+        }
+        if (!Array.isArray(parsed.qr_tracking)) {
+          parsed.qr_tracking = [];
+        }
+        if (!Array.isArray(parsed.donation_tracking_events)) {
+          parsed.donation_tracking_events = [];
         }
         return parsed;
       } catch (err) {
@@ -104,6 +114,8 @@ export class Database {
       chatbot_logs: [],
       certificates: [],
       food_quality_assessments: [],
+      qr_tracking: [],
+      donation_tracking_events: [],
     };
   }
 
@@ -836,6 +848,115 @@ export class Database {
     };
   }
 
+  // --- QR Tracking & Donation Traceability ---
+  public getQRTrackingRecords(): QRTrackingRecord[] {
+    if (!Array.isArray(this.state.qr_tracking)) {
+      this.state.qr_tracking = [];
+    }
+    return this.state.qr_tracking;
+  }
+
+  public getQRTrackingByDonationId(donationId: string): QRTrackingRecord | undefined {
+    return this.getQRTrackingRecords().find((r) => r.donation_id === donationId);
+  }
+
+  public getQRTrackingByCodeId(qrCodeId: string): QRTrackingRecord | undefined {
+    const clean = qrCodeId.trim().toLowerCase();
+    return this.getQRTrackingRecords().find((r) => r.qr_code_id.toLowerCase() === clean);
+  }
+
+  public createQRTracking(
+    record: Omit<QRTrackingRecord, 'id' | 'created_at' | 'updated_at'>
+  ): QRTrackingRecord {
+    const list = this.getQRTrackingRecords();
+    const existingByDonation = list.find((r) => r.donation_id === record.donation_id);
+    if (existingByDonation) {
+      return existingByDonation;
+    }
+    const existingByCode = list.find(
+      (r) => r.qr_code_id.toLowerCase() === record.qr_code_id.toLowerCase()
+    );
+    if (existingByCode) {
+      return existingByCode;
+    }
+    const now = new Date().toISOString();
+    const created: QRTrackingRecord = {
+      ...record,
+      id: uuidv4(),
+      created_at: now,
+      updated_at: now,
+    };
+    list.push(created);
+    this.save();
+    return created;
+  }
+
+  public updateQRTracking(
+    donationId: string,
+    updates: Partial<QRTrackingRecord>
+  ): QRTrackingRecord | undefined {
+    const list = this.getQRTrackingRecords();
+    const index = list.findIndex((r) => r.donation_id === donationId);
+    if (index === -1) return undefined;
+    list[index] = {
+      ...list[index],
+      ...updates,
+      updated_at: new Date().toISOString(),
+    };
+    this.save();
+    return list[index];
+  }
+
+  public getAllTrackingEvents(): DonationTrackingEvent[] {
+    if (!Array.isArray(this.state.donation_tracking_events)) {
+      this.state.donation_tracking_events = [];
+    }
+    return this.state.donation_tracking_events;
+  }
+
+  public getTrackingEventsByDonationId(donationId: string): DonationTrackingEvent[] {
+    const order: Record<string, number> = {
+      DONATION_CREATED: 1,
+      QR_CODE_GENERATED: 2,
+      NGO_MATCHED: 3,
+      NGO_ACCEPTED: 4,
+      VOLUNTEER_ASSIGNED: 5,
+      FOOD_PICKED_UP: 6,
+      FOOD_INSPECTION_COMPLETED: 7,
+      FOOD_DELIVERED: 8,
+      NGO_RECEIVED_FOOD: 9,
+    };
+    return this.getAllTrackingEvents()
+      .filter((e) => e.donation_id === donationId)
+      .sort((a, b) => {
+        const tDiff = Date.parse(a.timestamp) - Date.parse(b.timestamp);
+        if (Math.abs(tDiff) >= 50) return tDiff;
+        return (order[a.event_type] || 99) - (order[b.event_type] || 99);
+      });
+  }
+
+  public createTrackingEvent(
+    event: Omit<DonationTrackingEvent, 'id'>,
+    dedupeSameType: boolean = true
+  ): DonationTrackingEvent {
+    const list = this.getAllTrackingEvents();
+    if (dedupeSameType) {
+      const existing = list.find(
+        (e) => e.donation_id === event.donation_id && e.event_type === event.event_type
+      );
+      if (existing) {
+        return existing;
+      }
+    }
+    const created: DonationTrackingEvent = {
+      ...event,
+      id: uuidv4(),
+    };
+    list.push(created);
+    this.save();
+    return created;
+  }
+
   // State inspection & DB health metadata
   public getState(): DatabaseState {
     return this.state;
@@ -865,6 +986,8 @@ export class Database {
         delivery_records: this.state.delivery_records.length,
         certificates: (this.state.certificates || []).length,
         food_quality_assessments: (this.state.food_quality_assessments || []).length,
+        qr_tracking: (this.state.qr_tracking || []).length,
+        donation_tracking_events: (this.state.donation_tracking_events || []).length,
         notifications: this.state.notifications.length,
       },
     };

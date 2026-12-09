@@ -3,6 +3,7 @@ import { db } from '../db/database.js';
 import { AuthenticatedRequest } from '../middleware/auth.js';
 import { MatchingEngine } from '../services/matchingEngine.js';
 import { ExpiryService } from '../services/expiryService.js';
+import { QRTrackingService } from '../services/qrTrackingService.js';
 
 export const donationController = {
   // Create donation
@@ -128,10 +129,35 @@ export const donationController = {
         });
       }
 
+      // Automatically generate unique QR tracking record without blocking donation creation
+      let qrTracking = null;
+      try {
+        qrTracking = QRTrackingService.ensureQRForDonation(newDonation.id, {
+          userId: req.user!.id,
+          userName: req.donorProfile.organization_name,
+          role: 'donor',
+        });
+
+        if (matchResults.length > 0 && matchResults[0].is_eligible) {
+          QRTrackingService.recordLifecycleEvent({
+            donationId: newDonation.id,
+            eventType: 'NGO_MATCHED',
+            trackingStatus: 'matched',
+            responsibleUserId: 'system',
+            responsibleUserName: matchResults[0].ngo.ngo_name,
+            responsibleRole: 'system',
+            notes: `Matched with ${matchResults[0].ngo.ngo_name} (${matchResults[0].match_score}% match)`,
+          });
+        }
+      } catch (qrErr) {
+        console.warn('Non-blocking QR auto-generation warning:', qrErr);
+      }
+
       res.status(201).json({
         message: 'Food donation posted successfully and smart matching initiated!',
         donation: ExpiryService.hydrateDonation(newDonation),
         matches: matchResults.slice(0, 5),
+        qr_tracking: qrTracking,
       });
     } catch (err: any) {
       res.status(500).json({ error: err.message });
@@ -305,6 +331,20 @@ export const donationController = {
         type: 'request_received',
         link_url: '/ngo/dashboard',
       });
+
+      try {
+        QRTrackingService.recordLifecycleEvent({
+          donationId: donation.id,
+          eventType: 'NGO_MATCHED',
+          trackingStatus: 'matched',
+          responsibleUserId: req.user?.id || 'system',
+          responsibleUserName: ngo.ngo_name,
+          responsibleRole: req.user?.role || 'donor',
+          notes: `Direct donor dispatch request sent to ${ngo.ngo_name} (${distance} km)`,
+        });
+      } catch {
+        // Ignore non-critical tracking hook error
+      }
 
       res.status(201).json({
         message: `Request sent to ${ngo.ngo_name} successfully.`,
