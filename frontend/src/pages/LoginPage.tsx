@@ -58,6 +58,9 @@ export const LoginPage: React.FC = () => {
       case 'volunteer':
         navigate('/volunteer/dashboard');
         break;
+      case 'delivery_partner':
+        navigate('/delivery-partner/dashboard');
+        break;
       case 'admin':
         navigate('/admin/dashboard');
         break;

@@ -349,5 +349,16 @@
     "notGeneratedYet": "ऑटो-QR लंबित",
     "viewTrackBtn": "ट्रैक और QR",
     "generateQrBtn": "QR बनाएँ"
+  },
+  "backup": {
+    "title": "स्मार्ट बैकअप डिलीवरी",
+    "subtitle": "आस-पास स्वयंसेवक उपलब्ध न होने पर निकटवर्ती कस्बों के स्वयंसेवकों, एनजीओ वाहनों, साझेदार एनजीओ या सत्यापित डिलीवरी भागीदारों को समन्वित करें।",
+    "addVehicle": "एनजीओ वाहन जोड़ें",
+    "deliveryTimeline": "डिलीवरी स्थिति टाइमलाइन",
+    "estimatedEtaLabel": "अनुमानित आगमन समय (OSRM मार्ग)",
+    "confirmedArrivalLabel": "पुष्ट आगमन समय",
+    "deliveryPartnerTab": "डिलीवरी पार्टनर",
+    "deliveryPartnerPortal": "सत्यापित डिलीवरी पार्टनर पोर्टल",
+    "adminMonitoringTitle": "स्मार्ट बैकअप डिलीवरी निगरानी"
   }
 }

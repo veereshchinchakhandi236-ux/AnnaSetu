@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useNotifications } from '../contexts/NotificationContext';
 import { api, getApiUrl, getAssetUrl } from '../services/api';
 import { Donation, NGOProfile, MatchScoreResult, FoodQualityAssessment } from '../types';
 import { StatusBadge, UrgencyBadge, VegIndicator } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
 import { TrackingModal } from '../components/qr/TrackingModal';
+import { DeliveryStatusChip, DeliveryTimelineModal } from '../components/backup/DeliveryStatusTimeline';
 import { CertificateModal, CertificateData } from '../components/certificate/CertificateModal';
 import {
   Utensils,
@@ -39,11 +41,13 @@ import {
   Camera,
   FileCheck2,
   QrCode,
+  Navigation,
 } from 'lucide-react';
 
 export const DonorDashboard: React.FC = () => {
   const { user, profile } = useAuth();
   const { t, formatDate, formatNumber } = useLanguage();
+  const { lastBackupUpdate } = useNotifications();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialTab = searchParams.get('tab') === 'certificates' ? 'certificates' : 'donations';
@@ -59,6 +63,7 @@ export const DonorDashboard: React.FC = () => {
   const [selectedCertificate, setSelectedCertificate] = useState<CertificateData | null>(null);
   const [copiedCertId, setCopiedCertId] = useState<string | null>(null);
   const [trackingDonationId, setTrackingDonationId] = useState<string | null>(null);
+  const [deliveryTimelineDonation, setDeliveryTimelineDonation] = useState<{ id: string; name: string } | null>(null);
 
   // New Donation Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -715,6 +720,7 @@ export const DonorDashboard: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <StatusBadge status={donation.status} />
+                      <DeliveryStatusChip status={donation.delivery_status} backupMode={donation.backup_mode} />
                       {donation.urgency_level && (
                         <UrgencyBadge urgency={donation.urgency_level} remainingMinutes={donation.remaining_minutes} />
                       )}
@@ -799,6 +805,15 @@ export const DonorDashboard: React.FC = () => {
                   >
                     <QrCode className="w-3.5 h-3.5" />
                     <span>QR</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setDeliveryTimelineDonation({ id: donation.id, name: donation.food_name })}
+                    className="py-2 px-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold transition-colors"
+                    title="View Delivery & Backup Timeline"
+                  >
+                    Delivery
                   </button>
 
                   <button
@@ -1279,8 +1294,23 @@ export const DonorDashboard: React.FC = () => {
                     ))}
                   </div>
 
-                  {/* Request Button */}
-                  <div className="flex justify-end pt-1">
+                  {/* Directions & Request Buttons */}
+                  <div className="flex items-center justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMatchesModalOpen(false);
+                        navigate(
+                          `/map?destLat=${match.ngo.latitude}&destLng=${match.ngo.longitude}&destName=${encodeURIComponent(
+                            match.ngo.ngo_name
+                          )}&destType=ngo&destAddress=${encodeURIComponent(match.ngo.address || match.ngo.city || '')}`
+                        );
+                      }}
+                      className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card text-xs font-bold text-primary dark:text-dark-text hover:bg-surface dark:hover:bg-dark-elevated flex items-center gap-1"
+                    >
+                      <Navigation className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Directions</span>
+                    </button>
                     <button
                       type="button"
                       disabled={sendingRequest === match.ngo.id}
@@ -1430,6 +1460,13 @@ export const DonorDashboard: React.FC = () => {
         isOpen={Boolean(trackingDonationId)}
         onClose={() => setTrackingDonationId(null)}
         donationId={trackingDonationId}
+      />
+
+      <DeliveryTimelineModal
+        isOpen={Boolean(deliveryTimelineDonation)}
+        onClose={() => setDeliveryTimelineDonation(null)}
+        donationId={deliveryTimelineDonation?.id || null}
+        foodName={deliveryTimelineDonation?.name}
       />
     </div>
   );

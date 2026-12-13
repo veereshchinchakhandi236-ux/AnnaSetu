@@ -12,11 +12,21 @@ export interface QRTrackingRealtimeEvent {
   received_at: number;
 }
 
+export interface BackupRealtimeEvent {
+  event: string;
+  donation_id: string;
+  delivery_status?: string;
+  assignment_id?: string;
+  timestamp?: string;
+  received_at: number;
+}
+
 interface NotificationContextType {
   notifications: NotificationItem[];
   unreadCount: number;
   connected: boolean;
   lastTrackingUpdate: QRTrackingRealtimeEvent | null;
+  lastBackupUpdate: BackupRealtimeEvent | null;
   refreshNotifications: () => Promise<void>;
   markAsRead: (id: string) => Promise<void>;
   markAllAsRead: () => Promise<void>;
@@ -29,6 +39,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [connected, setConnected] = useState(false);
   const [lastTrackingUpdate, setLastTrackingUpdate] = useState<QRTrackingRealtimeEvent | null>(null);
+  const [lastBackupUpdate, setLastBackupUpdate] = useState<BackupRealtimeEvent | null>(null);
 
   const refreshNotifications = useCallback(async () => {
     if (!user || !token) {
@@ -87,6 +98,14 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
       });
     });
 
+    socket.on('backup:status_updated', (payload: any) => {
+      if (!payload?.donation_id) return;
+      setLastBackupUpdate({
+        ...payload,
+        received_at: Date.now(),
+      });
+    });
+
     return () => {
       socket.disconnect();
       setConnected(false);
@@ -120,6 +139,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         unreadCount,
         connected,
         lastTrackingUpdate,
+        lastBackupUpdate,
         refreshNotifications,
         markAsRead,
         markAllAsRead,

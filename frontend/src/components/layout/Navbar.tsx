@@ -41,6 +41,8 @@ export const Navbar: React.FC = () => {
         return '/ngo/dashboard';
       case 'volunteer':
         return '/volunteer/dashboard';
+      case 'delivery_partner':
+        return '/delivery-partner/dashboard';
       case 'admin':
         return '/admin/dashboard';
       default:

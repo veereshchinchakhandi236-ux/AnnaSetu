@@ -4,6 +4,7 @@ import {
   Polyline,
   GeoJSON as LeafletGeoJSON,
   useMap,
+  useMapEvents,
 } from 'react-leaflet';
 import L from 'leaflet';
 import { AlertTriangle } from 'lucide-react';
@@ -22,6 +23,14 @@ import { DistrictLabels } from './DistrictLabels';
 import { LocationMarkers } from './LocationMarkers';
 import { MapControls } from './MapControls';
 import { MapLegend } from './MapLegend';
+import { NavigationRoutingLayer } from './NavigationRoutingLayer';
+import { ManeuverIcon } from './NavigationPanel';
+import {
+  ActiveNavigationProgress,
+  ComputedNavRoute,
+  formatNavDistance,
+  NavigationPoint,
+} from '../../services/navigationService';
 
 export type { MapMarkerData };
 
@@ -47,6 +56,20 @@ interface KarnatakaMapProps {
   showDistrictBoundaries?: boolean;
   showLegend?: boolean;
   defaultMapMode?: MapViewMode;
+  // Google Maps-style Navigation Props
+  navigationOrigin?: NavigationPoint | null;
+  navigationDestination?: NavigationPoint | null;
+  selectedRouteIndex?: number;
+  rerouteKey?: number;
+  isNavigating?: boolean;
+  navProgress?: ActiveNavigationProgress | null;
+  onSelectRouteIndex?: (idx: number) => void;
+  onRoutesComputed?: (routes: ComputedNavRoute[]) => void;
+  onRoutingError?: (error: string | null) => void;
+  onRoutingLoading?: (loading: boolean) => void;
+  onGetDirections?: (marker: MapMarkerData) => void;
+  pickDestinationMode?: boolean;
+  onPickDestination?: (latitude: number, longitude: number) => void;
 }
 
 // Initial center coordinates covering Karnataka's 31 districts
@@ -131,6 +154,20 @@ const MapViewportController: React.FC<{
   return null;
 };
 
+const MapClickDestinationPicker: React.FC<{
+  enabled: boolean;
+  onPick: (lat: number, lng: number) => void;
+}> = ({ enabled, onPick }) => {
+  useMapEvents({
+    click(e) {
+      if (enabled) {
+        onPick(e.latlng.lat, e.latlng.lng);
+      }
+    },
+  });
+  return null;
+};
+
 export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
   markers,
   selectedMarkerId,
@@ -152,6 +189,19 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
   showDistrictBoundaries = true,
   showLegend,
   defaultMapMode = 'satellite',
+  navigationOrigin = null,
+  navigationDestination = null,
+  selectedRouteIndex = 0,
+  rerouteKey = 0,
+  isNavigating = false,
+  navProgress = null,
+  onSelectRouteIndex,
+  onRoutesComputed,
+  onRoutingError,
+  onRoutingLoading,
+  onGetDirections,
+  pickDestinationMode = false,
+  onPickDestination,
 }) => {
   const effectiveShowLegend = showLegend !== undefined ? showLegend : !height;
 
@@ -212,8 +262,33 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
 
   return (
     <div className="relative w-full rounded-3xl overflow-hidden border border-charcoal/10 dark:border-dark-border shadow-elevated dark:shadow-dark-elevated bg-slate-100 dark:bg-dark-card transition-colors">
+      {/* Floating Live Turn-by-Turn HUD Banner */}
+      {isNavigating && navProgress && (
+        <div className="absolute top-3 left-3 z-[510] max-w-[calc(100%-210px)] sm:max-w-sm bg-[#0F766E]/95 text-white px-3.5 py-2.5 rounded-2xl shadow-elevated backdrop-blur-md border border-white/15 flex items-center gap-3 animate-in fade-in">
+          <div className="p-2 rounded-xl bg-white/15 shrink-0">
+            <ManeuverIcon
+              type={navProgress.nextStep?.type || navProgress.currentStep?.type}
+              modifier={navProgress.nextStep?.modifier || navProgress.currentStep?.modifier}
+              className="w-5 h-5"
+            />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[11px] font-bold text-teal-100">
+              {navProgress.arrived
+                ? 'Destination Reached'
+                : `${formatNavDistance(navProgress.distanceToNextTurnMeters)} • ${navProgress.remainingDistanceKm} km left`}
+            </div>
+            <p className="text-xs font-extrabold truncate">
+              {navProgress.arrived
+                ? `Arrived at ${navigationDestination?.name || 'Destination'}`
+                : navProgress.nextStep?.text || navProgress.currentStep?.text || 'Follow highlighted route'}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Route Summary Banner */}
-      {routeSummary && (
+      {routeSummary && !isNavigating && (
         <div className="absolute top-3 left-3 z-[500] max-w-[calc(100%-210px)] bg-primary/95 dark:bg-dark-card/95 text-white px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-elevated dark:shadow-dark-elevated backdrop-blur-md flex items-center gap-2 border border-white/10 dark:border-dark-border animate-in fade-in">
           <span className="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse shrink-0" />
           <span className="truncate">OSRM Route: {routeSummary}</span>
@@ -243,12 +318,19 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
         </div>
       )}
 
+      {/* Pick Destination Helper Banner */}
+      {pickDestinationMode && (
+        <div className="absolute top-3 left-3 z-[520] bg-blue-600 text-white px-3.5 py-2 rounded-2xl text-xs font-bold shadow-elevated flex items-center gap-2 animate-pulse">
+          <span>Tap anywhere on the map to set your destination &amp; calculate GPS route</span>
+        </div>
+      )}
+
       {/* Responsive React-Leaflet Map Container */}
       <div
         style={height ? { height } : undefined}
-        className={
+        className={`${
           height ? 'w-full relative z-10' : 'w-full h-[420px] md:h-[520px] lg:h-[620px] min-h-[400px] relative z-10'
-        }
+        } ${pickDestinationMode ? 'cursor-crosshair' : ''}`}
       >
         <MapContainer
           center={center}
@@ -266,6 +348,10 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
             selectedDistrict={activeSelectedDistrict}
             routeGeometry={routeGeometry}
           />
+
+          {onPickDestination && (
+            <MapClickDestinationPicker enabled={pickDestinationMode} onPick={onPickDestination} />
+          )}
 
           {/* Authentic Karnataka State Outer Boundary */}
           {stateBoundary && (
@@ -302,8 +388,8 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
             />
           )}
 
-          {/* OSRM Route Polyline */}
-          {routeGeometry && routeGeometry.length > 0 && (
+          {/* OSRM Route Polyline (legacy prop) */}
+          {!navigationOrigin && routeGeometry && routeGeometry.length > 0 && (
             <Polyline
               positions={routeGeometry}
               pathOptions={{
@@ -315,13 +401,30 @@ export const KarnatakaMap: React.FC<KarnatakaMapProps> = ({
             />
           )}
 
+          {/* Leaflet Routing Machine + OSRM Turn-by-Turn Navigation Layer */}
+          {navigationOrigin && navigationDestination && onRoutesComputed && onRoutingError && onRoutingLoading && (
+            <NavigationRoutingLayer
+              origin={navigationOrigin}
+              destination={navigationDestination}
+              selectedRouteIndex={selectedRouteIndex}
+              rerouteKey={rerouteKey}
+              isNavigating={isNavigating}
+              onSelectRouteIndex={onSelectRouteIndex}
+              onRoutesComputed={onRoutesComputed}
+              onRoutingError={onRoutingError}
+              onRoutingLoading={onRoutingLoading}
+            />
+          )}
+
           {/* Interactive Database Location Markers + User Location */}
           <LocationMarkers
             markers={markers}
             selectedMarkerId={selectedMarkerId}
             userLocation={userLocation}
+            isNavigating={isNavigating}
             onSelectMarker={onSelectMarker}
             onViewProfile={onViewProfile}
+            onGetDirections={onGetDirections}
           />
 
           {/* Floating Controls & Satellite/Street Switcher */}

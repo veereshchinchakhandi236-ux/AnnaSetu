@@ -47,6 +47,8 @@ export const authController = {
         profile = db.getNGOProfileByUserId(user.id);
       } else if (user.role === 'volunteer') {
         profile = db.getVolunteerProfileByUserId(user.id);
+      } else if (user.role === 'delivery_partner') {
+        profile = db.getDeliveryPartnerByUserId(user.id);
       }
 
       const { password_hash, ...safeUser } = user;
@@ -96,8 +98,10 @@ export const authController = {
         return;
       }
 
-      if (!['donor', 'ngo', 'volunteer'].includes(role)) {
-        res.status(400).json({ error: 'Invalid role. Allowed registration roles: donor, ngo, volunteer.' });
+      if (!['donor', 'ngo', 'volunteer', 'delivery_partner'].includes(role)) {
+        res.status(400).json({
+          error: 'Invalid role. Allowed registration roles: donor, ngo, volunteer, delivery_partner.',
+        });
         return;
       }
 
@@ -193,6 +197,68 @@ export const authController = {
           rating: 5.0,
           emergency_contact: req.body.emergency_contact || '',
         });
+      } else if (role === 'delivery_partner') {
+        const partnerLoc = req.body.current_location || address || `${defaultCity}, ${defaultDistrict}`;
+        const docsRaw = req.body.verification_documents;
+        const verificationDocs = Array.isArray(docsRaw)
+          ? docsRaw.map(String)
+          : typeof docsRaw === 'string' && docsRaw.trim()
+          ? docsRaw.split(',').map((s: string) => s.trim()).filter(Boolean)
+          : ['Commercial Permit / KYC Submitted'];
+
+        const serviceLocsRaw = req.body.service_locations;
+        const serviceLocations = Array.isArray(serviceLocsRaw)
+          ? serviceLocsRaw.map(String)
+          : typeof serviceLocsRaw === 'string' && serviceLocsRaw.trim()
+          ? serviceLocsRaw.split(',').map((s: string) => s.trim()).filter(Boolean)
+          : [defaultCity, defaultDistrict];
+
+        const partner = db.createDeliveryPartner({
+          user_id: newUser.id,
+          organization_name: organization_name || name,
+          owner_name: req.body.owner_name || name,
+          contact_number: phone || '+91 98450 00000',
+          email,
+          service_locations: serviceLocations,
+          current_location: partnerLoc,
+          latitude: lat,
+          longitude: lon,
+          availability_status: 'available',
+          verification_status: 'pending',
+          verification_documents: verificationDocs,
+          rating: 5.0,
+          total_deliveries_completed: 0,
+        });
+
+        // Register initial fleet vehicle if provided
+        if (req.body.registration_number || vehicle_type) {
+          db.createPartnerVehicle({
+            partner_id: partner.id,
+            vehicle_type: vehicle_type || 'Van',
+            registration_number: req.body.registration_number || `KA-29-DP-${Math.floor(1000 + Math.random() * 8999)}`,
+            driver_name: req.body.driver_name || req.body.owner_name || name,
+            driver_contact: req.body.driver_contact || phone || '+91 98450 00000',
+            capacity_kg: req.body.capacity_kg ? Math.max(10, parseFloat(req.body.capacity_kg)) : 120,
+            availability_status: 'available',
+            current_location: partnerLoc,
+            latitude: lat,
+            longitude: lon,
+          });
+        }
+
+        // Notify admins for verification review
+        for (const adminUser of db.getUsers().filter((u) => u.role === 'admin')) {
+          db.createNotification({
+            user_id: adminUser.id,
+            title: 'New Delivery Partner Verification Pending',
+            message: `${partner.organization_name} (${defaultCity}) registered as a backup delivery partner and requires document verification.`,
+            type: 'alert',
+            link_url: '/admin/dashboard',
+            dedupe_key: `verify-dp:${partner.id}:${adminUser.id}`,
+          });
+        }
+
+        createdProfile = partner;
       }
 
       // Add audit log
@@ -237,6 +303,8 @@ export const authController = {
         profile = db.getNGOProfileByUserId(req.user.id);
       } else if (req.user.role === 'volunteer') {
         profile = db.getVolunteerProfileByUserId(req.user.id);
+      } else if (req.user.role === 'delivery_partner') {
+        profile = db.getDeliveryPartnerByUserId(req.user.id);
       }
 
       res.json({
@@ -325,6 +393,20 @@ export const authController = {
           'emergency_contact',
         ]);
         updatedProfile = db.updateVolunteerProfile(req.volunteerProfile.id, volUpdates);
+      } else if (req.user.role === 'delivery_partner' && req.deliveryPartnerProfile) {
+        // Strict allowlist: never allow verification_status or ratings self-tampering
+        const dpUpdates = pickAllowed(rawUpdates, [
+          'organization_name',
+          'owner_name',
+          'contact_number',
+          'service_locations',
+          'current_location',
+          'latitude',
+          'longitude',
+          'availability_status',
+          'verification_documents',
+        ]);
+        updatedProfile = db.updateDeliveryPartner(req.deliveryPartnerProfile.id, dpUpdates);
       }
 
       const safeUser = updatedUser ? (({ password_hash, ...rest }) => rest)(updatedUser) : null;

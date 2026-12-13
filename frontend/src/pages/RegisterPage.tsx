@@ -21,9 +21,13 @@ export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  // Selected role tab: donor, ngo, or volunteer
-  const initialRole = (searchParams.get('role') as 'donor' | 'ngo' | 'volunteer') || 'donor';
-  const [role, setRole] = useState<'donor' | 'ngo' | 'volunteer'>(initialRole);
+  // Selected role tab: donor, ngo, volunteer, or delivery_partner
+  const initialRoleParam = searchParams.get('role');
+  const initialRole =
+    initialRoleParam === 'ngo' || initialRoleParam === 'volunteer' || initialRoleParam === 'delivery_partner'
+      ? initialRoleParam
+      : 'donor';
+  const [role, setRole] = useState<'donor' | 'ngo' | 'volunteer' | 'delivery_partner'>(initialRole);
 
   // Common Form Fields
   const [name, setName] = useState('');
@@ -57,12 +61,27 @@ export const RegisterPage: React.FC = () => {
   const [vehicleType, setVehicleType] = useState('bike');
   const [emergencyContact, setEmergencyContact] = useState('');
 
+  // Delivery Partner-specific
+  const [dpOwnerName, setDpOwnerName] = useState('');
+  const [dpVehicleType, setDpVehicleType] = useState('van');
+  const [dpRegistrationNumber, setDpRegistrationNumber] = useState('');
+  const [dpDriverName, setDpDriverName] = useState('');
+  const [dpDriverContact, setDpDriverContact] = useState('');
+  const [dpCapacityKg, setDpCapacityKg] = useState('250');
+  const [dpServiceLocations, setDpServiceLocations] = useState('Bagalkote, Jamkhandi, Mudhol, Ilkal');
+  const [dpVerificationDocs, setDpVerificationDocs] = useState('RC-KA29-VERIFIED-2026');
+
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const roleParam = searchParams.get('role');
-    if (roleParam === 'donor' || roleParam === 'ngo' || roleParam === 'volunteer') {
+    if (
+      roleParam === 'donor' ||
+      roleParam === 'ngo' ||
+      roleParam === 'volunteer' ||
+      roleParam === 'delivery_partner'
+    ) {
       setRole(roleParam);
     }
   }, [searchParams]);
@@ -161,6 +180,22 @@ export const RegisterPage: React.FC = () => {
       } else if (role === 'volunteer') {
         payload.vehicle_type = vehicleType;
         payload.emergency_contact = emergencyContact;
+      } else if (role === 'delivery_partner') {
+        payload.organization_name = name;
+        payload.owner_name = dpOwnerName || name;
+        payload.vehicle_type = dpVehicleType;
+        payload.registration_number = dpRegistrationNumber || `KA29DP${Math.floor(1000 + Math.random() * 9000)}`;
+        payload.driver_name = dpDriverName || dpOwnerName || name;
+        payload.driver_contact = dpDriverContact || phone;
+        payload.capacity_kg = Number(dpCapacityKg) || 250;
+        payload.service_locations = dpServiceLocations
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+        payload.verification_documents = dpVerificationDocs
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
       }
 
       await register(payload);
@@ -169,6 +204,7 @@ export const RegisterPage: React.FC = () => {
       if (role === 'donor') navigate('/donor/dashboard');
       else if (role === 'ngo') navigate('/ngo/dashboard');
       else if (role === 'volunteer') navigate('/volunteer/dashboard');
+      else if (role === 'delivery_partner') navigate('/delivery-partner/dashboard');
     } catch (err: any) {
       setError(err.message || 'Registration failed.');
     } finally {
@@ -203,12 +239,12 @@ export const RegisterPage: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Main Role Selector Tabs */}
-        <div className="grid grid-cols-3 gap-3 mb-8 bg-surface dark:bg-dark-elevated p-1.5 rounded-2xl border border-charcoal/10 dark:border-dark-border">
+        {/* 4 Main Role Selector Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8 bg-surface dark:bg-dark-elevated p-1.5 rounded-2xl border border-charcoal/10 dark:border-dark-border">
           <button
             type="button"
             onClick={() => setRole('donor')}
-            className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
+            className={`py-3 px-2 rounded-xl text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
               role === 'donor'
                 ? 'bg-primary dark:bg-secondary text-white shadow-md'
                 : 'text-charcoal/70 dark:text-dark-muted hover:bg-white/80 dark:hover:bg-dark-card'
@@ -221,7 +257,7 @@ export const RegisterPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setRole('ngo')}
-            className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
+            className={`py-3 px-2 rounded-xl text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
               role === 'ngo'
                 ? 'bg-emerald text-white shadow-md'
                 : 'text-charcoal/70 dark:text-dark-muted hover:bg-white/80 dark:hover:bg-dark-card'
@@ -234,7 +270,7 @@ export const RegisterPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setRole('volunteer')}
-            className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
+            className={`py-3 px-2 rounded-xl text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
               role === 'volunteer'
                 ? 'bg-secondary text-white shadow-md'
                 : 'text-charcoal/70 dark:text-dark-muted hover:bg-white/80 dark:hover:bg-dark-card'
@@ -242,6 +278,19 @@ export const RegisterPage: React.FC = () => {
           >
             <Truck className="w-4 h-4" />
             <span>Volunteer</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRole('delivery_partner')}
+            className={`py-3 px-2 rounded-xl text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1.5 transition-all ${
+              role === 'delivery_partner'
+                ? 'bg-amber-600 text-white shadow-md'
+                : 'text-charcoal/70 dark:text-dark-muted hover:bg-white/80 dark:hover:bg-dark-card'
+            }`}
+          >
+            <Truck className="w-4 h-4" />
+            <span>{t('backup.deliveryPartnerTab', 'Delivery Partner')}</span>
           </button>
         </div>
 
@@ -267,6 +316,8 @@ export const RegisterPage: React.FC = () => {
                     ? 'Restaurant / Organization / Name *'
                     : role === 'ngo'
                     ? 'NGO / Trust Name *'
+                    : role === 'delivery_partner'
+                    ? 'Logistics Business / Partner Name *'
                     : 'Full Name *'}
                 </label>
                 <input
@@ -278,6 +329,8 @@ export const RegisterPage: React.FC = () => {
                       ? 'e.g. Grand Heritage Canteen'
                       : role === 'ngo'
                       ? 'e.g. Annapoorna Seva Trust'
+                      : role === 'delivery_partner'
+                      ? 'e.g. Bagalkote Green Fleet Logistics'
                       : 'e.g. Basavaraj Patil'
                   }
                   required
@@ -570,6 +623,125 @@ export const RegisterPage: React.FC = () => {
             </div>
           )}
 
+          {role === 'delivery_partner' && (
+            <div className="space-y-4">
+              <h4 className="text-sm font-bold text-primary dark:text-dark-text font-serif uppercase tracking-wider border-b dark:border-dark-border pb-1">
+                Verified Delivery Partner &amp; Vehicle Details
+              </h4>
+              <p className="text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800">
+                New Delivery Partners start in Pending Verification status. Admin approval is required before receiving backup pickup assignments.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Owner / Coordinator Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={dpOwnerName}
+                    onChange={e => setDpOwnerName(e.target.value)}
+                    placeholder="e.g. Mahesh Kulkarni"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Vehicle Type *
+                  </label>
+                  <select
+                    value={dpVehicleType}
+                    onChange={e => setDpVehicleType(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  >
+                    <option value="van">Cargo Van / Tempo</option>
+                    <option value="mini_truck">Mini Truck / Pickup</option>
+                    <option value="refrigerated_van">Insulated / Refrigerated Van</option>
+                    <option value="car">Car / SUV</option>
+                    <option value="three_wheeler">Cargo Auto / E-Cart</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Vehicle Registration Number *
+                  </label>
+                  <input
+                    type="text"
+                    value={dpRegistrationNumber}
+                    onChange={e => setDpRegistrationNumber(e.target.value)}
+                    placeholder="e.g. KA29-A-4821"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Capacity (kg) *
+                  </label>
+                  <input
+                    type="number"
+                    min={10}
+                    max={5000}
+                    value={dpCapacityKg}
+                    onChange={e => setDpCapacityKg(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Driver Name *
+                  </label>
+                  <input
+                    type="text"
+                    value={dpDriverName}
+                    onChange={e => setDpDriverName(e.target.value)}
+                    placeholder="Driver full name"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Driver Contact Number *
+                  </label>
+                  <input
+                    type="tel"
+                    value={dpDriverContact}
+                    onChange={e => setDpDriverContact(e.target.value)}
+                    placeholder="+91 98450 00000"
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Service Towns / Corridors (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={dpServiceLocations}
+                    onChange={e => setDpServiceLocations(e.target.value)}
+                    placeholder="Bagalkote, Jamkhandi, Mudhol, Ilkal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-charcoal dark:text-dark-text mb-1">
+                    Verification Document / Permit IDs
+                  </label>
+                  <input
+                    type="text"
+                    value={dpVerificationDocs}
+                    onChange={e => setDpVerificationDocs(e.target.value)}
+                    placeholder="RC-Number, Permit-ID, FSSAI-Transporter"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-bg text-charcoal dark:text-dark-text text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={loading}
@@ -578,13 +750,15 @@ export const RegisterPage: React.FC = () => {
                 ? 'bg-emerald hover:bg-emerald-dark'
                 : role === 'volunteer'
                 ? 'bg-secondary hover:bg-secondary-dark'
+                : role === 'delivery_partner'
+                ? 'bg-amber-600 hover:bg-amber-700'
                 : 'bg-primary hover:bg-primary-700'
             }`}
           >
             {loading ? (
               <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
-              <span>Complete {role.toUpperCase()} Registration & Enter Portal</span>
+              <span>Complete {role.replace('_', ' ').toUpperCase()} Registration & Enter Portal</span>
             )}
           </button>
         </form>

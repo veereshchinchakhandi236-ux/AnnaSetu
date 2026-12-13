@@ -302,3 +302,139 @@ CREATE INDEX IF NOT EXISTS idx_food_quality_donor ON food_quality_assessments(do
 CREATE INDEX IF NOT EXISTS idx_food_quality_donation ON food_quality_assessments(donation_id);
 CREATE INDEX IF NOT EXISTS idx_food_quality_assessment ON food_quality_assessments(visual_assessment);
 CREATE INDEX IF NOT EXISTS idx_food_quality_status ON food_quality_assessments(human_inspection_status);
+
+-- ============================================================================
+-- SMART BACKUP DELIVERY MANAGEMENT SYSTEM SCHEMA EXTENSIONS
+-- ============================================================================
+
+-- 16. NGO OWNED VEHICLES
+CREATE TABLE IF NOT EXISTS ngo_vehicles (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    ngo_id UUID NOT NULL REFERENCES ngo_profiles(id) ON DELETE CASCADE,
+    vehicle_type VARCHAR(50) NOT NULL,
+    registration_number VARCHAR(50) NOT NULL,
+    driver_name VARCHAR(255) NOT NULL,
+    driver_contact VARCHAR(50) NOT NULL,
+    capacity_kg DOUBLE PRECISION NOT NULL,
+    availability_status VARCHAR(30) NOT NULL DEFAULT 'available' CHECK (availability_status IN ('available', 'assigned', 'offline')),
+    current_location TEXT NOT NULL,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL,
+    assigned_donation_id UUID REFERENCES donations(id) ON DELETE SET NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_ngo_vehicles_ngo ON ngo_vehicles(ngo_id);
+
+-- 17. VERIFIED DELIVERY PARTNERS
+CREATE TABLE IF NOT EXISTS delivery_partners (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    organization_name VARCHAR(255) NOT NULL,
+    owner_name VARCHAR(255) NOT NULL,
+    contact_number VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    service_locations TEXT[] DEFAULT ARRAY['Bagalkote']::TEXT[],
+    current_location TEXT NOT NULL,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL,
+    availability_status VARCHAR(30) NOT NULL DEFAULT 'available' CHECK (availability_status IN ('available', 'busy', 'offline')),
+    verification_status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (verification_status IN ('pending', 'verified', 'rejected', 'suspended')),
+    verification_documents TEXT[] DEFAULT ARRAY[]::TEXT[],
+    verification_notes TEXT,
+    rating DOUBLE PRECISION DEFAULT 5.0,
+    total_deliveries_completed INT DEFAULT 0,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_delivery_partners_user ON delivery_partners(user_id);
+CREATE INDEX IF NOT EXISTS idx_delivery_partners_status ON delivery_partners(verification_status);
+
+-- 18. DELIVERY PARTNER VEHICLES
+CREATE TABLE IF NOT EXISTS partner_vehicles (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    partner_id UUID NOT NULL REFERENCES delivery_partners(id) ON DELETE CASCADE,
+    vehicle_type VARCHAR(50) NOT NULL,
+    registration_number VARCHAR(50) NOT NULL,
+    driver_name VARCHAR(255) NOT NULL,
+    driver_contact VARCHAR(50) NOT NULL,
+    capacity_kg DOUBLE PRECISION NOT NULL,
+    availability_status VARCHAR(30) NOT NULL DEFAULT 'available' CHECK (availability_status IN ('available', 'assigned', 'offline')),
+    current_location TEXT NOT NULL,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL,
+    assigned_donation_id UUID REFERENCES donations(id) ON DELETE SET NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_partner_vehicles_partner ON partner_vehicles(partner_id);
+
+-- 19. BACKUP DELIVERY REQUESTS
+CREATE TABLE IF NOT EXISTS backup_delivery_requests (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    donation_id UUID NOT NULL REFERENCES donations(id) ON DELETE CASCADE,
+    task_id UUID REFERENCES volunteer_tasks(id) ON DELETE SET NULL,
+    accepting_ngo_id UUID NOT NULL REFERENCES ngo_profiles(id) ON DELETE CASCADE,
+    option_type VARCHAR(40) NOT NULL CHECK (option_type IN ('expanded_volunteer', 'ngo_vehicle', 'partner_ngo', 'delivery_partner')),
+    target_provider_id VARCHAR(100) NOT NULL,
+    target_vehicle_id VARCHAR(100),
+    target_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    target_name VARCHAR(255) NOT NULL,
+    distance_km DOUBLE PRECISION,
+    estimated_travel_mins INT,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled', 'expired')),
+    requested_by_user_id UUID NOT NULL REFERENCES users(id),
+    notes TEXT,
+    response_reason TEXT,
+    expires_at TIMESTAMP WITH TIME ZONE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    responded_at TIMESTAMP WITH TIME ZONE,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_backup_requests_donation ON backup_delivery_requests(donation_id);
+CREATE INDEX IF NOT EXISTS idx_backup_requests_ngo ON backup_delivery_requests(accepting_ngo_id);
+
+-- 20. BACKUP DELIVERY ASSIGNMENTS
+CREATE TABLE IF NOT EXISTS backup_delivery_assignments (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    donation_id UUID NOT NULL REFERENCES donations(id) ON DELETE CASCADE,
+    request_id UUID REFERENCES backup_delivery_requests(id) ON DELETE SET NULL,
+    accepting_ngo_id UUID NOT NULL REFERENCES ngo_profiles(id) ON DELETE CASCADE,
+    assignment_method VARCHAR(40) NOT NULL CHECK (assignment_method IN ('volunteer', 'expanded_volunteer', 'ngo_vehicle', 'partner_ngo', 'delivery_partner', 'admin_manual')),
+    provider_id VARCHAR(100) NOT NULL,
+    provider_name VARCHAR(255) NOT NULL,
+    provider_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    vehicle_id VARCHAR(100),
+    vehicle_registration VARCHAR(50),
+    vehicle_type VARCHAR(50),
+    driver_name VARCHAR(255),
+    driver_contact VARCHAR(50),
+    assisting_ngo_id UUID REFERENCES ngo_profiles(id) ON DELETE SET NULL,
+    assisting_ngo_name VARCHAR(255),
+    status VARCHAR(30) NOT NULL DEFAULT 'assigned' CHECK (status IN ('assigned', 'pickup_started', 'food_collected', 'in_transit', 'delivered', 'confirmed', 'failed', 'cancelled')),
+    estimated_distance_km DOUBLE PRECISION,
+    estimated_duration_mins INT,
+    estimated_arrival_time TIMESTAMP WITH TIME ZONE,
+    confirmed_arrival_time TIMESTAMP WITH TIME ZONE,
+    assigned_by_user_id UUID NOT NULL REFERENCES users(id),
+    notes TEXT,
+    failure_reason TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_backup_assignments_donation ON backup_delivery_assignments(donation_id);
+
+-- 21. DELIVERY STATUS HISTORY
+CREATE TABLE IF NOT EXISTS delivery_status_history (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    donation_id UUID NOT NULL REFERENCES donations(id) ON DELETE CASCADE,
+    assignment_id UUID REFERENCES backup_delivery_assignments(id) ON DELETE SET NULL,
+    status VARCHAR(60) NOT NULL,
+    timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_by_user_id VARCHAR(100) NOT NULL,
+    updated_by_name VARCHAR(255) NOT NULL,
+    updated_by_role VARCHAR(40) NOT NULL,
+    assignment_method VARCHAR(40),
+    notes TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_delivery_status_history_donation ON delivery_status_history(donation_id);

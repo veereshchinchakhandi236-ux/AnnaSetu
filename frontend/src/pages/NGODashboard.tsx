@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useNotifications } from '../contexts/NotificationContext';
 import { api, getAssetUrl } from '../services/api';
 import { DonationRequest, VolunteerTask, Donation, FoodQualityAssessment } from '../types';
 import { StatusBadge, UrgencyBadge, VegIndicator } from '../components/common/Badge';
 import { Modal } from '../components/common/Modal';
 import { TrackingModal } from '../components/qr/TrackingModal';
 import { QRScannerModal } from '../components/qr/QRScannerModal';
+import { NGOSmartBackupSection } from '../components/backup/NGOSmartBackupSection';
 import {
   Building2,
   CheckCircle2,
@@ -29,11 +31,13 @@ import {
   FileCheck2,
   ShieldAlert,
   QrCode,
+  Navigation,
 } from 'lucide-react';
 
 export const NGODashboard: React.FC = () => {
   const { user, profile } = useAuth();
   const { t, formatDate, formatNumber } = useLanguage();
+  const { lastBackupUpdate } = useNotifications();
   const navigate = useNavigate();
 
   const [dashboardData, setDashboardData] = useState<any>(null);
@@ -44,6 +48,8 @@ export const NGODashboard: React.FC = () => {
   // Confirm Received Modal
   const [confirmModalOpen, setConfirmModalOpen] = useState(false);
   const [selectedTaskToConfirm, setSelectedTaskToConfirm] = useState<VolunteerTask | null>(null);
+  const [selectedBackupDonationConfirmId, setSelectedBackupDonationConfirmId] = useState<string | null>(null);
+  const [selectedBackupDonationId, setSelectedBackupDonationId] = useState<string | null>(null);
   const [verificationCode, setVerificationCode] = useState('');
   const [confirmNotes, setConfirmNotes] = useState('');
   const [scannerOpen, setScannerOpen] = useState(false);
@@ -112,6 +118,12 @@ export const NGODashboard: React.FC = () => {
   useEffect(() => {
     fetchDashboard();
   }, []);
+
+  useEffect(() => {
+    if (lastBackupUpdate) {
+      fetchDashboard();
+    }
+  }, [lastBackupUpdate]);
 
   const handleOpenInspectionModal = async (request: DonationRequest) => {
     setInspectingRequest(request);
@@ -196,27 +208,38 @@ export const NGODashboard: React.FC = () => {
   };
 
   const handleOpenConfirmModal = (task: VolunteerTask) => {
+    setSelectedBackupDonationConfirmId(null);
     setSelectedTaskToConfirm(task);
     setVerificationCode(task.verification_code || '');
     setConfirmNotes('Food arrived in good quality and ready for distribution.');
     setConfirmModalOpen(true);
   };
 
+  const handleOpenConfirmForDonation = (donationId: string) => {
+    const matchingTask = activeTasks.find((t) => t.donation_id === donationId) || null;
+    setSelectedTaskToConfirm(matchingTask);
+    setSelectedBackupDonationConfirmId(donationId);
+    setVerificationCode(matchingTask?.verification_code || '');
+    setConfirmNotes('Backup delivery arrived in good condition and verified by NGO.');
+    setConfirmModalOpen(true);
+  };
+
   const handleConfirmReceipt = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedTaskToConfirm) return;
+    if (!selectedTaskToConfirm && !selectedBackupDonationConfirmId) return;
 
     setActionLoading('confirming');
     try {
       await api.confirmReceived({
-        taskId: selectedTaskToConfirm.id,
-        donationId: selectedTaskToConfirm.donation_id,
-        verificationCode,
+        ...(selectedTaskToConfirm?.id ? { taskId: selectedTaskToConfirm.id } : {}),
+        donationId: selectedBackupDonationConfirmId || selectedTaskToConfirm?.donation_id,
+        ...(verificationCode.trim() ? { verificationCode: verificationCode.trim() } : {}),
         notes: confirmNotes,
       });
 
       setSuccessMsg('Food delivery verified & marked complete! Inventory updated.');
       setConfirmModalOpen(false);
+      setSelectedBackupDonationConfirmId(null);
       await fetchDashboard();
     } catch (err: any) {
       alert(err.message || 'Verification failed.');
@@ -244,6 +267,7 @@ export const NGODashboard: React.FC = () => {
   };
   const incomingRequests: DonationRequest[] = dashboardData?.incoming_requests || [];
   const activeTasks: VolunteerTask[] = dashboardData?.active_tasks || [];
+  const acceptedDonations: Donation[] = dashboardData?.accepted_donations || [];
   const nearbyAvailableDonations: Donation[] = dashboardData?.nearby_available_donations || [];
 
   // Capacity calculations
@@ -574,8 +598,23 @@ export const NGODashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Accept / Inspect / Reject Action Buttons */}
+                  {/* Accept / Inspect / Directions / Reject Action Buttons */}
                   <div className="flex sm:flex-col items-center gap-2 w-full md:w-auto">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(
+                          `/map?destLat=${donation.pickup_latitude}&destLng=${donation.pickup_longitude}&destName=${encodeURIComponent(
+                            donation.donor_name || donation.food_name
+                          )}&destType=donor&destAddress=${encodeURIComponent(donation.pickup_address || '')}`
+                        )
+                      }
+                      className="flex-1 md:w-40 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-soft transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <Navigation className="w-3.5 h-3.5" />
+                      <span>Get Directions</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={() => handleOpenInspectionModal(req)}
@@ -697,6 +736,16 @@ export const NGODashboard: React.FC = () => {
         )}
       </div>
 
+      {/* 4.5 Smart Backup Delivery Management */}
+      <NGOSmartBackupSection
+        acceptedDonations={acceptedDonations}
+        ngoProfile={ngoProfile}
+        selectedDonationId={selectedBackupDonationId}
+        onSelectDonationId={setSelectedBackupDonationId}
+        onRefreshDashboard={fetchDashboard}
+        onConfirmReceiptForDonation={handleOpenConfirmForDonation}
+      />
+
       {/* ================= MODAL: Confirm Food Delivery ================= */}
       <Modal
         isOpen={confirmModalOpen}
@@ -717,7 +766,8 @@ export const NGODashboard: React.FC = () => {
               type="text"
               value={verificationCode}
               onChange={e => setVerificationCode(e.target.value)}
-              required
+              required={Boolean(selectedTaskToConfirm)}
+              placeholder={selectedTaskToConfirm ? 'Verification code' : 'Optional for backup vehicle delivery'}
               className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-elevated text-charcoal dark:text-dark-text text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-emerald/40 transition-colors"
             />
           </div>

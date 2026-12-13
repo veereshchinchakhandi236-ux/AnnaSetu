@@ -86,6 +86,19 @@
       "id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
       "created_at": "2026-12-01T18:28:45.781Z",
       "updated_at": "2026-12-01T18:28:45.781Z"
+    },
+    {
+      "email": "bgmit@gmail.com",
+      "password_hash": "$2a$10$1LIKBC71faXmPjypMTeckutAJcsSMBTduW4FAr.DBtUaTNexrGRoy",
+      "role": "donor",
+      "name": "Bgmit college",
+      "phone": "8088646929",
+      "preferred_language": "en",
+      "status": "active",
+      "avatar_url": "https://api.dicebear.com/8.x/identicon/svg?seed=Bgmit%20college",
+      "id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "created_at": "2026-12-11T06:48:19.913Z",
+      "updated_at": "2026-12-11T06:48:19.913Z"
     }
   ],
   "donor_profiles": [
@@ -128,6 +141,26 @@
       "id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
       "created_at": "2026-12-01T18:09:54.971Z",
       "updated_at": "2026-12-08T18:43:26.411Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "organization_name": "Bgmit college",
+      "donor_type": "event_organizer",
+      "address": "bgmit college,mudhol",
+      "city": "Mudhol",
+      "district": "Bagalkote",
+      "state": "Karnataka",
+      "postal_code": "587102",
+      "latitude": 16.3389,
+      "longitude": 75.2831,
+      "contact_person": "Bgmit college",
+      "contact_phone": "8088646929",
+      "fssai_license": "",
+      "total_donations": 5,
+      "total_meals_donated": 290,
+      "id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "created_at": "2026-12-11T06:48:19.921Z",
+      "updated_at": "2026-12-11T18:37:02.074Z"
     }
   ],
   "ngo_profiles": [
@@ -179,7 +212,7 @@
       "longitude": 75.289,
       "service_area": "Bagalkote City & Navanagar",
       "storage_capacity_kg": 150,
-      "available_capacity_kg": 100,
+      "available_capacity_kg": 50,
       "max_meals_capacity": 350,
       "has_cold_storage": true,
       "accepted_categories": [
@@ -191,11 +224,11 @@
         "beverages"
       ],
       "verification_status": "verified",
-      "total_food_received_kg": 75,
-      "total_meals_distributed": 220,
+      "total_food_received_kg": 100,
+      "total_meals_distributed": 280,
       "id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
       "created_at": "2026-12-01T18:21:21.015Z",
-      "updated_at": "2026-12-08T18:54:12.131Z"
+      "updated_at": "2026-12-11T18:51:08.052Z"
     }
   ],
   "volunteer_profiles": [
@@ -204,20 +237,139 @@
       "full_name": "\tRahul Patil",
       "phone": "+91 9876543210",
       "vehicle_type": "bike",
-      "availability_status": "available",
+      "availability_status": "busy",
       "current_latitude": 16.338831,
       "current_longitude": 75.286924,
       "city": "Bagalkote",
       "district": "Bagalkote",
-      "total_deliveries_completed": 3,
+      "total_deliveries_completed": 4,
       "rating": 5,
       "emergency_contact": "\t+91 9845123456",
       "id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
       "created_at": "2026-12-01T18:28:45.785Z",
-      "updated_at": "2026-12-08T18:54:12.138Z"
+      "updated_at": "2026-12-11T18:56:41.598Z"
     }
   ],
   "donations": [
+    {
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "food_name": "kjhgf",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-11T13:03:00.000Z",
+      "expiry_time": "2026-12-13T08:30:00.000Z",
+      "pickup_deadline": "2026-12-12T18:35:00.000Z",
+      "pickup_address": "bgmit college,mudhol",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "special_instructions": "",
+      "status": "in_transit",
+      "id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "created_at": "2026-12-11T18:37:02.067Z",
+      "updated_at": "2026-12-11T19:03:39.958Z",
+      "accepted_by_ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "accepted_ngo_name": "\tAnnapoorna Seva Trust",
+      "assigned_volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "assigned_volunteer_name": "\tRahul Patil"
+    },
+    {
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "food_name": "milk",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-11T01:51:00.000Z",
+      "expiry_time": "2026-12-11T09:51:00.000Z",
+      "pickup_deadline": "2026-12-11T17:51:00.000Z",
+      "pickup_address": "bgmit college,mudhol",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "special_instructions": "",
+      "status": "expired",
+      "id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "created_at": "2026-12-11T07:22:46.033Z",
+      "updated_at": "2026-12-11T10:49:43.874Z",
+      "urgency_level": "expired",
+      "remaining_minutes": 0
+    },
+    {
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "food_name": "kjhgfds",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-11T01:50:00.000Z",
+      "expiry_time": "2026-12-12T09:50:00.000Z",
+      "pickup_deadline": "2026-12-11T17:50:00.000Z",
+      "pickup_address": "bgmit college,mudhol",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "special_instructions": "",
+      "status": "expired",
+      "id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "created_at": "2026-12-11T07:20:58.555Z",
+      "updated_at": "2026-12-11T18:22:10.847Z",
+      "urgency_level": "expired",
+      "remaining_minutes": 0
+    },
+    {
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "food_name": "sdfghj",
+      "food_category": "cooked_meals",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-11T01:27:00.000Z",
+      "expiry_time": "2026-12-12T09:27:00.000Z",
+      "pickup_deadline": "2026-12-11T17:27:00.000Z",
+      "pickup_address": "bgmit college,mudhol",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "special_instructions": "",
+      "status": "completed",
+      "id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "created_at": "2026-12-11T06:58:38.750Z",
+      "updated_at": "2026-12-11T07:03:33.043Z",
+      "accepted_by_ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "accepted_ngo_name": "\tAnnapoorna Seva Trust",
+      "assigned_volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "assigned_volunteer_name": "\tRahul Patil"
+    },
+    {
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "food_name": "rice",
+      "food_category": "cooked_meals",
+      "quantity_kg": 30,
+      "meals_count": 50,
+      "is_vegetarian": true,
+      "preparation_time": "2026-12-11T01:18:00.000Z",
+      "expiry_time": "2026-12-12T06:51:00.000Z",
+      "pickup_deadline": "2026-12-11T06:51:00.000Z",
+      "pickup_address": "bgmit college,mudhol",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "special_instructions": "",
+      "status": "expired",
+      "id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "created_at": "2026-12-11T06:50:43.223Z",
+      "updated_at": "2026-12-11T06:50:43.360Z",
+      "urgency_level": "expired",
+      "remaining_minutes": 0
+    },
     {
       "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
       "donor_name": "\tAnnapurna Family Restaurant",
@@ -358,6 +510,101 @@
   ],
   "donation_requests": [
     {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 98,
+      "match_reasons": [
+        "Hyper-local proximity: 0.63 km away in Bagalkote",
+        "Ample storage capacity: 75 kg free (Batch is 25 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Safe window: ~24.0 hrs before deadline",
+        "Strong historical acceptance rate (100%)"
+      ],
+      "status": "accepted",
+      "id": "35840498-aedb-4eab-95a2-343d7eeee648",
+      "created_at": "2026-12-11T18:37:02.083Z",
+      "responded_at": "2026-12-11T18:51:08.039Z"
+    },
+    {
+      "donation_id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 98,
+      "match_reasons": [
+        "Hyper-local proximity: 0.63 km away in Bagalkote",
+        "Ample storage capacity: 75 kg free (Batch is 25 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Safe window: ~2.5 hrs before deadline",
+        "Strong historical acceptance rate (100%)"
+      ],
+      "status": "expired",
+      "id": "dac3d272-2cac-48f8-ae2e-34b4d0b8f0c0",
+      "created_at": "2026-12-11T07:22:46.037Z",
+      "responded_at": "2026-12-11T10:49:43.874Z"
+    },
+    {
+      "donation_id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 98,
+      "match_reasons": [
+        "Hyper-local proximity: 0.63 km away in Bagalkote",
+        "Ample storage capacity: 75 kg free (Batch is 25 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Safe window: ~10.5 hrs before deadline",
+        "Strong historical acceptance rate (100%)"
+      ],
+      "status": "expired",
+      "id": "57652e14-8b2b-4853-b182-e5ef9e27abcf",
+      "created_at": "2026-12-11T07:20:58.558Z",
+      "responded_at": "2026-12-11T18:22:10.841Z"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 25,
+      "match_score": 98,
+      "match_reasons": [
+        "Hyper-local proximity: 0.63 km away in Bagalkote",
+        "Ample storage capacity: 100 kg free (Batch is 25 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Safe window: ~10.5 hrs before deadline",
+        "Strong historical acceptance rate (100%)"
+      ],
+      "status": "accepted",
+      "id": "e25f584c-2bcd-4e49-87c1-707be7feedf2",
+      "created_at": "2026-12-11T06:58:38.767Z",
+      "responded_at": "2026-12-11T07:00:05.323Z"
+    },
+    {
+      "donation_id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "requested_quantity_kg": 30,
+      "match_score": 85,
+      "match_reasons": [
+        "Hyper-local proximity: 0.63 km away in Bagalkote",
+        "Ample storage capacity: 100 kg free (Batch is 30 kg)",
+        "Accepts cooked meals",
+        "Has backup cold storage facilities",
+        "Tight deadline: Rapid dispatch required",
+        "Strong historical acceptance rate (100%)"
+      ],
+      "status": "expired",
+      "id": "a1bfa7db-3c34-41ab-808f-f88227fdd3d1",
+      "created_at": "2026-12-11T06:50:43.256Z",
+      "responded_at": "2026-12-11T06:50:43.360Z"
+    },
+    {
       "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
       "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
       "ngo_name": "\tAnnapoorna Seva Trust",
@@ -395,6 +642,60 @@
     }
   ],
   "volunteer_tasks": [
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "ngo_phone": "+91 9480100000",
+      "food_name": "kjhgf",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "status": "picked_up",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "pickup_address": "bgmit college,mudhol",
+      "delivery_latitude": 16.3388,
+      "delivery_longitude": 75.289,
+      "delivery_address": "Near Navanagar Sector 25, Bagalkote",
+      "route_distance_km": 0.84,
+      "estimated_duration_mins": 1,
+      "verification_code": "FR-7308",
+      "notes": "Food inspected & picked up from donor",
+      "id": "51836d73-d7eb-4e38-85b1-1a1e58ccc4f9",
+      "created_at": "2026-12-11T18:51:08.956Z",
+      "updated_at": "2026-12-11T19:03:39.954Z",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "volunteer_name": "\tRahul Patil"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_name": "Bgmit college",
+      "donor_phone": "8088646929",
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "ngo_phone": "+91 9480100000",
+      "food_name": "sdfghj",
+      "quantity_kg": 25,
+      "meals_count": 60,
+      "status": "delivered",
+      "pickup_latitude": 16.3389,
+      "pickup_longitude": 75.2831,
+      "pickup_address": "bgmit college,mudhol",
+      "delivery_latitude": 16.3388,
+      "delivery_longitude": 75.289,
+      "delivery_address": "Near Navanagar Sector 25, Bagalkote",
+      "route_distance_km": 0.81,
+      "estimated_duration_mins": 7,
+      "verification_code": "FR-5170",
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "id": "0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "created_at": "2026-12-11T07:00:05.591Z",
+      "updated_at": "2026-12-11T07:03:33.035Z",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "volunteer_name": "\tRahul Patil"
+    },
     {
       "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
       "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
@@ -476,6 +777,32 @@
       "notes": "Food inspected & picked up from donor",
       "id": "77afc252-552a-4494-a68a-d1fee0c198eb",
       "created_at": "2026-12-08T18:51:03.549Z"
+    },
+    {
+      "task_id": "0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "pickup_time": "2026-12-11T07:02:33.072Z",
+      "food_condition_verified": true,
+      "quantity_collected_kg": 25,
+      "donor_signature_or_code": "FR-5170",
+      "notes": "Food inspected & picked up from donor",
+      "id": "b6110026-0a5d-41e4-81b8-9a2ba66f5a7e",
+      "created_at": "2026-12-11T07:02:33.073Z"
+    },
+    {
+      "task_id": "51836d73-d7eb-4e38-85b1-1a1e58ccc4f9",
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "pickup_time": "2026-12-11T19:03:39.956Z",
+      "food_condition_verified": true,
+      "quantity_collected_kg": 25,
+      "donor_signature_or_code": "FR-7308",
+      "notes": "Food inspected & picked up from donor",
+      "id": "f1124638-4032-4f36-aee8-01c25be8ba83",
+      "created_at": "2026-12-11T19:03:39.956Z"
     }
   ],
   "delivery_records": [
@@ -517,9 +844,319 @@
       "rating": 5,
       "id": "c8663c8f-98f5-4e6e-a85f-a9e7bfafcec5",
       "created_at": "2026-12-08T18:54:12.135Z"
+    },
+    {
+      "task_id": "0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "volunteer_id": "12065840-f7f2-4379-8b32-e3ec48a4a1eb",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "delivery_time": "2026-12-11T07:03:33.092Z",
+      "recipient_signature_or_code": "FR-5170",
+      "meals_distributed_count": 60,
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "rating": 5,
+      "id": "c9518e28-76f7-4221-aabd-4f0f3015dff4",
+      "created_at": "2026-12-11T07:03:33.093Z"
     }
   ],
   "notifications": [
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Food Picked Up from Donor",
+      "message": "\tRahul Patil picked up 25 kg of \"kjhgf\".",
+      "type": "status_update",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "picked-up-ngo:51836d73-d7eb-4e38-85b1-1a1e58ccc4f9",
+      "id": "e81f49e4-4029-4bf2-b0a6-44dae3e80b4f",
+      "is_read": true,
+      "created_at": "2026-12-11T19:03:39.972Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Food Picked Up by Volunteer",
+      "message": "\tRahul Patil collected \"kjhgf\" and verified condition.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "picked-up-donor:51836d73-d7eb-4e38-85b1-1a1e58ccc4f9",
+      "id": "e7eee45c-1c84-485b-b0c5-b49df2afb59a",
+      "is_read": true,
+      "created_at": "2026-12-11T19:03:39.970Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Volunteer Started Pickup Navigation",
+      "message": "\tRahul Patil is on the way to collect \"kjhgf\".",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "pickup-started:51836d73-d7eb-4e38-85b1-1a1e58ccc4f9",
+      "id": "04d1a923-7318-41e9-a673-3d5d5688af0f",
+      "is_read": true,
+      "created_at": "2026-12-11T19:01:37.863Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Volunteer Assigned to Pickup!",
+      "message": "\tRahul Patil (bike) has accepted your food donation and is heading over.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "4ba627e5-8040-4729-acc3-054f2b6a7335",
+      "is_read": true,
+      "created_at": "2026-12-11T18:56:41.609Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Donation Accepted by NGO!",
+      "message": "\tAnnapoorna Seva Trust has accepted your donation of kjhgf. A volunteer is being dispatched.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "6cbd4a99-8135-4028-9956-a65cabe83e8f",
+      "is_read": true,
+      "created_at": "2026-12-11T18:51:08.960Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "New Food Pickup Opportunity!",
+      "message": "25 kg of kjhgf ready for pickup in bgmit college,mudhol. Distance: 0.41 km.",
+      "type": "task_assigned",
+      "link_url": "/volunteer/dashboard",
+      "id": "84ee49e4-3070-42ef-ad18-54223a2594b2",
+      "is_read": true,
+      "created_at": "2026-12-11T18:51:08.958Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (98%)!",
+      "message": "Bgmit college posted 25 kg of kjhgf near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "b890a577-bc46-44b7-9c3e-ef2e7e568e9e",
+      "is_read": true,
+      "created_at": "2026-12-11T18:37:02.089Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Donation Deadline Expired",
+      "message": "Your unclaimed surplus listing \"kjhgfds\" (25 kg) passed its safety deadline and was closed to prevent unsafe distribution.",
+      "type": "donation_expired",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "expired:80c6d6b4-0689-4987-be6e-4858453915ef",
+      "id": "e99deaae-cd82-4244-aee9-7edad59ad4e0",
+      "is_read": true,
+      "created_at": "2026-12-11T18:22:10.856Z"
+    },
+    {
+      "user_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "title": "Urgent Food Pickup (17 mins left)",
+      "message": "25 kg of kjhgfds (18.53 km away) needs urgent rescue acceptance.",
+      "type": "expiry_warning",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "ngo-urgent:80c6d6b4-0689-4987-be6e-4858453915ef:3b50b21d-f765-487b-b87c-dbec5f71c4f2",
+      "id": "25a11171-2d39-4029-b745-2d03db6ece02",
+      "is_read": false,
+      "created_at": "2026-12-11T17:32:36.214Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Urgent Food Pickup (17 mins left)",
+      "message": "25 kg of kjhgfds (0.63 km away) needs urgent rescue acceptance.",
+      "type": "expiry_warning",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "ngo-urgent:80c6d6b4-0689-4987-be6e-4858453915ef:41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "id": "85f2765a-efb1-4fe2-8297-a0af08d37e97",
+      "is_read": true,
+      "created_at": "2026-12-11T17:32:36.212Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Urgent: Donation Approaching Deadline",
+      "message": "\"kjhgfds\" (25 kg) has ~17 mins remaining and has not yet been accepted.",
+      "type": "expiry_warning",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "unclaimed-urgent:80c6d6b4-0689-4987-be6e-4858453915ef",
+      "id": "edfa6af2-4f66-4740-9cf0-ed3c80178697",
+      "is_read": true,
+      "created_at": "2026-12-11T17:32:36.206Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Donation Deadline Expired",
+      "message": "Your unclaimed surplus listing \"milk\" (25 kg) passed its safety deadline and was closed to prevent unsafe distribution.",
+      "type": "donation_expired",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "expired:00e8a315-f6e6-42e9-84ab-c02516529806",
+      "id": "f6e097fb-4453-4e55-bf05-86e555143d6a",
+      "is_read": true,
+      "created_at": "2026-12-11T10:49:43.990Z"
+    },
+    {
+      "user_id": "d7aeabe5-f62e-4785-a2e1-1fbcebb0daed",
+      "title": "Urgent Food Pickup (38 mins left)",
+      "message": "25 kg of milk (18.53 km away) needs urgent rescue acceptance.",
+      "type": "expiry_warning",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "ngo-urgent:00e8a315-f6e6-42e9-84ab-c02516529806:3b50b21d-f765-487b-b87c-dbec5f71c4f2",
+      "id": "c564a105-d95c-4a5c-a61b-cd5bf08a6780",
+      "is_read": false,
+      "created_at": "2026-12-11T09:12:17.900Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Urgent Food Pickup (38 mins left)",
+      "message": "25 kg of milk (0.63 km away) needs urgent rescue acceptance.",
+      "type": "expiry_warning",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "ngo-urgent:00e8a315-f6e6-42e9-84ab-c02516529806:41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "id": "26e73c60-ce26-4c66-ab10-79f65d5df285",
+      "is_read": true,
+      "created_at": "2026-12-11T09:12:17.896Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Urgent: Donation Approaching Deadline",
+      "message": "\"milk\" (25 kg) has ~38 mins remaining and has not yet been accepted.",
+      "type": "expiry_warning",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "unclaimed-urgent:00e8a315-f6e6-42e9-84ab-c02516529806",
+      "id": "335d5a1c-18eb-4581-bb1c-c5af0f951fa4",
+      "is_read": true,
+      "created_at": "2026-12-11T09:12:17.886Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (98%)!",
+      "message": "Bgmit college posted 25 kg of milk near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "562e28fd-8609-478f-92ed-d3fbd740d913",
+      "is_read": true,
+      "created_at": "2026-12-11T07:22:46.039Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (98%)!",
+      "message": "Bgmit college posted 25 kg of kjhgfds near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "74420c6c-e785-4209-9802-f2b7deceada9",
+      "is_read": true,
+      "created_at": "2026-12-11T07:20:58.560Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Congratulations! Your AnnaSetu Digital Impact Certificate is ready.",
+      "message": "Certificate FR-KA-2026-000003 has been issued for your donation of sdfghj (25 kg).",
+      "type": "certificate_generated",
+      "link_url": "/donor/dashboard?tab=certificates",
+      "dedupe_key": "cert:ad84be87-6ce3-4f85-b6f1-268c608ad303",
+      "id": "008aae32-b121-4b0f-b2ff-96181ee9392b",
+      "is_read": true,
+      "created_at": "2026-12-11T07:03:33.128Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "Delivery Confirmed! Excellent Work!",
+      "message": "NGO confirmed delivery of sdfghj. 60 meals delivered!",
+      "type": "status_update",
+      "link_url": "/volunteer/dashboard",
+      "dedupe_key": "ngo-confirmed-vol:0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "id": "d0ad6a82-2160-4bab-be93-b89b7efd8e06",
+      "is_read": true,
+      "created_at": "2026-12-11T07:03:33.111Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Food Picked Up from Donor",
+      "message": "\tRahul Patil picked up 25 kg of \"sdfghj\".",
+      "type": "status_update",
+      "link_url": "/ngo/dashboard",
+      "dedupe_key": "picked-up-ngo:0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "id": "eb3f61e0-7111-470d-aaa9-24279a7c4d5a",
+      "is_read": true,
+      "created_at": "2026-12-11T07:02:33.119Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Food Picked Up by Volunteer",
+      "message": "\tRahul Patil collected \"sdfghj\" and verified condition.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "picked-up-donor:0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "id": "9e2a900a-af70-4f7f-bb7e-bdf25251316e",
+      "is_read": true,
+      "created_at": "2026-12-11T07:02:33.110Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Volunteer Started Pickup Navigation",
+      "message": "\tRahul Patil is on the way to collect \"sdfghj\".",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "pickup-started:0d7fbcaa-60fb-4ae7-9702-ead30a5807f1",
+      "id": "4c0930ab-5e6f-4245-94f5-6e2964361f4a",
+      "is_read": true,
+      "created_at": "2026-12-11T07:01:02.257Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Volunteer Assigned to Pickup!",
+      "message": "\tRahul Patil (bike) has accepted your food donation and is heading over.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "06ca66ef-8975-44f0-a34d-f074d2ac9b8e",
+      "is_read": true,
+      "created_at": "2026-12-11T07:00:32.581Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Donation Accepted by NGO!",
+      "message": "\tAnnapoorna Seva Trust has accepted your donation of sdfghj. A volunteer is being dispatched.",
+      "type": "status_update",
+      "link_url": "/donor/dashboard",
+      "id": "cc0f2212-9525-4d28-8602-3cb83975f2e3",
+      "is_read": true,
+      "created_at": "2026-12-11T07:00:05.607Z"
+    },
+    {
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "title": "New Food Pickup Opportunity!",
+      "message": "25 kg of sdfghj ready for pickup in bgmit college,mudhol. Distance: 0.41 km.",
+      "type": "task_assigned",
+      "link_url": "/volunteer/dashboard",
+      "id": "ce1f535a-17f9-4ee2-bf64-2726108e3577",
+      "is_read": true,
+      "created_at": "2026-12-11T07:00:05.599Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (98%)!",
+      "message": "Bgmit college posted 25 kg of sdfghj near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "06b1cb8e-c578-40c3-9b51-4bd2c99f5581",
+      "is_read": true,
+      "created_at": "2026-12-11T06:58:38.773Z"
+    },
+    {
+      "user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "title": "Donation Deadline Expired",
+      "message": "Your unclaimed surplus listing \"rice\" (30 kg) passed its safety deadline and was closed to prevent unsafe distribution.",
+      "type": "donation_expired",
+      "link_url": "/donor/dashboard",
+      "dedupe_key": "expired:4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "id": "ed01b86b-2a34-4941-a4ce-e55d902bf3ad",
+      "is_read": true,
+      "created_at": "2026-12-11T06:50:43.366Z"
+    },
+    {
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "title": "Smart Food Match (85%)!",
+      "message": "Bgmit college posted 30 kg of rice near you.",
+      "type": "donation_matched",
+      "link_url": "/ngo/dashboard",
+      "id": "9de5d2cb-5e39-492d-a23c-083575376d64",
+      "is_read": true,
+      "created_at": "2026-12-11T06:50:43.270Z"
+    },
     {
       "user_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
       "title": "Congratulations! Your AnnaSetu Digital Impact Certificate is ready.",
@@ -887,6 +1524,17 @@
   "reviews": [],
   "admin_logs": [
     {
+      "admin_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "admin_name": "Bgmit college",
+      "action": "USER_REGISTERED",
+      "entity_type": "DONOR",
+      "entity_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "details": "New donor account created for Bgmit college in Mudhol, Bagalkote.",
+      "ip_address": "::ffff:127.0.0.1",
+      "id": "3fd4c946-39ae-4055-9c1a-7cf7ff2af411",
+      "created_at": "2026-12-11T06:48:19.929Z"
+    },
+    {
       "admin_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
       "admin_name": "\tRahul Patil",
       "action": "USER_REGISTERED",
@@ -943,6 +1591,124 @@
     }
   ],
   "chatbot_logs": [
+    {
+      "session_id": "session_1797014867710_x0lqpi",
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "user_role": "ngo",
+      "language": "en",
+      "user_message": "How can I donate food?",
+      "bot_response": "Here is how food donation works on FoodRescue in 3 simple steps:\n\n1. **Post Donation Details:** Enter the food name, quantity in kg, meal count, preparation time, and pickup deadline.\n2. **Smart NGO Matching:** Nearby verified NGOs in Bagalkote/Karnataka receive instant alerts and accept matching donations.\n3. **Volunteer Collection & Delivery:** Dedicated volunteers receive pickup directions, collect the packed food, and safely deliver it.\n\nSign in as a Food Donor or register your restaurant/hotel to get started.",
+      "intent": "donate_guidance",
+      "action_buttons": [
+        {
+          "label": "Join as Donor",
+          "path": "/register?role=donor"
+        },
+        {
+          "label": "Log In",
+          "path": "/login"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "453b2796-dbd6-4060-9cbd-b8fd7453acee",
+      "created_at": "2026-12-11T18:49:30.200Z"
+    },
+    {
+      "session_id": "session_1797014867710_x0lqpi",
+      "user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "user_role": "ngo",
+      "language": "en",
+      "user_message": "hello",
+      "bot_response": "Welcome to **FoodRescue**! I'm **RescueAI**, your smart food rescue assistant.\n\nFoodRescue connects restaurants, event organizers, and households across Bagalkote and Karnataka with verified NGOs and volunteer delivery partners to ensure good surplus food feeds people in need rather than going to landfills.\n\nHow can I help you today? You can choose a quick action below or ask me any question!",
+      "intent": "general_faq",
+      "action_buttons": [
+        {
+          "label": "Explore NGOs on Map",
+          "path": "/map"
+        },
+        {
+          "label": "Donate Food",
+          "path": "/donor"
+        },
+        {
+          "label": "Join as Volunteer",
+          "path": "/register?role=volunteer"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "df285a9d-7529-43f1-b956-7feaa8ff28a7",
+      "created_at": "2026-12-11T18:49:14.302Z"
+    },
+    {
+      "session_id": "session_1797010370569_kd86ra",
+      "user_role": "guest",
+      "language": "en",
+      "user_message": "who is veeru",
+      "bot_response": "Welcome to **FoodRescue**! I'm **RescueAI**, your smart food rescue assistant.\n\nFoodRescue connects restaurants, event organizers, and households across Bagalkote and Karnataka with verified NGOs and volunteer delivery partners to ensure good surplus food feeds people in need rather than going to landfills.\n\nHow can I help you today? You can choose a quick action below or ask me any question!",
+      "intent": "general_faq",
+      "action_buttons": [
+        {
+          "label": "Explore NGOs on Map",
+          "path": "/map"
+        },
+        {
+          "label": "Donate Food",
+          "path": "/donor"
+        },
+        {
+          "label": "Join as Volunteer",
+          "path": "/register?role=volunteer"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "5ea13828-c231-41dd-a7b7-351327a6961a",
+      "created_at": "2026-12-11T17:34:31.150Z"
+    },
+    {
+      "session_id": "session_1796968797007_negy11",
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "user_role": "volunteer",
+      "language": "en",
+      "user_message": "Track my donation.",
+      "bot_response": "You have no active task right now. There are **0** open rescue tasks available nearby. Open your Volunteer Dashboard to view route navigation.",
+      "intent": "volunteer_tasks",
+      "action_buttons": [
+        {
+          "label": "View Available Tasks",
+          "path": "/volunteer/dashboard"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "9de05f89-3ee7-4612-83c9-2a6b1da21fff",
+      "created_at": "2026-12-11T06:11:45.349Z"
+    },
+    {
+      "session_id": "session_1796968797007_negy11",
+      "user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "user_role": "volunteer",
+      "language": "en",
+      "user_message": "How can I donate food?",
+      "bot_response": "Here is how food donation works on FoodRescue in 3 simple steps:\n\n1. **Post Donation Details:** Enter the food name, quantity in kg, meal count, preparation time, and pickup deadline.\n2. **Smart NGO Matching:** Nearby verified NGOs in Bagalkote/Karnataka receive instant alerts and accept matching donations.\n3. **Volunteer Collection & Delivery:** Dedicated volunteers receive pickup directions, collect the packed food, and safely deliver it.\n\nSign in as a Food Donor or register your restaurant/hotel to get started.",
+      "intent": "donate_guidance",
+      "action_buttons": [
+        {
+          "label": "Join as Donor",
+          "path": "/register?role=donor"
+        },
+        {
+          "label": "Log In",
+          "path": "/login"
+        }
+      ],
+      "is_ai_generated": false,
+      "model": "database_ai",
+      "id": "5e7aa9b8-c62a-4a64-a0f8-79031eef3b8e",
+      "created_at": "2026-12-11T06:11:25.781Z"
+    },
     {
       "session_id": "session_1795543129532_3qa66c",
       "user_role": "guest",
@@ -1114,6 +1880,28 @@
   ],
   "certificates": [
     {
+      "certificate_number": "FR-KA-2026-000003",
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "donor_id": "0d71b67a-a533-4402-aaa7-4572c01e78fb",
+      "donor_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "ngo_id": "41df4fce-e74b-4457-96e9-6ea588905c1f",
+      "donor_display_name": "Bgmit college",
+      "donor_organization_name": "Bgmit college",
+      "food_items": "sdfghj",
+      "food_quantity_kg": 25,
+      "estimated_meals": 60,
+      "ngo_name": "\tAnnapoorna Seva Trust",
+      "district": "Bagalkote",
+      "state": "Karnataka, India",
+      "completion_date": "2026-12-11T07:03:33.121Z",
+      "issue_date": "2026-12-11T07:03:33.121Z",
+      "verification_token": "20b23acd-fe88-4ee8-9e72-9aeeaf793130",
+      "status": "valid",
+      "id": "ad84be87-6ce3-4f85-b6f1-268c608ad303",
+      "created_at": "2026-12-11T07:03:33.121Z",
+      "updated_at": "2026-12-11T07:03:33.121Z"
+    },
+    {
       "certificate_number": "FR-KA-2026-000002",
       "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
       "donor_id": "12a833a7-051b-49af-a3e2-a92a411a8dfe",
@@ -1159,6 +1947,35 @@
     }
   ],
   "food_quality_assessments": [
+    {
+      "donor_id": "041fa453-8268-44bf-94ab-b0a424a5ffda",
+      "donor_name": "\tAnnapurna Family Restaurant",
+      "image_storage_path": "D:\\112\\backend\\uploads\\food_assessments\\6b8a58a7-017a-4fbc-8341-c35c29ed0c09.webp",
+      "image_url": "/uploads/food_assessments/6b8a58a7-017a-4fbc-8341-c35c29ed0c09.webp",
+      "detected_food_category": "Cooked meals",
+      "is_food": true,
+      "visual_assessment": "No Obvious Visible Warning Signs",
+      "visible_observations": [
+        "Even coloration consistent with freshly prepared curry and rice items.",
+        "No visible mold mycelium, abnormal froth, or crusty surface discoloration.",
+        "Proper packaging appearance with clean container edges observed."
+      ],
+      "ai_recommendation": "No obvious visible warning signs detected in this photograph. However, visual appearance cannot confirm microbial safety. Verify preparation time, storage temperature history, and perform physical smell/touch inspection before donation.",
+      "confidence_label": "High",
+      "requires_human_inspection": true,
+      "human_inspection_status": "pending",
+      "assessment_timestamp": "2026-12-11T06:01:26.115Z",
+      "storage_guidance": "Must be distributed within 4 to 6 hours of preparation if held warm (>60°C), or stored below 5°C in clean food-grade containers.",
+      "fssai_guidelines": [
+        "Maintain hot food temperature above 60°C or cold food below 5°C during transport.",
+        "Pack in clean, food-grade stainless steel or insulated containers.",
+        "Do not donate meals with off-odors, sour smell, or bubbling texture."
+      ],
+      "disclaimer": "AI image analysis is only a preliminary visual assessment. It cannot detect harmful microorganisms, toxins, or hidden contamination. Final food acceptance requires appropriate human inspection and food safety checks.",
+      "id": "f8a264e8-5cd2-4a7d-88fd-a9d0e813ac8c",
+      "created_at": "2026-12-11T06:01:26.115Z",
+      "updated_at": "2026-12-11T06:01:26.115Z"
+    },
     {
       "donor_id": "6858de91-a95d-4c39-b905-526f70d85307",
       "donor_name": "\tAnnapoorna Seva Trust",
@@ -1522,6 +2339,64 @@
       "id": "3a1cb80c-bf31-4df9-add9-e2d22b9d1efc",
       "created_at": "2026-12-08T18:43:26.458Z",
       "updated_at": "2026-12-08T18:54:12.124Z"
+    },
+    {
+      "qr_code_id": "ASQR-KA-2026-44650E",
+      "donation_id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-44650E\",\"donation_id\":\"4e453dd1-41a3-4803-8e04-fd147b6da2e5\",\"sig\":\"86997bfa4d6ae2b9\"}",
+      "tracking_status": "matched",
+      "scan_count": 0,
+      "generated_by_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "id": "c0656467-3299-4c79-9157-5e51006f46dd",
+      "created_at": "2026-12-11T06:50:43.300Z",
+      "updated_at": "2026-12-11T06:50:43.328Z"
+    },
+    {
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-ECE706\",\"donation_id\":\"c9ddc4ba-72df-447c-bcff-c4311acb8c10\",\"sig\":\"bb3cb139e91cd237\"}",
+      "tracking_status": "received",
+      "scan_count": 1,
+      "generated_by_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "id": "9edd65f0-d537-40d3-9cc2-d61ae921f65b",
+      "created_at": "2026-12-11T06:58:38.779Z",
+      "updated_at": "2026-12-11T07:03:33.072Z",
+      "last_scanned_at": "2026-12-11T07:02:41.428Z",
+      "last_scanned_by_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "last_scanned_by_role": "volunteer"
+    },
+    {
+      "qr_code_id": "ASQR-KA-2026-B31910",
+      "donation_id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-B31910\",\"donation_id\":\"80c6d6b4-0689-4987-be6e-4858453915ef\",\"sig\":\"860bccd30e802d0d\"}",
+      "tracking_status": "matched",
+      "scan_count": 0,
+      "generated_by_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "id": "8e7f836f-7d66-43ac-8b38-f8580ecaf14f",
+      "created_at": "2026-12-11T07:20:58.562Z",
+      "updated_at": "2026-12-11T07:20:58.574Z"
+    },
+    {
+      "qr_code_id": "ASQR-KA-2026-AB0E52",
+      "donation_id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-AB0E52\",\"donation_id\":\"00e8a315-f6e6-42e9-84ab-c02516529806\",\"sig\":\"2077254283435bea\"}",
+      "tracking_status": "matched",
+      "scan_count": 0,
+      "generated_by_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "id": "3e300d92-e90f-4c37-b935-bf65b328ca87",
+      "created_at": "2026-12-11T07:22:46.042Z",
+      "updated_at": "2026-12-11T07:22:46.052Z"
+    },
+    {
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_payload": "{\"v\":1,\"qr_code_id\":\"ASQR-KA-2026-925EBB\",\"donation_id\":\"c8a7702b-0145-46d7-b94f-83fa114a3358\",\"sig\":\"75fbfc0e04957dab\"}",
+      "tracking_status": "in_transit",
+      "scan_count": 0,
+      "generated_by_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "id": "1521b5f4-e2b0-453b-bb3b-ac30efba60ba",
+      "created_at": "2026-12-11T18:37:02.100Z",
+      "updated_at": "2026-12-11T19:03:39.965Z"
     }
   ],
   "donation_tracking_events": [
@@ -1616,6 +2491,323 @@
       "responsible_role": "ngo",
       "location_label": "Near Navanagar Sector 25, Bagalkote",
       "id": "2e5c6d88-4879-4e0e-a744-9a4fa3ea5e09"
+    },
+    {
+      "donation_id": "786f70b0-c6e6-4dff-b893-27714f6c6c5f",
+      "qr_code_id": "ASQR-KA-2026-E7BC57",
+      "event_type": "FOOD_DELIVERED",
+      "event_label": "Food Delivered",
+      "tracking_status": "delivered",
+      "timestamp": "2026-12-08T18:54:12.135Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "notes": "Food arrived in good quality and ready for distribution.",
+      "id": "86bb512f-192e-4860-a670-214bb01f9d41"
+    },
+    {
+      "donation_id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "qr_code_id": "ASQR-KA-2026-44650E",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T06:50:43.223Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "location_label": "bgmit college,mudhol",
+      "notes": "rice (30 kg, 50 meals)",
+      "id": "070f9a16-b269-497d-bdcc-aa40f090fbdf"
+    },
+    {
+      "donation_id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "qr_code_id": "ASQR-KA-2026-44650E",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T06:50:43.300Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-44650E",
+      "id": "a7e6006d-24c3-4f81-b66d-2c8db9eda85e"
+    },
+    {
+      "donation_id": "4e453dd1-41a3-4803-8e04-fd147b6da2e5",
+      "qr_code_id": "ASQR-KA-2026-44650E",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-11T06:50:43.256Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (85% match)",
+      "id": "eae64b2f-0fa1-4bf4-a271-355ad787ffe1"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T06:58:38.750Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "location_label": "bgmit college,mudhol",
+      "notes": "sdfghj (25 kg, 60 meals)",
+      "id": "9e4e4780-be9e-419c-97ed-60bdfc95380f"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T06:58:38.779Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-ECE706",
+      "id": "5c858485-b380-4339-a4e8-7d964224562b"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-11T06:58:38.767Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (98% match)",
+      "id": "2db83946-4f17-4c3f-aa62-b9d806643e87"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "NGO_ACCEPTED",
+      "event_label": "NGO Accepted",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-11T07:00:05.323Z",
+      "responsible_user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "ngo",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "id": "de2b18c4-9c5f-41b7-bcfc-aec6f9bca423"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "VOLUNTEER_ASSIGNED",
+      "event_label": "Volunteer Assigned",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-11T07:00:32.526Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "id": "1c9780e1-c964-4086-92a7-cd140a872d2d"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "FOOD_PICKED_UP",
+      "event_label": "Food Picked Up",
+      "tracking_status": "in_transit",
+      "timestamp": "2026-12-11T07:02:33.072Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "location_label": "bgmit college,mudhol",
+      "notes": "Food inspected & picked up from donor",
+      "id": "6733df32-16e7-4283-88dc-0ee3429b8709"
+    },
+    {
+      "donation_id": "c9ddc4ba-72df-447c-bcff-c4311acb8c10",
+      "qr_code_id": "ASQR-KA-2026-ECE706",
+      "event_type": "NGO_RECEIVED_FOOD",
+      "event_label": "NGO Received Food",
+      "tracking_status": "received",
+      "timestamp": "2026-12-11T07:03:33.043Z",
+      "responsible_user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "ngo",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "id": "9ca4bf0f-3f12-4500-9b9a-3d28e2a6e726"
+    },
+    {
+      "donation_id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "qr_code_id": "ASQR-KA-2026-B31910",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T07:20:58.555Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "location_label": "bgmit college,mudhol",
+      "notes": "kjhgfds (25 kg, 60 meals)",
+      "id": "a854bb27-3bcd-4868-aabe-f265df796aef"
+    },
+    {
+      "donation_id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "qr_code_id": "ASQR-KA-2026-B31910",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T07:20:58.562Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-B31910",
+      "id": "9d159ac8-1ac3-48a3-8d74-38a5f3ce1a7d"
+    },
+    {
+      "donation_id": "80c6d6b4-0689-4987-be6e-4858453915ef",
+      "qr_code_id": "ASQR-KA-2026-B31910",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-11T07:20:58.558Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (98% match)",
+      "id": "b62ada86-cd31-4fbd-a202-6eef7054bbf2"
+    },
+    {
+      "donation_id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "qr_code_id": "ASQR-KA-2026-AB0E52",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T07:22:46.033Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "location_label": "bgmit college,mudhol",
+      "notes": "milk (25 kg, 60 meals)",
+      "id": "eafeaf16-3f77-47a1-b3b5-73f07b01814c"
+    },
+    {
+      "donation_id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "qr_code_id": "ASQR-KA-2026-AB0E52",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T07:22:46.042Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-AB0E52",
+      "id": "03f6a17b-0b1d-4356-a660-8dd3a73e75f6"
+    },
+    {
+      "donation_id": "00e8a315-f6e6-42e9-84ab-c02516529806",
+      "qr_code_id": "ASQR-KA-2026-AB0E52",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-11T07:22:46.037Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (98% match)",
+      "id": "574e34ce-fdb4-43c0-8941-183f8137095b"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "DONATION_CREATED",
+      "event_label": "Donation Created",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T18:37:02.067Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "location_label": "bgmit college,mudhol",
+      "notes": "kjhgf (25 kg, 60 meals)",
+      "id": "a2ce0d75-cc49-4188-9f59-4df40bcf5d52"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "QR_CODE_GENERATED",
+      "event_label": "QR Code Generated",
+      "tracking_status": "generated",
+      "timestamp": "2026-12-11T18:37:02.100Z",
+      "responsible_user_id": "96c8d08a-6053-4f25-a968-9a144e83e3fb",
+      "responsible_user_name": "Bgmit college",
+      "responsible_role": "donor",
+      "notes": "Unique Tracking ID: ASQR-KA-2026-925EBB",
+      "id": "5fe66799-1881-4b64-8f5a-bbb591cb3285"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "NGO_MATCHED",
+      "event_label": "NGO Matched",
+      "tracking_status": "matched",
+      "timestamp": "2026-12-11T18:37:02.083Z",
+      "responsible_user_id": "system",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "system",
+      "notes": "Matched with \tAnnapoorna Seva Trust (98% match)",
+      "id": "708c3cd0-69ca-415c-9ebd-890fc76be0ab"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "NGO_ACCEPTED",
+      "event_label": "NGO Accepted",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-11T18:51:08.039Z",
+      "responsible_user_id": "6858de91-a95d-4c39-b905-526f70d85307",
+      "responsible_user_name": "\tAnnapoorna Seva Trust",
+      "responsible_role": "ngo",
+      "location_label": "Near Navanagar Sector 25, Bagalkote",
+      "id": "a04ce654-10a8-41bc-88f9-0b7db2044842"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "VOLUNTEER_ASSIGNED",
+      "event_label": "Volunteer Assigned",
+      "tracking_status": "accepted",
+      "timestamp": "2026-12-11T18:56:41.596Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "id": "5d19d3ab-839d-4eea-bcc8-1b75f9b97a92"
+    },
+    {
+      "donation_id": "c8a7702b-0145-46d7-b94f-83fa114a3358",
+      "qr_code_id": "ASQR-KA-2026-925EBB",
+      "event_type": "FOOD_PICKED_UP",
+      "event_label": "Food Picked Up",
+      "tracking_status": "in_transit",
+      "timestamp": "2026-12-11T19:03:39.956Z",
+      "responsible_user_id": "f74c1117-7947-4f31-8c04-dec1da8869ad",
+      "responsible_user_name": "\tRahul Patil",
+      "responsible_role": "volunteer",
+      "location_label": "bgmit college,mudhol",
+      "notes": "Food inspected & picked up from donor",
+      "id": "3b951878-aa6a-4357-97f8-066c4a9bbc30"
     }
-  ]
+  ],
+  "ngo_vehicles": [],
+  "delivery_partners": [],
+  "partner_vehicles": [],
+  "backup_delivery_requests": [],
+  "backup_delivery_assignments": [],
+  "delivery_status_history": [],
+  "backup_config": {
+    "primary_volunteer_radius_km": 25,
+    "expanded_volunteer_radius_km": 85,
+    "volunteer_wait_timeout_mins": 15,
+    "updated_at": "2026-12-12T18:00:42.795Z"
+  }
 }

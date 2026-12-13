@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Loader2,
   Sparkles,
+  Navigation,
 } from 'lucide-react';
 
 export const ExploreNGOsPage: React.FC = () => {
@@ -180,11 +181,25 @@ export const ExploreNGOsPage: React.FC = () => {
               <div className="pt-5 mt-5 border-t border-gray-100 flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => navigate(`/map?town=${encodeURIComponent(ngo.city || 'Bagalkote')}`)}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-700 text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-1"
+                  onClick={() =>
+                    navigate(
+                      `/map?destLat=${ngo.latitude}&destLng=${ngo.longitude}&destName=${encodeURIComponent(
+                        ngo.ngo_name
+                      )}&destType=ngo&destAddress=${encodeURIComponent(ngo.address || ngo.city || '')}`
+                    )
+                  }
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-1"
+                >
+                  <Navigation className="w-3.5 h-3.5" />
+                  <span>Get Directions</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/map?lat=${ngo.latitude}&lon=${ngo.longitude}`)}
+                  className="py-2.5 px-3 rounded-xl bg-primary hover:bg-primary-700 text-white text-xs font-bold transition-all text-center flex items-center justify-center gap-1"
                 >
                   <MapPin className="w-3.5 h-3.5 text-accent" />
-                  <span>Locate on Map</span>
+                  <span>Locate</span>
                 </button>
               </div>
             </div>

@@ -16,6 +16,7 @@ import { NGODashboard } from './pages/NGODashboard';
 import { VolunteerDashboard } from './pages/VolunteerDashboard';
 import { KarnatakaMapPage } from './pages/KarnatakaMapPage';
 import { AdminDashboard } from './pages/AdminDashboard';
+import { DeliveryPartnerDashboard } from './pages/DeliveryPartnerDashboard';
 import { ExploreNGOsPage } from './pages/ExploreNGOsPage';
 import { LiveDonationsPage } from './pages/LiveDonationsPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
@@ -108,6 +109,15 @@ export const App: React.FC = () => {
                   element={
                     <ProtectedRoute allowedRoles={['admin']}>
                       <AdminDashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="/delivery-partner" element={<Navigate to="/delivery-partner/dashboard" replace />} />
+                <Route
+                  path="/delivery-partner/dashboard"
+                  element={
+                    <ProtectedRoute allowedRoles={['delivery_partner']}>
+                      <DeliveryPartnerDashboard />
                     </ProtectedRoute>
                   }
                 />

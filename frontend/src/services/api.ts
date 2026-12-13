@@ -126,7 +126,7 @@ export const api = {
     }),
 
   confirmReceived: (data: {
-    taskId: string;
+    taskId?: string;
     donationId?: string;
     verificationCode?: string;
     notes?: string;
@@ -380,4 +380,162 @@ export const api = {
     const q = Object.keys(clean).length ? `?${new URLSearchParams(clean).toString()}` : '';
     return request<any>(`/qr/admin/overview${q}`);
   },
+
+  // Smart Backup Delivery Management System
+  getBackupOptions: (donationId: string) =>
+    request<any>(`/backup-delivery/options/${encodeURIComponent(donationId)}`),
+
+  getDeliveryTimeline: (donationId: string) =>
+    request<any>(`/backup-delivery/timeline/${encodeURIComponent(donationId)}`),
+
+  listNGOVehicles: () =>
+    request<{ vehicles: any[]; assignments: any[] }>('/backup-delivery/ngo/vehicles'),
+
+  createNGOVehicle: (data: {
+    vehicle_type: string;
+    registration_number: string;
+    driver_name: string;
+    driver_contact: string;
+    capacity_kg: number;
+    availability_status?: 'available' | 'offline';
+    current_location?: string;
+    latitude?: number;
+    longitude?: number;
+  }) =>
+    request<any>('/backup-delivery/ngo/vehicles', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  updateNGOVehicle: (vehicleId: string, data: any) =>
+    request<any>(`/backup-delivery/ngo/vehicles/${encodeURIComponent(vehicleId)}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  assignNGOVehicle: (data: {
+    donationId: string;
+    vehicleId: string;
+    confirmed: boolean;
+    notes?: string;
+  }) =>
+    request<any>('/backup-delivery/ngo/assign-vehicle', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  sendBackupRequest: (data: {
+    donationId: string;
+    optionType: 'expanded_volunteer' | 'partner_ngo' | 'delivery_partner';
+    targetProviderId: string;
+    targetVehicleId?: string;
+    notes?: string;
+  }) =>
+    request<any>('/backup-delivery/requests', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  getIncomingBackupRequests: () =>
+    request<any[]>('/backup-delivery/requests/incoming'),
+
+  getOutgoingBackupRequests: () =>
+    request<{ requests: any[]; assignments: any[] }>('/backup-delivery/requests/outgoing'),
+
+  respondBackupRequest: (requestId: string, action: 'accept' | 'reject', reason?: string) =>
+    request<any>(`/backup-delivery/requests/${encodeURIComponent(requestId)}/respond`, {
+      method: 'POST',
+      body: JSON.stringify({ action, reason }),
+    }),
+
+  getDeliveryPartnerDashboard: () =>
+    request<any>('/backup-delivery/partner/dashboard'),
+
+  updateDeliveryPartnerAvailability: (data: {
+    availability_status?: 'available' | 'busy' | 'offline';
+    current_location?: string;
+    latitude?: number;
+    longitude?: number;
+    service_locations?: string[];
+  }) =>
+    request<any>('/backup-delivery/partner/availability', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  createPartnerVehicle: (data: {
+    vehicle_type: string;
+    registration_number: string;
+    driver_name: string;
+    driver_contact: string;
+    capacity_kg: number;
+    current_location?: string;
+    latitude?: number;
+    longitude?: number;
+  }) =>
+    request<any>('/backup-delivery/partner/vehicles', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  updatePartnerVehicle: (vehicleId: string, data: any) =>
+    request<any>(`/backup-delivery/partner/vehicles/${encodeURIComponent(vehicleId)}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  updateBackupAssignmentStatus: (
+    assignmentId: string,
+    data: {
+      status:
+        | 'pickup_started'
+        | 'food_collected'
+        | 'in_transit'
+        | 'delivered'
+        | 'confirmed'
+        | 'failed'
+        | 'cancelled';
+      notes?: string;
+      failureReason?: string;
+    }
+  ) =>
+    request<any>(`/backup-delivery/assignments/${encodeURIComponent(assignmentId)}/status`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  getAdminBackupOverview: () =>
+    request<any>('/backup-delivery/admin/overview'),
+
+  updateBackupConfig: (data: {
+    primary_volunteer_radius_km?: number;
+    expanded_volunteer_radius_km?: number;
+    volunteer_wait_timeout_mins?: number;
+  }) =>
+    request<any>('/backup-delivery/admin/config', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+
+  verifyDeliveryPartner: (
+    partnerId: string,
+    status: 'verified' | 'rejected' | 'suspended',
+    verification_notes?: string
+  ) =>
+    request<any>(`/backup-delivery/admin/partners/${encodeURIComponent(partnerId)}/verify`, {
+      method: 'PUT',
+      body: JSON.stringify({ status, verification_notes }),
+    }),
+
+  adminReassignBackupDelivery: (data: {
+    donationId: string;
+    method: 'ngo_vehicle' | 'partner_ngo' | 'delivery_partner' | 'reopen_volunteer_search';
+    providerId?: string;
+    vehicleId?: string;
+    notes?: string;
+  }) =>
+    request<any>('/backup-delivery/admin/reassign', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
 };

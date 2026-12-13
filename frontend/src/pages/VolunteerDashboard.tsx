@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useNotifications } from '../contexts/NotificationContext';
 import { api } from '../services/api';
-import { VolunteerTask } from '../types';
+import { VolunteerTask, BackupDeliveryRequest } from '../types';
 import { StatusBadge, UrgencyBadge } from '../components/common/Badge';
 import { KarnatakaMap } from '../components/map/KarnatakaMap';
 import { Modal } from '../components/common/Modal';
 import { TrackingModal } from '../components/qr/TrackingModal';
 import { QRScannerModal } from '../components/qr/QRScannerModal';
+import { DeliveryTimelineModal } from '../components/backup/DeliveryStatusTimeline';
 import {
   Truck,
   MapPin,
@@ -31,9 +33,12 @@ import {
 export const VolunteerDashboard: React.FC = () => {
   const { user, profile } = useAuth();
   const { t, formatDate, formatNumber } = useLanguage();
+  const { lastBackupUpdate } = useNotifications();
   const navigate = useNavigate();
 
   const [dashboardData, setDashboardData] = useState<any>(null);
+  const [incomingBackupReqs, setIncomingBackupReqs] = useState<BackupDeliveryRequest[]>([]);
+  const [deliveryTimelineDonationId, setDeliveryTimelineDonationId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -51,8 +56,12 @@ export const VolunteerDashboard: React.FC = () => {
 
   const fetchDashboard = async () => {
     try {
-      const data = await api.getVolunteerDashboard();
+      const [data, backupReqs] = await Promise.all([
+        api.getVolunteerDashboard(),
+        api.getIncomingBackupRequests().catch(() => []),
+      ]);
       setDashboardData(data);
+      setIncomingBackupReqs(Array.isArray(backupReqs) ? backupReqs : []);
       if (data.profile) {
         setIsAvailable(data.profile.availability_status === 'available');
       }
@@ -66,6 +75,33 @@ export const VolunteerDashboard: React.FC = () => {
   useEffect(() => {
     fetchDashboard();
   }, []);
+
+  useEffect(() => {
+    if (lastBackupUpdate) {
+      fetchDashboard();
+    }
+  }, [lastBackupUpdate]);
+
+  const handleRespondBackupRequest = async (reqId: string, action: 'accept' | 'reject') => {
+    setActionLoading(reqId);
+    try {
+      await api.respondBackupRequest(
+        reqId,
+        action,
+        action === 'reject' ? 'Unavailable for out-of-town pickup' : undefined
+      );
+      setSuccessMsg(
+        action === 'accept'
+          ? 'Surrounding-town backup rescue accepted! Check your active task above.'
+          : 'Backup pickup request declined.'
+      );
+      await fetchDashboard();
+    } catch (err: any) {
+      alert(err.message || 'Failed to respond to backup request.');
+    } finally {
+      setActionLoading(null);
+    }
+  };
 
   const handleToggleAvailability = async () => {
     const nextStatus = isAvailable ? 'offline' : 'available';
@@ -474,12 +510,99 @@ export const VolunteerDashboard: React.FC = () => {
 
               <button
                 type="button"
+                onClick={() => {
+                  const headingPickup = ['accepted', 'heading_to_pickup'].includes(activeTask.status);
+                  const dLat = headingPickup ? activeTask.pickup_latitude : activeTask.delivery_latitude;
+                  const dLng = headingPickup ? activeTask.pickup_longitude : activeTask.delivery_longitude;
+                  const dName = headingPickup ? activeTask.donor_name || 'Donor Pickup' : activeTask.ngo_name || 'NGO Center';
+                  const dAddr = headingPickup ? activeTask.pickup_address : activeTask.delivery_address;
+                  navigate(
+                    `/map?destLat=${dLat}&destLng=${dLng}&destName=${encodeURIComponent(
+                      dName
+                    )}&destType=${headingPickup ? 'donor' : 'ngo'}&destAddress=${encodeURIComponent(dAddr || '')}`
+                  );
+                }}
+                className="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-soft flex items-center gap-1.5"
+              >
+                <Navigation className="w-4 h-4" />
+                <span>
+                  {['accepted', 'heading_to_pickup'].includes(activeTask.status)
+                    ? 'Navigate to Donor'
+                    : 'Navigate to NGO'}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setTrackingDonationId(activeTask.donation_id)}
                 className="py-3 px-4 rounded-xl border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text font-bold text-xs hover:bg-surface dark:hover:bg-dark-surface"
               >
                 {t('qr.viewTimelineBtn', 'Tracking Timeline')}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setDeliveryTimelineDonationId(activeTask.donation_id)}
+                className="py-3 px-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-bold text-xs"
+              >
+                {t('backup.deliveryTimeline', 'Delivery Timeline')}
+              </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3.5 Surrounding-Town Backup Rescue Requests */}
+      {incomingBackupReqs.filter((r) => r.status === 'pending').length > 0 && (
+        <div className="bg-amber-50/70 dark:bg-amber-950/20 rounded-3xl p-6 border border-amber-200 dark:border-amber-800 shadow-soft space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-amber-900 dark:text-amber-200 font-serif">
+                Surrounding-Town Backup Pickup Requests
+              </h2>
+              <p className="text-xs text-amber-800/80 dark:text-amber-300">
+                NGOs in nearby Bagalkote towns requested your help because no local volunteer was available
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {incomingBackupReqs
+              .filter((r) => r.status === 'pending')
+              .map((reqItem) => (
+                <div
+                  key={reqItem.id}
+                  className="p-4 rounded-2xl bg-white dark:bg-dark-card border border-amber-200 dark:border-dark-border space-y-2.5 text-xs"
+                >
+                  <div className="font-bold text-sm text-primary dark:text-dark-text">
+                    {reqItem.donation?.food_name} ({reqItem.donation?.quantity_kg} kg)
+                  </div>
+                  <div className="text-charcoal/70 dark:text-dark-muted space-y-0.5">
+                    <div>Pickup: {reqItem.donation?.pickup_address}</div>
+                    <div>Deliver to: {reqItem.accepting_ngo?.ngo_name} ({reqItem.accepting_ngo?.city})</div>
+                    <div>
+                      Est. Approach: {reqItem.distance_km} km (~{reqItem.estimated_travel_mins} mins)
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      disabled={actionLoading === reqItem.id}
+                      onClick={() => handleRespondBackupRequest(reqItem.id, 'reject')}
+                      className="flex-1 py-2 rounded-xl border border-red-200 text-red-600 font-bold"
+                    >
+                      Decline
+                    </button>
+                    <button
+                      type="button"
+                      disabled={actionLoading === reqItem.id}
+                      onClick={() => handleRespondBackupRequest(reqItem.id, 'accept')}
+                      className="flex-1 py-2 rounded-xl bg-emerald text-white font-bold"
+                    >
+                      Accept Rescue
+                    </button>
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
       )}
@@ -568,8 +691,25 @@ export const VolunteerDashboard: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => navigate(`/map?fromLat=${task.pickup_latitude}&fromLon=${task.pickup_longitude}&toLat=${task.delivery_latitude}&toLon=${task.delivery_longitude}`)}
-                    className="py-2.5 px-3.5 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card hover:bg-surface dark:hover:bg-dark-surface text-charcoal dark:text-dark-text text-xs font-semibold transition-colors"
+                    onClick={() =>
+                      navigate(
+                        `/map?destLat=${task.pickup_latitude}&destLng=${task.pickup_longitude}&destName=${encodeURIComponent(
+                          task.donor_name || task.food_name || 'Donor Pickup'
+                        )}&destType=donor&destAddress=${encodeURIComponent(task.pickup_address || '')}`
+                      )
+                    }
+                    title="Get GPS Directions to Pickup"
+                    className="py-2.5 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors flex items-center gap-1"
+                  >
+                    <Navigation className="w-3.5 h-3.5" />
+                    <span>Directions</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/map?fromLat=${task.pickup_latitude}&fromLon=${task.pickup_longitude}&toLat=${task.delivery_latitude}&toLon=${task.delivery_longitude}&fromName=${encodeURIComponent(task.donor_name || 'Pickup')}&toName=${encodeURIComponent(task.ngo_name || 'NGO')}`)}
+                    title="View Donor to NGO Route"
+                    className="py-2.5 px-3 rounded-xl border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-card hover:bg-surface dark:hover:bg-dark-surface text-charcoal dark:text-dark-text text-xs font-semibold transition-colors"
                   >
                     <MapPin className="w-4 h-4 text-secondary" />
                   </button>
@@ -727,6 +867,12 @@ export const VolunteerDashboard: React.FC = () => {
         isOpen={Boolean(trackingDonationId)}
         onClose={() => setTrackingDonationId(null)}
         donationId={trackingDonationId}
+      />
+
+      <DeliveryTimelineModal
+        isOpen={Boolean(deliveryTimelineDonationId)}
+        onClose={() => setDeliveryTimelineDonationId(null)}
+        donationId={deliveryTimelineDonationId}
       />
     </div>
   );

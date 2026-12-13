@@ -885,6 +885,18 @@ export async function generateSeedData(): Promise<DatabaseState> {
     food_quality_assessments: [],
     qr_tracking: [],
     donation_tracking_events: [],
+    ngo_vehicles: [],
+    delivery_partners: [],
+    partner_vehicles: [],
+    backup_delivery_requests: [],
+    backup_delivery_assignments: [],
+    delivery_status_history: [],
+    backup_config: {
+      primary_volunteer_radius_km: 25,
+      expanded_volunteer_radius_km: 85,
+      volunteer_wait_timeout_mins: 15,
+      updated_at: new Date().toISOString(),
+    },
   };
 }
 

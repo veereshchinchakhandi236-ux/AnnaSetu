@@ -123,13 +123,14 @@ export const MapControls: React.FC<MapControlsProps> = ({
         </button>
       </div>
 
-      {/* Current Browser Geolocation */}
+      {/* Floating Locate Me / Current Browser Geolocation */}
       {onLocateUser && (
         <button
           type="button"
           onClick={onLocateUser}
           disabled={isLocating}
-          title="Move map to your current location"
+          aria-label="Locate Me"
+          title="Locate Me — Center map on your current GPS location"
           className="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-70 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5"
         >
           {isLocating ? (
@@ -138,7 +139,7 @@ export const MapControls: React.FC<MapControlsProps> = ({
             <LocateFixed className="w-3.5 h-3.5" />
           )}
           <span className="hidden sm:inline">
-            {isLocating ? 'Locating...' : 'My Location'}
+            {isLocating ? 'Locating...' : 'Locate Me'}
           </span>
         </button>
       )}

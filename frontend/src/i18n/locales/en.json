@@ -349,5 +349,16 @@
     "notGeneratedYet": "Pending Auto-QR",
     "viewTrackBtn": "Track & QR",
     "generateQrBtn": "Generate QR"
+  },
+  "backup": {
+    "title": "Smart Backup Delivery",
+    "subtitle": "Coordinate nearby or surrounding-town volunteers, NGO vehicles, partner NGOs, or verified delivery partners when no volunteer is available.",
+    "addVehicle": "Add NGO Vehicle",
+    "deliveryTimeline": "Delivery Status Timeline",
+    "estimatedEtaLabel": "Estimated Arrival (OSRM Route)",
+    "confirmedArrivalLabel": "Confirmed Arrival",
+    "deliveryPartnerTab": "Delivery Partner",
+    "deliveryPartnerPortal": "Verified Delivery Partner Portal",
+    "adminMonitoringTitle": "Smart Backup Delivery Monitoring"
   }
 }

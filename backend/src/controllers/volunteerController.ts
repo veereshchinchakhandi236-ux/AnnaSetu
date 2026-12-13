@@ -4,6 +4,7 @@ import { AuthenticatedRequest } from '../middleware/auth.js';
 import { RoutingService } from '../services/routingService.js';
 import { ExpiryService } from '../services/expiryService.js';
 import { QRTrackingService } from '../services/qrTrackingService.js';
+import { BackupDeliveryService } from '../services/backupDeliveryService.js';
 
 const VEHICLE_CAPACITY_KG: Record<string, number> = {
   walking: 8,
@@ -175,7 +176,15 @@ export const volunteerController = {
 
       const targetDonation = db.getDonationById(task.donation_id);
       if (targetDonation && ExpiryService.isDonationExpired(targetDonation)) {
+        if (targetDonation) {
+          BackupDeliveryService.enforceNotExpiredOrCancel(targetDonation);
+        }
         res.status(400).json({ error: 'Cannot accept a task whose donation deadline has expired.' });
+        return;
+      }
+
+      if (db.getActiveBackupAssignmentForDonation(task.donation_id)) {
+        res.status(409).json({ error: 'This donation has already been confirmed with a backup delivery vehicle or partner.' });
         return;
       }
 
@@ -223,6 +232,24 @@ export const volunteerController = {
         assigned_volunteer_id: req.volunteerProfile.id,
         assigned_volunteer_name: req.volunteerProfile.full_name,
       });
+
+      BackupDeliveryService.recordDeliveryStatus({
+        donationId: task.donation_id,
+        status: 'Delivery Assigned',
+        updatedByUserId: req.user!.id,
+        updatedByName: req.volunteerProfile.full_name,
+        updatedByRole: 'volunteer',
+        assignmentMethod: 'nearby_volunteer',
+        notes: `Volunteer ${req.volunteerProfile.full_name} (${req.volunteerProfile.vehicle_type}) accepted pickup task.`,
+      });
+
+      for (const reqItem of db.getBackupDeliveryRequests(task.donation_id).filter(r => r.status === 'pending')) {
+        db.updateBackupDeliveryRequest(reqItem.id, {
+          status: 'cancelled',
+          response_reason: 'A volunteer accepted the pickup task.',
+          responded_at: new Date().toISOString(),
+        });
+      }
 
       try {
         QRTrackingService.recordLifecycleEvent({
@@ -306,6 +333,15 @@ export const volunteerController = {
       const ngo = db.getNGOProfileById(task.ngo_id);
 
       if (status === 'heading_to_pickup') {
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: task.donation_id,
+          status: 'Pickup Started',
+          updatedByUserId: req.user!.id,
+          updatedByName: req.volunteerProfile.full_name,
+          updatedByRole: 'volunteer',
+          assignmentMethod: 'nearby_volunteer',
+          notes: `${req.volunteerProfile.full_name} started heading to pickup.`,
+        });
         if (donorProf?.user_id) {
           db.createNotification({
             user_id: donorProf.user_id,
@@ -334,6 +370,16 @@ export const volunteerController = {
 
         db.updateDonation(task.donation_id, {
           status: 'in_transit',
+        });
+
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: task.donation_id,
+          status: 'Food Collected',
+          updatedByUserId: req.user!.id,
+          updatedByName: req.volunteerProfile.full_name,
+          updatedByRole: 'volunteer',
+          assignmentMethod: 'nearby_volunteer',
+          notes: notes || 'Food collected in fresh condition from donor.',
         });
 
         try {
@@ -373,6 +419,18 @@ export const volunteerController = {
         }
       }
 
+      if (status === 'heading_to_delivery') {
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: task.donation_id,
+          status: 'In Transit',
+          updatedByUserId: req.user!.id,
+          updatedByName: req.volunteerProfile.full_name,
+          updatedByRole: 'volunteer',
+          assignmentMethod: 'nearby_volunteer',
+          notes: notes || 'Volunteer is in transit to NGO destination.',
+        });
+      }
+
       if (status === 'heading_to_delivery' && ngo?.user_id) {
         db.createNotification({
           user_id: ngo.user_id,
@@ -403,6 +461,16 @@ export const volunteerController = {
 
         db.updateDonation(task.donation_id, {
           status: 'delivered',
+        });
+
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: task.donation_id,
+          status: 'Delivered',
+          updatedByUserId: req.user!.id,
+          updatedByName: req.volunteerProfile.full_name,
+          updatedByRole: 'volunteer',
+          assignmentMethod: 'nearby_volunteer',
+          notes: notes || 'Food delivered to NGO center.',
         });
 
         try {

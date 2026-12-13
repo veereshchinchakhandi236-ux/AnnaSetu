@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Search,
@@ -24,10 +24,19 @@ import {
   BAGALKOTE_ZOOM,
 } from '../components/map/KarnatakaMap';
 import { DistrictInfo } from '../components/map/DistrictInfo';
+import { NavigationPanel } from '../components/map/NavigationPanel';
+import {
+  ActiveNavigationProgress,
+  ComputedNavRoute,
+  evaluateNavigationProgress,
+  NavigationPoint,
+  PlaceSearchResult,
+  reverseGeocodePlace,
+  searchPlacesInKarnataka,
+} from '../services/navigationService';
 import {
   BAGALKOTE_TALUKS,
   calculateDistanceKm,
-  calculateTransitRoute,
   fetchKarnatakaDistrictsGeoJSON,
   fetchMapLocations,
   KarnatakaDistrictCollection,
@@ -87,12 +96,27 @@ export const KarnatakaMapPage: React.FC = () => {
   const [onlyColdStorage, setOnlyColdStorage] = useState<boolean>(false);
   const [urgencyFilter, setUrgencyFilter] = useState<string>('all');
 
-  // Route Planning State
-  const [routeFromId, setRouteFromId] = useState<string>('');
+  // Route Planning & Google Maps-Style Navigation State
+  const [routeFromId, setRouteFromId] = useState<string>('CURRENT_GPS');
   const [routeToId, setRouteToId] = useState<string>('');
-  const [routeGeometry, setRouteGeometry] = useState<[number, number][] | undefined>(undefined);
-  const [routeSummary, setRouteSummary] = useState<string | undefined>(undefined);
+  const [navOrigin, setNavOrigin] = useState<NavigationPoint | null>(null);
+  const [navDestination, setNavDestination] = useState<NavigationPoint | null>(null);
+  const [computedRoutes, setComputedRoutes] = useState<ComputedNavRoute[]>([]);
+  const [selectedRouteIndex, setSelectedRouteIndex] = useState<number>(0);
   const [isRouting, setIsRouting] = useState<boolean>(false);
+  const [routingError, setRoutingError] = useState<string | null>(null);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
+  const [navProgress, setNavProgress] = useState<ActiveNavigationProgress | null>(null);
+  const [rerouteKey, setRerouteKey] = useState<number>(0);
+  const watchIdRef = useRef<number | null>(null);
+  const lastRerouteAtRef = useRef<number>(0);
+
+  // Google Maps-style Place Search & Tap-Map Destination Picker
+  const [placeQuery, setPlaceQuery] = useState('');
+  const [placeResults, setPlaceResults] = useState<PlaceSearchResult[]>([]);
+  const [searchingPlaces, setSearchingPlaces] = useState(false);
+  const [placeSearchError, setPlaceSearchError] = useState<string | null>(null);
+  const [pickDestinationMode, setPickDestinationMode] = useState(false);
 
   // NGO Profile Modal State
   const [activeProfileNGO, setActiveProfileNGO] = useState<MapMarkerData | null>(null);
@@ -123,7 +147,55 @@ export const KarnatakaMapPage: React.FC = () => {
     loadMarkers();
   }, [loadMarkers]);
 
-  // Honor optional URL query coordinates (?lat=&lon= or ?fromLat=&fromLon=&toLat=&toLon=)
+  // Request GPS helper returning coordinates cleanly (handles denial gracefully)
+  const requestBrowserGps = useCallback(
+    (centerMap: boolean = true): Promise<UserGeolocation | null> => {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          setLocationError('Geolocation is not supported by your browser.');
+          resolve(null);
+          return;
+        }
+
+        setIsLocatingUser(true);
+        setLocationError(null);
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const coords: UserGeolocation = {
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracy: position.coords.accuracy,
+            };
+            setUserLocation(coords);
+            if (centerMap) {
+              setMapCenter([coords.latitude, coords.longitude]);
+              setMapZoom(13);
+            }
+            setIsLocatingUser(false);
+            resolve(coords);
+          },
+          (geoErr) => {
+            setIsLocatingUser(false);
+            if (geoErr.code === geoErr.PERMISSION_DENIED) {
+              setLocationError(
+                'Location access was denied. Enable location permissions in your browser settings to center on your position.'
+              );
+            } else if (geoErr.code === geoErr.TIMEOUT) {
+              setLocationError('Location request timed out. Please try again.');
+            } else {
+              setLocationError('Unable to determine your current location right now.');
+            }
+            resolve(null);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    },
+    []
+  );
+
+  // Honor optional URL query coordinates (?destLat=&destLng= or ?fromLat=&toLat= or ?lat=&lon=)
   useEffect(() => {
     const lat = searchParams.get('lat');
     const lon = searchParams.get('lon');
@@ -131,68 +203,80 @@ export const KarnatakaMapPage: React.FC = () => {
     const fromLon = searchParams.get('fromLon');
     const toLat = searchParams.get('toLat');
     const toLon = searchParams.get('toLon');
+    const destLat = searchParams.get('destLat');
+    const destLng = searchParams.get('destLng');
+    const destName = searchParams.get('destName');
+    const destType = searchParams.get('destType');
+    const destAddress = searchParams.get('destAddress');
 
-    if (lat && lon) {
+    if (destLat && destLng) {
+      const dLat = parseFloat(destLat);
+      const dLng = parseFloat(destLng);
+      if (!Number.isNaN(dLat) && !Number.isNaN(dLng)) {
+        setNavDestination({
+          id: searchParams.get('destId') || 'url-dest',
+          name: destName || 'Selected Destination',
+          latitude: dLat,
+          longitude: dLng,
+          address: destAddress || undefined,
+          type: destType || 'ngo',
+        });
+        setRouteFromId('CURRENT_GPS');
+        requestBrowserGps(false).then((gps) => {
+          if (gps) {
+            setNavOrigin({
+              id: 'current-gps',
+              name: 'Your Current Location',
+              latitude: gps.latitude,
+              longitude: gps.longitude,
+              type: 'gps',
+            });
+          }
+        });
+      }
+    } else if (fromLat && fromLon && toLat && toLon) {
+      const fLat = parseFloat(fromLat);
+      const fLon = parseFloat(fromLon);
+      const tLat = parseFloat(toLat);
+      const tLon = parseFloat(toLon);
+      if (!Number.isNaN(fLat) && !Number.isNaN(fLon) && !Number.isNaN(tLat) && !Number.isNaN(tLon)) {
+        setNavOrigin({
+          id: 'url-origin',
+          name: searchParams.get('fromName') || 'Pickup Location',
+          latitude: fLat,
+          longitude: fLon,
+        });
+        setNavDestination({
+          id: 'url-dest',
+          name: searchParams.get('toName') || 'Destination Location',
+          latitude: tLat,
+          longitude: tLon,
+        });
+      }
+    } else if (lat && lon) {
       const parsedLat = parseFloat(lat);
       const parsedLon = parseFloat(lon);
       if (!Number.isNaN(parsedLat) && !Number.isNaN(parsedLon)) {
         setMapCenter([parsedLat, parsedLon]);
         setMapZoom(14);
       }
-    } else if (fromLat && fromLon && toLat && toLon) {
-      calculateTransitRoute(
-        parseFloat(fromLat),
-        parseFloat(fromLon),
-        parseFloat(toLat),
-        parseFloat(toLon)
-      )
-        .then((res) => {
-          if (res?.coordinates?.length) {
-            setRouteGeometry(res.coordinates);
-            setRouteSummary(res.summary || 'Transit Route');
-          }
-        })
-        .catch(() => {});
     }
-  }, [searchParams]);
+  }, [searchParams, requestBrowserGps]);
 
-  // Browser Geolocation Handler
+  // Browser Geolocation Button Handler
   const handleDetectCurrentLocation = useCallback(() => {
-    if (!navigator.geolocation) {
-      setLocationError('Geolocation is not supported by your browser.');
-      return;
-    }
-
-    setIsLocatingUser(true);
-    setLocationError(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const coords: UserGeolocation = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          accuracy: position.coords.accuracy,
-        };
-        setUserLocation(coords);
-        setMapCenter([coords.latitude, coords.longitude]);
-        setMapZoom(13);
-        setIsLocatingUser(false);
-      },
-      (geoErr) => {
-        setIsLocatingUser(false);
-        if (geoErr.code === geoErr.PERMISSION_DENIED) {
-          setLocationError(
-            'Location access was denied. Enable location permissions in your browser settings to center on your position.'
-          );
-        } else if (geoErr.code === geoErr.TIMEOUT) {
-          setLocationError('Location request timed out. Please try again.');
-        } else {
-          setLocationError('Unable to determine your current location right now.');
-        }
-      },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-    );
-  }, []);
+    requestBrowserGps(true).then((gps) => {
+      if (gps && routeFromId === 'CURRENT_GPS' && navDestination) {
+        setNavOrigin({
+          id: 'current-gps',
+          name: 'Your Current Location',
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          type: 'gps',
+        });
+      }
+    });
+  }, [requestBrowserGps, routeFromId, navDestination]);
 
   // Sorted list of all 31 district names
   const districtOptions = useMemo(() => {
@@ -377,14 +461,41 @@ export const KarnatakaMapPage: React.FC = () => {
     }
   };
 
+  // Clear route / End active navigation cleanly
+  const stopLiveWatch = useCallback(() => {
+    if (watchIdRef.current !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+      watchIdRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => stopLiveWatch();
+  }, [stopLiveWatch]);
+
+  const handleEndNavigation = useCallback(() => {
+    stopLiveWatch();
+    setIsNavigating(false);
+    setNavProgress(null);
+  }, [stopLiveWatch]);
+
+  const handleClearRoute = useCallback(() => {
+    handleEndNavigation();
+    setNavOrigin(null);
+    setNavDestination(null);
+    setComputedRoutes([]);
+    setSelectedRouteIndex(0);
+    setRoutingError(null);
+    setRouteToId('');
+  }, [handleEndNavigation]);
+
   // Reset full map view
   const handleResetToKarnataka = () => {
     setSelectedDistrict(null);
     setDistrictFilter('All');
     setSelectedTaluk('All');
     setSearchQuery('');
-    setRouteGeometry(undefined);
-    setRouteSummary(undefined);
+    handleClearRoute();
     setSelectedMarkerId(null);
     setMapCenter(DEFAULT_KARNATAKA_CENTER);
     setMapZoom(DEFAULT_KARNATAKA_ZOOM);
@@ -419,47 +530,218 @@ export const KarnatakaMapPage: React.FC = () => {
     }));
   };
 
-  // Calculate OSRM Route
-  const handleCalculateRoute = async () => {
-    if (!routeFromId || !routeToId) return;
+  // Set any place or dropped coordinate as Destination and auto-use Current GPS as Origin
+  const handleSetDestinationPoint = useCallback(
+    async (dest: NavigationPoint) => {
+      handleEndNavigation();
+      setPickDestinationMode(false);
+      setSelectedRouteIndex(0);
+      setRoutingError(null);
+      setPlaceResults([]);
+      setNavDestination(dest);
 
-    const startLoc = markers.find((m) => m.id === routeFromId);
-    const endLoc = markers.find((m) => m.id === routeToId);
-    if (!startLoc || !endLoc) return;
+      const gps = userLocation || (await requestBrowserGps(false));
+      if (gps) {
+        setRouteFromId('CURRENT_GPS');
+        setNavOrigin({
+          id: 'current-gps',
+          name: 'Your Current Location',
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          type: 'gps',
+        });
+      } else if (routeFromId && routeFromId !== 'CURRENT_GPS') {
+        const startMarker = markers.find((m) => m.id === routeFromId);
+        if (startMarker) {
+          setNavOrigin({
+            id: startMarker.id,
+            name: startMarker.name,
+            latitude: startMarker.latitude,
+            longitude: startMarker.longitude,
+            address: startMarker.address,
+            type: startMarker.type,
+          });
+        }
+      }
+    },
+    [handleEndNavigation, userLocation, requestBrowserGps, routeFromId, markers]
+  );
+
+  // Trigger Get Directions to any Donor/NGO/Volunteer/Center Marker using live GPS as start
+  const handleGetDirectionsToMarker = useCallback(
+    async (marker: MapMarkerData) => {
+      setSelectedMarkerId(marker.id);
+      setRouteToId(marker.id);
+      await handleSetDestinationPoint({
+        id: marker.id,
+        name: marker.name,
+        latitude: marker.latitude,
+        longitude: marker.longitude,
+        address: marker.address || marker.city,
+        district: marker.district,
+        type: marker.type,
+      });
+    },
+    [handleSetDestinationPoint]
+  );
+
+  // Search places across OpenStreetMap Nominatim + registered AnnaSetu markers
+  const handleSearchDestinationPlaces = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const q = placeQuery.trim();
+    if (!q) return;
+
+    setSearchingPlaces(true);
+    setPlaceSearchError(null);
 
     try {
-      setIsRouting(true);
-      const res = await calculateTransitRoute(
-        startLoc.latitude,
-        startLoc.longitude,
-        endLoc.latitude,
-        endLoc.longitude
-      );
+      const localMatches: PlaceSearchResult[] = markers
+        .filter((m) =>
+          [m.name, m.address, m.city, m.district].filter(Boolean).join(' ').toLowerCase().includes(q.toLowerCase())
+        )
+        .slice(0, 4)
+        .map((m) => ({
+          id: `marker-${m.id}`,
+          name: m.name,
+          displayName: `${m.name} (${m.address || m.city || m.district || 'AnnaSetu'})`,
+          latitude: m.latitude,
+          longitude: m.longitude,
+          category: m.categoryLabel || m.type,
+        }));
 
-      if (res && res.coordinates && res.coordinates.length > 0) {
-        setRouteGeometry(res.coordinates);
-        const dist = res.distance_km ? `${res.distance_km} km` : 'Calculated';
-        const dur = res.duration_mins ? `${res.duration_mins} mins` : '';
-        setRouteSummary(`Route: ${dist} • ${dur} (${startLoc.name} ➔ ${endLoc.name})`);
+      const osmPlaces = await searchPlacesInKarnataka(q);
+      const combined = [...localMatches, ...osmPlaces];
+      setPlaceResults(combined);
+      if (combined.length === 0) {
+        setPlaceSearchError('No matching places found in Karnataka. Try another place name or tap the map.');
       }
-    } catch (err) {
-      console.error('Route calculation failed:', err);
-      setRouteGeometry([
-        [startLoc.latitude, startLoc.longitude],
-        [endLoc.latitude, endLoc.longitude],
-      ]);
-      setRouteSummary(`Direct Vector: ${startLoc.name} ➔ ${endLoc.name}`);
+    } catch {
+      setPlaceSearchError('Place search service unreachable. Try selecting a marker or tapping the map.');
     } finally {
-      setIsRouting(false);
+      setSearchingPlaces(false);
     }
   };
 
-  const handleClearRoute = () => {
-    setRouteGeometry(undefined);
-    setRouteSummary(undefined);
-    setRouteFromId('');
-    setRouteToId('');
+  // Map click handler when "Tap Map to Set Destination" is active
+  const handlePickMapDestination = useCallback(
+    async (lat: number, lng: number) => {
+      const resolved = await reverseGeocodePlace(lat, lng);
+      await handleSetDestinationPoint({
+        id: `pin-${lat.toFixed(5)}-${lng.toFixed(5)}`,
+        name: resolved.name,
+        latitude: lat,
+        longitude: lng,
+        address: resolved.address,
+        type: 'place',
+      });
+    },
+    [handleSetDestinationPoint]
+  );
+
+  // Calculate OSRM Route from Navigator Panel Dropdowns
+  const handleCalculateRoute = async () => {
+    if (!routeToId) return;
+    const endLoc = markers.find((m) => m.id === routeToId);
+    if (!endLoc) return;
+
+    handleEndNavigation();
+    setSelectedRouteIndex(0);
+    setRoutingError(null);
+
+    if (routeFromId === 'CURRENT_GPS' || !routeFromId) {
+      await handleGetDirectionsToMarker(endLoc);
+      return;
+    }
+
+    const startLoc = markers.find((m) => m.id === routeFromId);
+    if (!startLoc) return;
+
+    setNavOrigin({
+      id: startLoc.id,
+      name: startLoc.name,
+      latitude: startLoc.latitude,
+      longitude: startLoc.longitude,
+      address: startLoc.address || startLoc.city,
+      type: startLoc.type,
+    });
+    setNavDestination({
+      id: endLoc.id,
+      name: endLoc.name,
+      latitude: endLoc.latitude,
+      longitude: endLoc.longitude,
+      address: endLoc.address || endLoc.city,
+      type: endLoc.type,
+    });
   };
+
+  // Start Live Turn-by-Turn Navigation with watchPosition & auto-rerouting
+  const handleStartNavigation = useCallback(() => {
+    const activeRoute = computedRoutes[selectedRouteIndex] || computedRoutes[0];
+    if (!activeRoute) return;
+
+    setIsNavigating(true);
+
+    if (userLocation) {
+      setNavProgress(
+        evaluateNavigationProgress(userLocation.latitude, userLocation.longitude, activeRoute)
+      );
+      setMapCenter([userLocation.latitude, userLocation.longitude]);
+      setMapZoom(16);
+    }
+
+    if (!navigator.geolocation) {
+      setLocationError('Live GPS tracking is unavailable on this browser.');
+      return;
+    }
+
+    stopLiveWatch();
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      (pos) => {
+        const liveCoords: UserGeolocation = {
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          accuracy: pos.coords.accuracy,
+        };
+        setUserLocation(liveCoords);
+        setMapCenter([liveCoords.latitude, liveCoords.longitude]);
+      },
+      (geoErr) => {
+        if (geoErr.code === geoErr.PERMISSION_DENIED) {
+          setLocationError('GPS permission was revoked during navigation.');
+        }
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 3000 }
+    );
+  }, [computedRoutes, selectedRouteIndex, userLocation, stopLiveWatch]);
+
+  // Continuously evaluate progress & trigger off-route OSRM recalculation when user deviates
+  useEffect(() => {
+    if (!isNavigating || !userLocation) return;
+    const activeRoute = computedRoutes[selectedRouteIndex] || computedRoutes[0];
+    if (!activeRoute || activeRoute.coordinates.length === 0) return;
+
+    const progress = evaluateNavigationProgress(
+      userLocation.latitude,
+      userLocation.longitude,
+      activeRoute
+    );
+    setNavProgress(progress);
+
+    if (progress.isOffRoute) {
+      const now = Date.now();
+      if (now - lastRerouteAtRef.current > 8000) {
+        lastRerouteAtRef.current = now;
+        setNavOrigin({
+          id: 'current-gps',
+          name: 'Your Current Location',
+          latitude: userLocation.latitude,
+          longitude: userLocation.longitude,
+          type: 'gps',
+        });
+        setRerouteKey((prev) => prev + 1);
+      }
+    }
+  }, [isNavigating, userLocation, computedRoutes, selectedRouteIndex]);
 
   return (
     <div className="min-h-screen bg-[#F7F5F0] dark:bg-dark-bg text-[#263247] dark:text-dark-text pt-8 pb-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
@@ -780,6 +1062,97 @@ export const KarnatakaMapPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Google Maps-Style Destination & Place Directions Bar */}
+        <div className="bg-white dark:bg-dark-card rounded-2xl shadow-sm border border-[#17243A]/10 dark:border-dark-border p-4 space-y-3">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+            <form onSubmit={handleSearchDestinationPlaces} className="flex-1 flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-1">
+                <Navigation className="w-4 h-4 text-blue-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={placeQuery}
+                  onChange={(e) => setPlaceQuery(e.target.value)}
+                  placeholder="Enter any destination place, landmark, restaurant or NGO for GPS directions..."
+                  aria-label="Destination place search"
+                  className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-600"
+                />
+                {placeQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlaceQuery('');
+                      setPlaceResults([]);
+                      setPlaceSearchError(null);
+                    }}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={searchingPlaces || placeQuery.trim().length < 2}
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shrink-0 transition-all"
+              >
+                <Compass className="w-4 h-4" />
+                <span>{searchingPlaces ? 'Searching...' : 'Find & Get Directions'}</span>
+              </button>
+            </form>
+
+            <button
+              type="button"
+              onClick={() => setPickDestinationMode((prev) => !prev)}
+              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-1.5 shrink-0 ${
+                pickDestinationMode
+                  ? 'bg-[#F47745] text-white border-[#F47745] shadow-sm'
+                  : 'bg-surface dark:bg-dark-elevated text-primary dark:text-dark-text border-gray-200 dark:border-dark-border hover:border-blue-500'
+              }`}
+            >
+              <MapPin className="w-4 h-4" />
+              <span>{pickDestinationMode ? 'Cancel Map Pick' : 'Tap Map to Set Destination'}</span>
+            </button>
+          </div>
+
+          {placeSearchError && (
+            <p className="text-xs text-amber-700 dark:text-amber-300 font-medium">{placeSearchError}</p>
+          )}
+
+          {placeResults.length > 0 && (
+            <div className="divide-y divide-gray-100 dark:divide-dark-border rounded-xl border border-gray-200 dark:border-dark-border bg-surface/60 dark:bg-dark-elevated overflow-hidden">
+              {placeResults.map((place) => (
+                <button
+                  type="button"
+                  key={place.id}
+                  onClick={() =>
+                    handleSetDestinationPoint({
+                      id: place.id,
+                      name: place.name,
+                      latitude: place.latitude,
+                      longitude: place.longitude,
+                      address: place.displayName,
+                      type: place.category || 'place',
+                    })
+                  }
+                  className="w-full px-4 py-2.5 text-left hover:bg-blue-50 dark:hover:bg-dark-card transition-colors flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-primary dark:text-dark-text truncate">{place.name}</p>
+                    <p className="text-[11px] text-charcoal/65 dark:text-dark-muted truncate">
+                      {place.displayName}
+                    </p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold shrink-0 flex items-center gap-1">
+                    <Navigation className="w-3 h-3" />
+                    <span>Directions</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
         {/* Full-Width Interactive Karnataka Map */}
         <div className="bg-white dark:bg-dark-card rounded-2xl shadow-sm border border-[#17243A]/10 dark:border-dark-border p-3 sm:p-4">
           {loading && markers.length === 0 ? (
@@ -794,8 +1167,6 @@ export const KarnatakaMapPage: React.FC = () => {
               onViewProfile={(m) => setActiveProfileNGO(m)}
               center={mapCenter}
               zoom={mapZoom}
-              routeGeometry={routeGeometry}
-              routeSummary={routeSummary}
               onResetView={handleResetToKarnataka}
               onBagalkoteClick={handleFocusBagalkote}
               districts={districtsData}
@@ -804,9 +1175,52 @@ export const KarnatakaMapPage: React.FC = () => {
               userLocation={userLocation}
               isLocatingUser={isLocatingUser}
               onLocateUser={handleDetectCurrentLocation}
+              navigationOrigin={navOrigin}
+              navigationDestination={navDestination}
+              selectedRouteIndex={selectedRouteIndex}
+              rerouteKey={rerouteKey}
+              isNavigating={isNavigating}
+              navProgress={navProgress}
+              onSelectRouteIndex={setSelectedRouteIndex}
+              onRoutesComputed={setComputedRoutes}
+              onRoutingError={setRoutingError}
+              onRoutingLoading={setIsRouting}
+              onGetDirections={handleGetDirectionsToMarker}
+              pickDestinationMode={pickDestinationMode}
+              onPickDestination={handlePickMapDestination}
             />
           )}
         </div>
+
+        {/* Google Maps-Style Route Information & Turn-by-Turn Navigation Panel */}
+        <NavigationPanel
+          origin={navOrigin}
+          destination={navDestination}
+          routes={computedRoutes}
+          selectedRouteIndex={selectedRouteIndex}
+          isRouting={isRouting}
+          routingError={routingError}
+          isNavigating={isNavigating}
+          navProgress={navProgress}
+          onSelectRouteIndex={setSelectedRouteIndex}
+          onStartNavigation={handleStartNavigation}
+          onEndNavigation={handleEndNavigation}
+          onClearDestination={handleClearRoute}
+          onUseCurrentGpsAsOrigin={async () => {
+            const gps = await requestBrowserGps(true);
+            if (gps) {
+              setRouteFromId('CURRENT_GPS');
+              setNavOrigin({
+                id: 'current-gps',
+                name: 'Your Current Location',
+                latitude: gps.latitude,
+                longitude: gps.longitude,
+                type: 'gps',
+              });
+            }
+          }}
+          onRecenterGps={handleDetectCurrentLocation}
+        />
 
         {/* Selected District Info + Route Planner & Active NGOs Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -836,7 +1250,7 @@ export const KarnatakaMapPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                {routeGeometry && (
+                {navDestination && (
                   <button
                     type="button"
                     onClick={handleClearRoute}
@@ -850,19 +1264,19 @@ export const KarnatakaMapPage: React.FC = () => {
               <div className="space-y-3">
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 dark:text-dark-text mb-1">
-                    Origin (Food Donor / Pickup Location)
+                    Origin (Current GPS or Marker Location)
                   </label>
                   <select
                     value={routeFromId}
                     onChange={(e) => setRouteFromId(e.target.value)}
                     className="w-full text-xs p-2.5 bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text rounded-xl focus:ring-2 focus:ring-[#F47745]/30 focus:border-[#F47745] outline-none"
                   >
-                    <option value="">Select Pickup Location</option>
+                    <option value="CURRENT_GPS">Your Current GPS Location (Recommended)</option>
                     {markers
-                      .filter((m) => m.type === 'donor' || m.type === 'donation')
+                      .filter((m) => m.type === 'donor' || m.type === 'donation' || m.type === 'ngo' || m.type === 'volunteer')
                       .map((d) => (
                         <option key={d.id} value={d.id}>
-                          {d.name} ({d.city || d.district || 'Karnataka'})
+                          [{d.type.toUpperCase()}] {d.name} ({d.city || d.district || 'Karnataka'})
                         </option>
                       ))}
                   </select>
@@ -870,46 +1284,31 @@ export const KarnatakaMapPage: React.FC = () => {
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 dark:text-dark-text mb-1">
-                    Destination (Recipient NGO Center)
+                    Destination (Donor / NGO / Volunteer / Centre)
                   </label>
                   <select
                     value={routeToId}
                     onChange={(e) => setRouteToId(e.target.value)}
                     className="w-full text-xs p-2.5 bg-gray-50 dark:bg-dark-bg border border-gray-200 dark:border-dark-border text-charcoal dark:text-dark-text rounded-xl focus:ring-2 focus:ring-[#F47745]/30 focus:border-[#F47745] outline-none"
                   >
-                    <option value="">Select Destination NGO</option>
-                    {markers
-                      .filter((m) => m.type === 'ngo')
-                      .map((ngo) => (
-                        <option key={ngo.id} value={ngo.id}>
-                          {ngo.name} ({ngo.city || ngo.district || 'Bagalkote'}) - Cap:{' '}
-                          {ngo.available_capacity_kg || 0}kg
-                        </option>
-                      ))}
+                    <option value="">Select Destination Location</option>
+                    {markers.map((dest) => (
+                      <option key={dest.id} value={dest.id}>
+                        [{dest.type.toUpperCase()}] {dest.name} ({dest.city || dest.district || 'Karnataka'})
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleCalculateRoute}
-                  disabled={!routeFromId || !routeToId || isRouting}
+                  disabled={!routeToId || isRouting}
                   className="w-full py-2.5 bg-[#17243A] hover:bg-[#17243A]/90 dark:bg-secondary dark:hover:bg-secondary-dark disabled:bg-gray-300 dark:disabled:bg-dark-elevated text-white rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <Navigation className="w-3.5 h-3.5" />
-                  <span>{isRouting ? 'Calculating Road Route...' : 'Calculate Road Route & Duration'}</span>
+                  <span>{isRouting ? 'Calculating OSRM Route...' : 'Get Driving Directions'}</span>
                 </button>
-
-                {routeSummary && (
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 rounded-xl text-xs text-emerald-800 dark:text-emerald-200 flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-semibold">{routeSummary}</p>
-                      <p className="text-[11px] text-emerald-700 dark:text-emerald-300 mt-0.5">
-                        Route highlighted on map. Volunteers receive live turn guidance.
-                      </p>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -1010,6 +1409,14 @@ export const KarnatakaMapPage: React.FC = () => {
                       </div>
 
                       <div className="flex sm:flex-col items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleGetDirectionsToMarker(ngo)}
+                          className="w-full sm:w-auto px-3 py-1.5 bg-[#17243A] hover:bg-[#1E3A8A] text-white rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1"
+                        >
+                          <Navigation className="w-3 h-3 text-[#F47745]" />
+                          <span>Directions</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleLocateMarker(ngo)}
@@ -1145,12 +1552,13 @@ export const KarnatakaMapPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  setRouteToId(activeProfileNGO.id);
+                  handleGetDirectionsToMarker(activeProfileNGO);
                   setActiveProfileNGO(null);
                 }}
-                className="px-4 py-2 bg-[#F47745] hover:bg-[#F47745]/90 text-white text-xs font-semibold rounded-xl shadow-sm"
+                className="px-4 py-2 bg-[#F47745] hover:bg-[#F47745]/90 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5"
               >
-                Select for Routing
+                <Navigation className="w-3.5 h-3.5" />
+                <span>Get Directions</span>
               </button>
             </div>
           </div>

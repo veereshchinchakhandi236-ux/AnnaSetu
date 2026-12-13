@@ -73,6 +73,15 @@ class NotificationHub {
     }
     this.io.to('role:admin').emit('qr:tracking_updated', payload);
   }
+
+  public emitBackupUpdate(authorizedUserIds: string[], payload: any): void {
+    if (!this.io) return;
+    const uniqueUsers = Array.from(new Set(authorizedUserIds.filter(Boolean)));
+    for (const uid of uniqueUsers) {
+      this.io.to(`user:${uid}`).emit('backup:status_updated', payload);
+    }
+    this.io.to('role:admin').emit('backup:status_updated', payload);
+  }
 }
 
 export const notificationHub = new NotificationHub();

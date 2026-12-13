@@ -5,6 +5,7 @@ import { AuthenticatedRequest } from '../middleware/auth.js';
 import { RoutingService } from '../services/routingService.js';
 import { ExpiryService } from '../services/expiryService.js';
 import { QRTrackingService } from '../services/qrTrackingService.js';
+import { BackupDeliveryService } from '../services/backupDeliveryService.js';
 
 export const ngoController = {
   // NGO Dashboard Overview
@@ -67,6 +68,16 @@ export const ngoController = {
         }))
         .sort((a, b) => a.distance_km - b.distance_km);
 
+      // Donations accepted by this NGO (for Smart Backup Delivery tracking & dispatch)
+      const acceptedDonations = db
+        .getDonations()
+        .filter(
+          d =>
+            d.accepted_by_ngo_id === ngoId &&
+            ['accepted', 'in_transit', 'delivered'].includes(d.status)
+        )
+        .map(d => ExpiryService.hydrateDonation(d));
+
       res.json({
         profile: req.ngoProfile,
         stats: {
@@ -82,6 +93,7 @@ export const ngoController = {
         },
         incoming_requests: hydratedRequests,
         active_tasks: activeTasks,
+        accepted_donations: acceptedDonations,
         delivery_history: deliveryRecords,
         nearby_available_donations: availableDonations.slice(0, 8),
       });
@@ -262,12 +274,31 @@ export const ngoController = {
         notes: `Pickup from ${donation!.donor_name} to ${req.ngoProfile.ngo_name}. Verification code: ${verificationCode}`,
       });
 
-      // Notify nearby available volunteers
+      // Notify nearby available volunteers (using configurable primary radius)
+      const backupConfig = db.getBackupConfig();
       const nearbyVolunteers = RoutingService.findNearbyVolunteers(
         donation!.pickup_latitude,
         donation!.pickup_longitude,
-        30
+        backupConfig.primary_volunteer_radius_km || 25
       );
+
+      BackupDeliveryService.recordDeliveryStatus({
+        donationId: donation!.id,
+        status: 'Donation Accepted',
+        updatedByUserId: req.user!.id,
+        updatedByName: req.ngoProfile.ngo_name,
+        updatedByRole: 'ngo',
+        notes: `${req.ngoProfile.ngo_name} accepted the donation.`,
+      });
+
+      BackupDeliveryService.recordDeliveryStatus({
+        donationId: donation!.id,
+        status: 'Searching for Volunteer',
+        updatedByUserId: 'system',
+        updatedByName: 'AnnaSetu Smart Dispatch',
+        updatedByRole: 'system',
+        notes: `Searching available volunteers within ${backupConfig.primary_volunteer_radius_km || 25} km of pickup.`,
+      });
 
       for (const item of nearbyVolunteers.slice(0, 5)) {
         db.createNotification({
@@ -277,6 +308,33 @@ export const ngoController = {
           type: 'task_assigned',
           link_url: '/volunteer/dashboard',
         });
+      }
+
+      if (nearbyVolunteers.length === 0) {
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: donation!.id,
+          status: 'Backup Delivery Activated',
+          updatedByUserId: 'system',
+          updatedByName: 'AnnaSetu Smart Dispatch',
+          updatedByRole: 'system',
+          backupMode: true,
+          notes: `No volunteers available within ${backupConfig.primary_volunteer_radius_km || 25} km. Smart Backup Delivery activated automatically.`,
+        });
+
+        db.createNotification({
+          user_id: req.user!.id,
+          title: 'No Nearby Volunteers — Smart Backup Activated',
+          message: `No nearby volunteers are available for "${donation!.food_name}". Open Smart Backup Delivery to choose surrounding volunteers, your NGO vehicle, a partner NGO, or a verified delivery partner.`,
+          type: 'alert',
+          link_url: '/ngo/dashboard',
+          dedupe_key: `backup-activated-ngo:${donation!.id}`,
+        });
+
+        BackupDeliveryService.notifyAdmins(
+          'No Volunteer Available — Backup Activated',
+          `${req.ngoProfile.ngo_name} accepted "${donation!.food_name}", but 0 nearby volunteers are available.`,
+          `backup-activated-admin:${donation!.id}`
+        );
       }
 
       // Notify Donor
@@ -360,18 +418,25 @@ export const ngoController = {
 
       const { taskId, donationId, verificationCode, notes } = req.body;
 
-      const task = db.getVolunteerTaskById(taskId);
-      if (!task) {
-        res.status(404).json({ error: 'Volunteer task not found' });
+      let task = taskId ? db.getVolunteerTaskById(taskId) : undefined;
+      if (!task && donationId) {
+        task = db.getVolunteerTasks().find(t => t.donation_id === donationId);
+      }
+
+      const targetDonationId = donationId || task?.donation_id;
+      const donation = targetDonationId ? db.getDonationById(targetDonationId) : undefined;
+      if (!donation) {
+        res.status(404).json({ error: 'Donation or delivery task not found' });
         return;
       }
 
-      if (task.ngo_id !== req.ngoProfile.id) {
-        res.status(403).json({ error: 'Unauthorized. This delivery belongs to another NGO.' });
+      if (donation.accepted_by_ngo_id !== req.ngoProfile.id) {
+        res.status(403).json({ error: 'Unauthorized. Only the accepting NGO retains receipt confirmation authority.' });
         return;
       }
 
       if (
+        task &&
         verificationCode &&
         String(verificationCode).trim().toUpperCase() !== task.verification_code.toUpperCase()
       ) {
@@ -379,11 +444,7 @@ export const ngoController = {
         return;
       }
 
-      const donation = db.getDonationById(donationId || task.donation_id);
-      if (!donation) {
-        res.status(404).json({ error: 'Donation not found' });
-        return;
-      }
+      const activeBackupAssignment = db.getActiveBackupAssignmentForDonation(donation.id);
 
       if (donation.status === 'completed') {
         const existingCert = db.getCertificateByDonationId(donation.id);
@@ -396,17 +457,66 @@ export const ngoController = {
         return;
       }
 
-      const alreadyRecordedDelivery = Boolean(db.getDeliveryRecordByTaskId(task.id));
+      const alreadyRecordedDelivery = task ? Boolean(db.getDeliveryRecordByTaskId(task.id)) : false;
 
-      // Update task status to delivered
-      db.updateVolunteerTask(task.id, {
-        status: 'delivered',
-        notes: notes || task.notes,
-      });
+      // Update task status to delivered only if task was executed by a volunteer (not cancelled for backup)
+      if (task && task.status !== 'cancelled') {
+        db.updateVolunteerTask(task.id, {
+          status: 'delivered',
+          notes: notes || task.notes,
+        });
+      }
+
+      // If delivered via a BackupDeliveryAssignment, advance it cleanly to confirmed & release any vehicle
+      if (activeBackupAssignment) {
+        if (activeBackupAssignment.status !== 'confirmed' && activeBackupAssignment.status !== 'delivered') {
+          await BackupDeliveryService.updateAssignmentStatus({
+            assignmentId: activeBackupAssignment.id,
+            nextStatus: 'delivered',
+            actorUserId: req.user!.id,
+            actorName: req.ngoProfile.ngo_name,
+            actorRole: 'ngo',
+            actorNgoProfile: req.ngoProfile,
+            notes: notes || 'Delivered and received directly at NGO.',
+          });
+        }
+        const latestAssign = db.getBackupDeliveryAssignmentById(activeBackupAssignment.id);
+        if (latestAssign && latestAssign.status === 'delivered') {
+          await BackupDeliveryService.updateAssignmentStatus({
+            assignmentId: latestAssign.id,
+            nextStatus: 'confirmed',
+            actorUserId: req.user!.id,
+            actorName: req.ngoProfile.ngo_name,
+            actorRole: 'ngo',
+            actorNgoProfile: req.ngoProfile,
+            notes: notes || 'NGO confirmed final receipt of backup delivery.',
+          });
+        }
+      } else {
+        BackupDeliveryService.recordDeliveryStatus({
+          donationId: donation.id,
+          status: 'NGO Receipt Confirmed',
+          updatedByUserId: req.user!.id,
+          updatedByName: req.ngoProfile.ngo_name,
+          updatedByRole: 'ngo',
+          notes: notes || 'NGO confirmed food receipt.',
+        });
+      }
 
       // Update donation status to completed
       db.updateDonation(donation.id, {
         status: 'completed',
+      });
+
+      BackupDeliveryService.recordDeliveryStatus({
+        donationId: donation.id,
+        status: 'Completed',
+        updatedByUserId: req.user!.id,
+        updatedByName: req.ngoProfile.ngo_name,
+        updatedByRole: 'ngo',
+        assignmentId: activeBackupAssignment?.id,
+        assignmentMethod: activeBackupAssignment?.assignment_method || 'nearby_volunteer',
+        notes: notes || 'Food delivery workflow completed and ready for community redistribution.',
       });
 
       try {
@@ -434,19 +544,19 @@ export const ngoController = {
 
       // Create delivery record idempotently (no duplicate if volunteer already submitted delivery)
       db.createDeliveryRecord({
-        task_id: task.id,
+        task_id: task?.id || activeBackupAssignment?.id || donation.id,
         donation_id: donation.id,
-        volunteer_id: task.volunteer_id || '',
+        volunteer_id: task?.volunteer_id || activeBackupAssignment?.provider_id || '',
         ngo_id: req.ngoProfile.id,
         delivery_time: new Date().toISOString(),
-        recipient_signature_or_code: verificationCode || task.verification_code,
+        recipient_signature_or_code: verificationCode || task?.verification_code,
         meals_distributed_count: meals,
         notes: notes || 'Food delivered and distributed successfully in good condition.',
         rating: 5.0,
       });
 
       // Update volunteer deliveries count only if volunteer handler has not already counted it
-      if (task.volunteer_id) {
+      if (task?.volunteer_id) {
         const vol = db.getVolunteerProfileById(task.volunteer_id);
         if (vol) {
           db.updateVolunteerProfile(vol.id, {
@@ -509,8 +619,8 @@ export const ngoController = {
 
       res.json({
         message: 'Food delivery confirmed and completed successfully!',
-        task,
-        donation,
+        task: task ? db.getVolunteerTaskById(task.id) || task : undefined,
+        donation: db.getDonationById(donation.id) || donation,
         certificate,
       });
     } catch (err: any) {

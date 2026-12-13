@@ -23,6 +23,13 @@ import {
   FoodQualityAnalytics,
   QRTrackingRecord,
   DonationTrackingEvent,
+  NGOVehicle,
+  DeliveryPartnerProfile,
+  PartnerVehicle,
+  BackupDeliveryRequest,
+  BackupDeliveryAssignment,
+  DeliveryStatusHistoryEntry,
+  BackupSystemConfig,
 } from '../types/index.js';
 
 export interface DatabaseState {
@@ -45,6 +52,13 @@ export interface DatabaseState {
   food_quality_assessments: FoodQualityAssessment[];
   qr_tracking: QRTrackingRecord[];
   donation_tracking_events: DonationTrackingEvent[];
+  ngo_vehicles: NGOVehicle[];
+  delivery_partners: DeliveryPartnerProfile[];
+  partner_vehicles: PartnerVehicle[];
+  backup_delivery_requests: BackupDeliveryRequest[];
+  backup_delivery_assignments: BackupDeliveryAssignment[];
+  delivery_status_history: DeliveryStatusHistoryEntry[];
+  backup_config?: BackupSystemConfig;
 }
 
 export class Database {
@@ -79,6 +93,20 @@ export class Database {
         }
         if (!Array.isArray(parsed.donation_tracking_events)) {
           parsed.donation_tracking_events = [];
+        }
+        if (!Array.isArray(parsed.ngo_vehicles)) parsed.ngo_vehicles = [];
+        if (!Array.isArray(parsed.delivery_partners)) parsed.delivery_partners = [];
+        if (!Array.isArray(parsed.partner_vehicles)) parsed.partner_vehicles = [];
+        if (!Array.isArray(parsed.backup_delivery_requests)) parsed.backup_delivery_requests = [];
+        if (!Array.isArray(parsed.backup_delivery_assignments)) parsed.backup_delivery_assignments = [];
+        if (!Array.isArray(parsed.delivery_status_history)) parsed.delivery_status_history = [];
+        if (!parsed.backup_config) {
+          parsed.backup_config = {
+            primary_volunteer_radius_km: 25,
+            expanded_volunteer_radius_km: 85,
+            volunteer_wait_timeout_mins: 15,
+            updated_at: new Date().toISOString(),
+          };
         }
         return parsed;
       } catch (err) {
@@ -116,6 +144,18 @@ export class Database {
       food_quality_assessments: [],
       qr_tracking: [],
       donation_tracking_events: [],
+      ngo_vehicles: [],
+      delivery_partners: [],
+      partner_vehicles: [],
+      backup_delivery_requests: [],
+      backup_delivery_assignments: [],
+      delivery_status_history: [],
+      backup_config: {
+        primary_volunteer_radius_km: 25,
+        expanded_volunteer_radius_km: 85,
+        volunteer_wait_timeout_mins: 15,
+        updated_at: new Date().toISOString(),
+      },
     };
   }
 
@@ -957,6 +997,214 @@ export class Database {
     return created;
   }
 
+  // --- Smart Backup Delivery System Collections ---
+  public getBackupConfig(): BackupSystemConfig {
+    if (!this.state.backup_config) {
+      this.state.backup_config = {
+        primary_volunteer_radius_km: 25,
+        expanded_volunteer_radius_km: 85,
+        volunteer_wait_timeout_mins: 15,
+        updated_at: new Date().toISOString(),
+      };
+    }
+    return this.state.backup_config;
+  }
+
+  public updateBackupConfig(updates: Partial<BackupSystemConfig>): BackupSystemConfig {
+    const current = this.getBackupConfig();
+    this.state.backup_config = {
+      ...current,
+      ...updates,
+      updated_at: new Date().toISOString(),
+    };
+    this.save();
+    return this.state.backup_config;
+  }
+
+  public getNGOVehicles(ngoId?: string): NGOVehicle[] {
+    if (!Array.isArray(this.state.ngo_vehicles)) this.state.ngo_vehicles = [];
+    if (ngoId) return this.state.ngo_vehicles.filter((v) => v.ngo_id === ngoId);
+    return this.state.ngo_vehicles;
+  }
+
+  public getNGOVehicleById(id: string): NGOVehicle | undefined {
+    return this.getNGOVehicles().find((v) => v.id === id);
+  }
+
+  public createNGOVehicle(vehicle: Omit<NGOVehicle, 'id' | 'created_at' | 'updated_at'>): NGOVehicle {
+    const now = new Date().toISOString();
+    const created: NGOVehicle = { ...vehicle, id: uuidv4(), created_at: now, updated_at: now };
+    this.getNGOVehicles().push(created);
+    this.save();
+    return created;
+  }
+
+  public updateNGOVehicle(id: string, updates: Partial<NGOVehicle>): NGOVehicle | undefined {
+    const list = this.getNGOVehicles();
+    const idx = list.findIndex((v) => v.id === id);
+    if (idx === -1) return undefined;
+    list[idx] = { ...list[idx], ...updates, updated_at: new Date().toISOString() };
+    this.save();
+    return list[idx];
+  }
+
+  public getDeliveryPartners(): DeliveryPartnerProfile[] {
+    if (!Array.isArray(this.state.delivery_partners)) this.state.delivery_partners = [];
+    return this.state.delivery_partners;
+  }
+
+  public getDeliveryPartnerById(id: string): DeliveryPartnerProfile | undefined {
+    return this.getDeliveryPartners().find((p) => p.id === id);
+  }
+
+  public getDeliveryPartnerByUserId(userId: string): DeliveryPartnerProfile | undefined {
+    return this.getDeliveryPartners().find((p) => p.user_id === userId);
+  }
+
+  public createDeliveryPartner(
+    partner: Omit<DeliveryPartnerProfile, 'id' | 'created_at' | 'updated_at'>
+  ): DeliveryPartnerProfile {
+    const now = new Date().toISOString();
+    const created: DeliveryPartnerProfile = { ...partner, id: uuidv4(), created_at: now, updated_at: now };
+    this.getDeliveryPartners().push(created);
+    this.save();
+    return created;
+  }
+
+  public updateDeliveryPartner(
+    id: string,
+    updates: Partial<DeliveryPartnerProfile>
+  ): DeliveryPartnerProfile | undefined {
+    const list = this.getDeliveryPartners();
+    const idx = list.findIndex((p) => p.id === id);
+    if (idx === -1) return undefined;
+    list[idx] = { ...list[idx], ...updates, updated_at: new Date().toISOString() };
+    this.save();
+    return list[idx];
+  }
+
+  public getPartnerVehicles(partnerId?: string): PartnerVehicle[] {
+    if (!Array.isArray(this.state.partner_vehicles)) this.state.partner_vehicles = [];
+    if (partnerId) return this.state.partner_vehicles.filter((v) => v.partner_id === partnerId);
+    return this.state.partner_vehicles;
+  }
+
+  public getPartnerVehicleById(id: string): PartnerVehicle | undefined {
+    return this.getPartnerVehicles().find((v) => v.id === id);
+  }
+
+  public createPartnerVehicle(
+    vehicle: Omit<PartnerVehicle, 'id' | 'created_at' | 'updated_at'>
+  ): PartnerVehicle {
+    const now = new Date().toISOString();
+    const created: PartnerVehicle = { ...vehicle, id: uuidv4(), created_at: now, updated_at: now };
+    this.getPartnerVehicles().push(created);
+    this.save();
+    return created;
+  }
+
+  public updatePartnerVehicle(id: string, updates: Partial<PartnerVehicle>): PartnerVehicle | undefined {
+    const list = this.getPartnerVehicles();
+    const idx = list.findIndex((v) => v.id === id);
+    if (idx === -1) return undefined;
+    list[idx] = { ...list[idx], ...updates, updated_at: new Date().toISOString() };
+    this.save();
+    return list[idx];
+  }
+
+  public getBackupDeliveryRequests(donationId?: string): BackupDeliveryRequest[] {
+    if (!Array.isArray(this.state.backup_delivery_requests)) this.state.backup_delivery_requests = [];
+    if (donationId) return this.state.backup_delivery_requests.filter((r) => r.donation_id === donationId);
+    return this.state.backup_delivery_requests;
+  }
+
+  public getBackupDeliveryRequestById(id: string): BackupDeliveryRequest | undefined {
+    return this.getBackupDeliveryRequests().find((r) => r.id === id);
+  }
+
+  public createBackupDeliveryRequest(
+    reqItem: Omit<BackupDeliveryRequest, 'id' | 'created_at' | 'updated_at'>
+  ): BackupDeliveryRequest {
+    const now = new Date().toISOString();
+    const created: BackupDeliveryRequest = { ...reqItem, id: uuidv4(), created_at: now, updated_at: now };
+    this.getBackupDeliveryRequests().unshift(created);
+    this.save();
+    return created;
+  }
+
+  public updateBackupDeliveryRequest(
+    id: string,
+    updates: Partial<BackupDeliveryRequest>
+  ): BackupDeliveryRequest | undefined {
+    const list = this.getBackupDeliveryRequests();
+    const idx = list.findIndex((r) => r.id === id);
+    if (idx === -1) return undefined;
+    list[idx] = { ...list[idx], ...updates, updated_at: new Date().toISOString() };
+    this.save();
+    return list[idx];
+  }
+
+  public getBackupDeliveryAssignments(donationId?: string): BackupDeliveryAssignment[] {
+    if (!Array.isArray(this.state.backup_delivery_assignments)) this.state.backup_delivery_assignments = [];
+    if (donationId) return this.state.backup_delivery_assignments.filter((a) => a.donation_id === donationId);
+    return this.state.backup_delivery_assignments;
+  }
+
+  public getBackupDeliveryAssignmentById(id: string): BackupDeliveryAssignment | undefined {
+    return this.getBackupDeliveryAssignments().find((a) => a.id === id);
+  }
+
+  public getActiveBackupAssignmentForDonation(donationId: string): BackupDeliveryAssignment | undefined {
+    return this.getBackupDeliveryAssignments().find(
+      (a) => a.donation_id === donationId && !['failed', 'cancelled'].includes(a.status)
+    );
+  }
+
+  public createBackupDeliveryAssignment(
+    assignment: Omit<BackupDeliveryAssignment, 'id' | 'created_at' | 'updated_at'>
+  ): BackupDeliveryAssignment {
+    const now = new Date().toISOString();
+    const created: BackupDeliveryAssignment = {
+      ...assignment,
+      id: uuidv4(),
+      created_at: now,
+      updated_at: now,
+    };
+    this.getBackupDeliveryAssignments().unshift(created);
+    this.save();
+    return created;
+  }
+
+  public updateBackupDeliveryAssignment(
+    id: string,
+    updates: Partial<BackupDeliveryAssignment>
+  ): BackupDeliveryAssignment | undefined {
+    const list = this.getBackupDeliveryAssignments();
+    const idx = list.findIndex((a) => a.id === id);
+    if (idx === -1) return undefined;
+    list[idx] = { ...list[idx], ...updates, updated_at: new Date().toISOString() };
+    this.save();
+    return list[idx];
+  }
+
+  public getDeliveryStatusHistory(donationId?: string): DeliveryStatusHistoryEntry[] {
+    if (!Array.isArray(this.state.delivery_status_history)) this.state.delivery_status_history = [];
+    const list = donationId
+      ? this.state.delivery_status_history.filter((h) => h.donation_id === donationId)
+      : this.state.delivery_status_history;
+    return [...list].sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+  }
+
+  public createDeliveryStatusHistoryEntry(
+    entry: Omit<DeliveryStatusHistoryEntry, 'id'>
+  ): DeliveryStatusHistoryEntry {
+    const list = this.state.delivery_status_history || (this.state.delivery_status_history = []);
+    const created: DeliveryStatusHistoryEntry = { ...entry, id: uuidv4() };
+    list.push(created);
+    this.save();
+    return created;
+  }
+
   // State inspection & DB health metadata
   public getState(): DatabaseState {
     return this.state;
@@ -988,6 +1236,12 @@ export class Database {
         food_quality_assessments: (this.state.food_quality_assessments || []).length,
         qr_tracking: (this.state.qr_tracking || []).length,
         donation_tracking_events: (this.state.donation_tracking_events || []).length,
+        ngo_vehicles: (this.state.ngo_vehicles || []).length,
+        delivery_partners: (this.state.delivery_partners || []).length,
+        partner_vehicles: (this.state.partner_vehicles || []).length,
+        backup_delivery_requests: (this.state.backup_delivery_requests || []).length,
+        backup_delivery_assignments: (this.state.backup_delivery_assignments || []).length,
+        delivery_status_history: (this.state.delivery_status_history || []).length,
         notifications: this.state.notifications.length,
       },
     };

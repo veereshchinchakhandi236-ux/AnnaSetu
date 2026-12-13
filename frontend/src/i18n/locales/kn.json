@@ -349,5 +349,16 @@
     "notGeneratedYet": "QR ಬಾಕಿ ಇದೆ",
     "viewTrackBtn": "ಟ್ರ್ಯಾಕ್ ಮತ್ತು QR",
     "generateQrBtn": "QR ರಚಿಸಿ"
+  },
+  "backup": {
+    "title": "ಸ್ಮಾರ್ಟ್ ಬ್ಯಾಕಪ್ ವಿತರಣೆ",
+    "subtitle": "ಹತ್ತಿರದ ಸ್ವಯಂಸೇವಕರು ಲಭ್ಯವಿಲ್ಲದಿದ್ದಾಗ ಸುತ್ತಮುತ್ತಲಿನ ಪಟ್ಟಣದ ಸ್ವಯಂಸೇವಕರು, NGO ವಾಹನಗಳು, ಪಾಲುದಾರ NGOಗಳು ಅಥವಾ ಪರಿಶೀಲಿಸಿದ ವಿತರಣಾ ಪಾಲುದಾರರನ್ನು ನಿಯೋಜಿಸಿ.",
+    "addVehicle": "NGO ವಾಹನ ಸೇರಿಸಿ",
+    "deliveryTimeline": "ವಿತರಣಾ ಸ್ಥಿತಿ ಟೈಮ್‌ಲೈನ್",
+    "estimatedEtaLabel": "ಅಂದಾಜು ತಲುಪುವ ಸಮಯ (OSRM ಮಾರ್ಗ)",
+    "confirmedArrivalLabel": "ದೃಢೀಕೃತ ತಲುಪಿದ ಸಮಯ",
+    "deliveryPartnerTab": "ವಿತರಣಾ ಪಾಲುದಾರ",
+    "deliveryPartnerPortal": "ಪರಿಶೀಲಿಸಿದ ವಿತರಣಾ ಪಾಲುದಾರ ಪೋರ್ಟಲ್",
+    "adminMonitoringTitle": "ಸ್ಮಾರ್ಟ್ ಬ್ಯಾಕಪ್ ವಿತರಣಾ ಮೇಲ್ವಿಚಾರಣೆ"
   }
 }

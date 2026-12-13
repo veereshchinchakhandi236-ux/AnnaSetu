@@ -9,6 +9,7 @@ export interface AuthenticatedRequest extends Request {
   donorProfile?: any;
   ngoProfile?: any;
   volunteerProfile?: any;
+  deliveryPartnerProfile?: any;
 }
 
 export function generateToken(user: User): string {
@@ -54,6 +55,8 @@ export function authenticate(req: AuthenticatedRequest, res: Response, next: Nex
       req.ngoProfile = db.getNGOProfileByUserId(user.id);
     } else if (user.role === 'volunteer') {
       req.volunteerProfile = db.getVolunteerProfileByUserId(user.id);
+    } else if (user.role === 'delivery_partner') {
+      req.deliveryPartnerProfile = db.getDeliveryPartnerByUserId(user.id);
     }
 
     next();
@@ -81,6 +84,8 @@ export function optionalAuthenticate(req: AuthenticatedRequest, _res: Response, 
         req.ngoProfile = db.getNGOProfileByUserId(user.id);
       } else if (user.role === 'volunteer') {
         req.volunteerProfile = db.getVolunteerProfileByUserId(user.id);
+      } else if (user.role === 'delivery_partner') {
+        req.deliveryPartnerProfile = db.getDeliveryPartnerByUserId(user.id);
       }
     }
   } catch (err) {

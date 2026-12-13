@@ -20,6 +20,7 @@ import chatRoutes from './routes/chatRoutes.js';
 import certificateRoutes from './routes/certificateRoutes.js';
 import foodQualityRoutes from './routes/foodQualityRoutes.js';
 import qrRoutes from './routes/qrRoutes.js';
+import backupDeliveryRoutes from './routes/backupDeliveryRoutes.js';
 import { authenticate, AuthenticatedRequest } from './middleware/auth.js';
 
 const app = express();
@@ -140,6 +141,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/food-quality', foodQualityRoutes);
 app.use('/api/qr', qrRoutes);
+app.use('/api/backup-delivery', backupDeliveryRoutes);
 
 // Health check
 app.get('/api/health', (_req: Request, res: Response) => {

@@ -4,6 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { api, getApiUrl, getAssetUrl } from '../services/api';
 import { StatusBadge } from '../components/common/Badge';
 import { AdminQRTrackingSection } from '../components/qr/AdminQRTrackingTab';
+import { AdminBackupMonitoringSection } from '../components/backup/AdminBackupMonitoringSection';
 import {
   ShieldAlert,
   Users,
@@ -1119,6 +1120,9 @@ export const AdminDashboard: React.FC = () => {
 
       {/* 9.5 QR Tracking Management */}
       <AdminQRTrackingSection />
+
+      {/* 9.6 Smart Backup Delivery Monitoring */}
+      <AdminBackupMonitoringSection />
 
       {/* 10. Admin Audit Logs */}
       <div className="bg-white dark:bg-dark-card rounded-3xl p-6 sm:p-8 border border-charcoal/5 dark:border-dark-border shadow-soft space-y-4 transition-colors">

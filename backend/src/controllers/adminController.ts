@@ -66,6 +66,7 @@ export const adminController = {
         if (u.role === 'donor') profileDetails = db.getDonorProfileByUserId(u.id);
         else if (u.role === 'ngo') profileDetails = db.getNGOProfileByUserId(u.id);
         else if (u.role === 'volunteer') profileDetails = db.getVolunteerProfileByUserId(u.id);
+        else if (u.role === 'delivery_partner') profileDetails = db.getDeliveryPartnerByUserId(u.id);
 
         return {
           ...safe,

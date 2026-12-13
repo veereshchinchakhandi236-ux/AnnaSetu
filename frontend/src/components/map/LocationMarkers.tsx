@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Circle, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-import { MapPin, Phone, User, Mail, Building2, Package, Utensils } from 'lucide-react';
+import { MapPin, Phone, User, Mail, Building2, Package, Utensils, Navigation } from 'lucide-react';
 import {
   LOCATION_CATEGORY_META,
   LocationCategory,
@@ -13,8 +13,10 @@ interface LocationMarkersProps {
   markers: MapMarkerData[];
   selectedMarkerId?: string | null;
   userLocation?: UserGeolocation | null;
+  isNavigating?: boolean;
   onSelectMarker?: (marker: MapMarkerData) => void;
   onViewProfile?: (marker: MapMarkerData) => void;
+  onGetDirections?: (marker: MapMarkerData) => void;
 }
 
 function getSvgForCategory(category: LocationCategory): string {
@@ -74,8 +76,10 @@ export const LocationMarkers: React.FC<LocationMarkersProps> = ({
   markers,
   selectedMarkerId,
   userLocation,
+  isNavigating = false,
   onSelectMarker,
   onViewProfile,
+  onGetDirections,
 }) => {
   const userLocationIcon = useMemo(
     () =>
@@ -124,6 +128,11 @@ export const LocationMarkers: React.FC<LocationMarkersProps> = ({
                 <p className="text-gray-600 dark:text-dark-muted font-mono text-[11px]">
                   {userLocation.latitude.toFixed(5)}° N, {userLocation.longitude.toFixed(5)}° E
                 </p>
+                {userLocation.accuracy && (
+                  <p className="text-[10px] text-sky-700 font-semibold">
+                    GPS Accuracy: ±{Math.round(userLocation.accuracy)} m {isNavigating ? '• Live Tracking' : ''}
+                  </p>
+                )}
               </div>
             </Popup>
           </Marker>
@@ -320,15 +329,28 @@ export const LocationMarkers: React.FC<LocationMarkersProps> = ({
                   </div>
                 )}
 
-                {markerData.type === 'ngo' && onViewProfile && (
-                  <button
-                    type="button"
-                    onClick={() => onViewProfile(markerData)}
-                    className="w-full mt-1 py-1.5 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs transition-colors"
-                  >
-                    View NGO Profile →
-                  </button>
-                )}
+                <div className="space-y-1.5 pt-1">
+                  {onGetDirections && (
+                    <button
+                      type="button"
+                      onClick={() => onGetDirections(markerData)}
+                      className="w-full py-1.5 px-3 rounded-lg bg-[#17243A] hover:bg-[#1E3A8A] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+                    >
+                      <Navigation className="w-3.5 h-3.5 text-[#F47745]" />
+                      <span>Get Directions</span>
+                    </button>
+                  )}
+
+                  {markerData.type === 'ngo' && onViewProfile && (
+                    <button
+                      type="button"
+                      onClick={() => onViewProfile(markerData)}
+                      className="w-full py-1.5 px-3 rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white font-bold text-xs transition-colors"
+                    >
+                      View NGO Profile →
+                    </button>
+                  )}
+                </div>
               </div>
             </Popup>
           </Marker>

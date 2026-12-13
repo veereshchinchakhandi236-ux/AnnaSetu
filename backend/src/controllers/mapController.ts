@@ -155,10 +155,58 @@ export const mapController = {
         donors = donors.filter(d => d.distance_km !== undefined && d.distance_km <= maxDist);
       }
 
+      // 6. NGO Vehicles & Verified Delivery Partners (registered real coordinates only)
+      const ngoVehicles = db
+        .getNGOVehicles()
+        .filter(v => v.availability_status !== 'offline')
+        .map(v => {
+          const ownerNgo = db.getNGOProfileById(v.ngo_id);
+          return {
+            id: v.id,
+            type: 'ngo_vehicle',
+            name: `${ownerNgo?.ngo_name || 'NGO'} — ${v.vehicle_type} (${v.registration_number})`,
+            vehicle_type: v.vehicle_type,
+            registration_number: v.registration_number,
+            driver_name: v.driver_name,
+            contact_phone: v.driver_contact,
+            capacity_kg: v.capacity_kg,
+            availability: v.availability_status,
+            address: v.current_location,
+            city: ownerNgo?.city || 'Bagalkote',
+            district: ownerNgo?.district || 'Bagalkote',
+            state: 'Karnataka',
+            latitude: v.latitude || ownerNgo?.latitude,
+            longitude: v.longitude || ownerNgo?.longitude,
+          };
+        })
+        .filter(m => Number.isFinite(m.latitude) && Number.isFinite(m.longitude));
+
+      const deliveryPartners = db
+        .getDeliveryPartners()
+        .filter(p => p.verification_status === 'verified' && p.availability_status !== 'offline')
+        .map(p => ({
+          id: p.id,
+          type: 'delivery_partner',
+          name: p.organization_name,
+          owner_name: p.owner_name,
+          contact_phone: p.contact_number,
+          availability: p.availability_status,
+          service_locations: p.service_locations,
+          address: p.current_location,
+          city: p.current_location,
+          district: 'Bagalkote',
+          state: 'Karnataka',
+          latitude: p.latitude,
+          longitude: p.longitude,
+          rating: p.rating,
+          total_deliveries: p.total_deliveries_completed,
+        }))
+        .filter(m => Number.isFinite(m.latitude) && Number.isFinite(m.longitude));
+
       // Filter by type if specifically asked
       let markers: any[] = [];
       if (!type || type === 'all') {
-        markers = [...ngos, ...donors, ...activeDonations, ...volunteers];
+        markers = [...ngos, ...donors, ...activeDonations, ...volunteers, ...ngoVehicles, ...deliveryPartners];
       } else if (type === 'ngo') {
         markers = ngos;
       } else if (type === 'donor') {
@@ -167,12 +215,19 @@ export const mapController = {
         markers = activeDonations;
       } else if (type === 'volunteer') {
         markers = volunteers;
+      } else if (type === 'ngo_vehicle') {
+        markers = ngoVehicles;
+      } else if (type === 'delivery_partner') {
+        markers = deliveryPartners;
       }
 
-      // Active routes
+      // Active routes (volunteer tasks + active backup assignments)
       const activeTasks = db
         .getVolunteerTasks()
         .filter(t => ['accepted', 'heading_to_pickup', 'picked_up', 'heading_to_delivery'].includes(t.status));
+      const activeBackupRoutes = db
+        .getBackupDeliveryAssignments()
+        .filter(a => ['assigned', 'pickup_started', 'food_collected', 'in_transit'].includes(a.status));
 
       res.json({
         district_focus: 'Bagalkote',
@@ -187,7 +242,9 @@ export const mapController = {
           donors: donors.length,
           active_donations: activeDonations.length,
           available_volunteers: volunteers.length,
-          active_routes: activeTasks.length,
+          ngo_vehicles: ngoVehicles.length,
+          delivery_partners: deliveryPartners.length,
+          active_routes: activeTasks.length + activeBackupRoutes.length,
         },
       });
     } catch (err: any) {
